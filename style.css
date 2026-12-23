@@ -1,0 +1,180 @@
+/*
+Theme Name: Kanohost News Pro
+Theme URI: https://kanohost.com
+Author: Kanohost
+Author URI: https://kanohost.com
+Description: Modern, fast, clean, responsive, and security-hardened WordPress news & magazine theme built for Kanohost. Features OLED Dark Mode, 14 Grid Templates, Gutenberg News Blocks & Patterns, Ctrl+K Search, Auto TOC, Bookmarks, Yoast SEO compatibility, and Classic/Gutenberg Editor support.
+Version: 2.2.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: kanohost-news-pro
+*/
+
+:root {
+  /* Brand Tokens */
+  --kh-primary: #2563eb;
+  --kh-primary-dark: #1d4ed8;
+  --kh-navy: #0f172a;
+  --kh-accent: #dc2626;
+
+  /* Light Mode Layered Surfaces */
+  --kh-bg: #f6f8fb;
+  --kh-surface: #ffffff;
+  --kh-surface-elevated: #ffffff;
+  --kh-surface-alt: #f1f5f9;
+  --kh-glass: rgba(255, 255, 255, 0.88);
+  --kh-text: #0f172a;
+  --kh-text-secondary: #334155;
+  --kh-text-muted: #64748b;
+  --kh-border: #e2e8f0;
+  --kh-border-strong: #cbd5e1;
+
+  /* Fluid Typography Scale */
+  --kh-text-xs: 0.75rem;
+  --kh-text-sm: 0.875rem;
+  --kh-text-base: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
+  --kh-text-lg: clamp(1.08rem, 1rem + 0.35vw, 1.22rem);
+  --kh-text-xl: clamp(1.22rem, 1.08rem + 0.65vw, 1.6rem);
+  --kh-text-2xl: clamp(1.5rem, 1.22rem + 1.25vw, 2.2rem);
+  --kh-text-3xl: clamp(1.75rem, 1.32rem + 1.85vw, 2.75rem);
+
+  /* Spacing Scale */
+  --kh-space-1: 4px;
+  --kh-space-2: 8px;
+  --kh-space-3: 12px;
+  --kh-space-4: 16px;
+  --kh-space-5: 20px;
+  --kh-space-6: 24px;
+  --kh-space-8: 32px;
+  --kh-space-10: 44px;
+  --kh-space-12: 60px;
+
+  /* Radii & Elevation */
+  --kh-radius-sm: 8px;
+  --kh-radius: 14px;
+  --kh-radius-lg: 20px;
+  --kh-radius-pill: 999px;
+  --kh-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --kh-shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --kh-shadow-md: 0 14px 32px -6px rgba(15, 23, 42, 0.1), 0 4px 12px -6px rgba(15, 23, 42, 0.05);
+  --kh-shadow-lg: 0 24px 52px -12px rgba(15, 23, 42, 0.18);
+
+  /* Motion */
+  --kh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --kh-dur-fast: 160ms;
+  --kh-dur: 260ms;
+  --kh-dur-slow: 420ms;
+
+  /* Layout & Customizer Defaults */
+  --kh-container-width: 1280px;
+  --kh-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --kh-font-heading: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --kh-body-size: 16px;
+  --kh-line-height: 1.65;
+  --kh-h1-size: 36px;
+}
+
+/* OLED Layered Dark Mode */
+[data-theme="dark"] {
+  --kh-bg: #090d16;
+  --kh-surface: #111827;
+  --kh-surface-elevated: #1a2335;
+  --kh-surface-alt: #162032;
+  --kh-glass: rgba(17, 24, 39, 0.88);
+  --kh-text: #f1f5f9;
+  --kh-text-secondary: #cbd5e1;
+  --kh-text-muted: #94a3b8;
+  --kh-border: rgba(148, 163, 184, 0.18);
+  --kh-border-strong: rgba(148, 163, 184, 0.34);
+  --kh-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --kh-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --kh-shadow-md: 0 16px 36px -6px rgba(0, 0, 0, 0.45);
+  --kh-shadow-lg: 0 28px 60px -12px rgba(0, 0, 0, 0.65);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--kh-font-body);
+  font-size: var(--kh-body-size);
+  background-color: var(--kh-bg);
+  color: var(--kh-text);
+  line-height: var(--kh-line-height);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color var(--kh-dur) var(--kh-ease), color var(--kh-dur) var(--kh-ease);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--kh-font-heading);
+}
+
+a {
+  color: var(--kh-primary);
+  text-decoration: none;
+  transition: color var(--kh-dur-fast) var(--kh-ease);
+}
+
+a:hover {
+  color: var(--kh-primary-dark);
+}
+
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 2.5px solid var(--kh-primary);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+[data-theme="dark"] .kh-card-img,
+[data-theme="dark"] .kh-hero-img,
+[data-theme="dark"] .kh-article-featured-img img {
+  filter: brightness(0.92);
+}
+
+.kh-container {
+  width: 100%;
+  max-width: min(var(--kh-container-width), calc(100% - 40px));
+  margin: 0 auto;
+  padding: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--kh-primary);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 0 0 8px 0;
+  z-index: 10000;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

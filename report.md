@@ -1,0 +1,196 @@
+﻿# Rahoton Gyara da Inganta Theme — Kanohost News Pro
+
+> [!NOTE]
+> Wannan rahoto ne mai ci gaba (**Living Report**). Duk lokacin da aka yi sabon gyara ko kari a cikin theme din **Kanohost News Pro**, za a rika sabunta wannan takarda don kiyaye tarihin sauye-sauye.
+
+Hanyoyin fayilolin da ke cikin rahoton suna amfani da relative links domin su yi aiki bayan an kwafi ko an tura project ɗin.
+
+---
+
+## Bayanin Takaitacce (Overview)
+
+| Siffa | Bayani |
+| :--- | :--- |
+| **Sunan Theme** | Kanohost News Pro |
+| **Sigar Yanzu (Version)** | `1.8.1` (daga `1.0.0`) |
+| **Manufar Gyara** | Zane na zamani (Modern & Clean), Responsive Design, Tsaftar Code, da Karfafaffen Tsaro (Security Hardening) |
+| **Ranar Sabuntawa ta Karshe** | 2026-12-21 |
+| **Matsayin Gwaji** | Duk fayilolin PHP 20 sun wuce `php -l` kuma JS 3/3 sun wuce `node --check` |
+
+---
+
+## Tarihin Sabuntawa (Update Log)
+
+### [1.6.0] — 2026-12-21: Matakai na 5, 6 & 7 na UPGRADE-PLAN.md (Tools, Ads, SEO Schema & English UI)
+- **Tools & Starter Presets:** An ƙirƙiri [inc/tools.php](./inc/tools.php) tare da **Starter Layouts** (*News*, *Magazine*, *Minimal*), **Export/Import JSON**, da **Reset to Defaults** masu nonces & capability checks.
+- **Ads & Mobile Drawer Options:** An ƙara tabs **Ads** (`ad_header_below`, `ad_post_top`, `ad_post_bottom`) da **Tools** a [inc/admin-settings.php](./inc/admin-settings.php), da `mobile_drawer_style` (`full-width`/`compact`).
+- **SEO Schema:** An kammala `NewsArticle` structured data (`Person`, `Organization`, `datePublished`, `dateModified`, `image`) a [single.php](./single.php).
+- **English Theme UI:** An mayar da dukkan UI strings, dashboard labels, customizer controls, Gutenberg block labels, da JS fallbacks zuwa **clean English**.
+- **Gwaji:** PHP `20/20` OK (`php -l`) · JS `3/3` OK (`node --check`).
+
+---
+
+### [1.5.0] — 2026-12-21: Mataki na 4 na UPGRADE-PLAN.md (Category, Post & Page Overrides + Inheritance)
+- **Inheritance Resolver & Meta Boxes:** An ƙirƙiri [inc/meta-boxes.php](./inc/meta-boxes.php) tare da `kh_news_resolve_setting()` (`Global → Category → Post`), category term meta (layout, sidebar, posts count, accent color), post meta box (layout, sidebar, featured image style, author/share/related toggles), da page meta box (full-width, hide title/header/footer) masu nonce & capability checks.
+- **Archives & Search Settings:** An ƙara tab ɗin **Archives** a [inc/admin-settings.php](./inc/admin-settings.php) da options a [inc/options.php](./inc/options.php).
+- **Templates & CSS Integration:** An sabunta `functions.php`, `style.css`, `header.php`, `footer.php`, `single.php`, `page.php`, `archive.php`, `search.php`, `template-parts/content-card.php`, da `assets/css/main.css` zuwa `1.5.0`.
+- **Gwaji:** PHP `19/19` OK (`php -l`) · JS `3/3` OK (`node --check`).
+
+---
+
+### [1.4.0] — 2026-12-21: Mataki na 3 na UPGRADE-PLAN.md (Homepage Builder / News Blocks & Patterns)
+- **Dynamic News Section Block & Shortcode:** An ƙirƙiri [inc/news-blocks.php](./inc/news-blocks.php) mai server-side renderer (`kh_news_render_section()`), request-level deduplication tracker, shortcode `[kh_news_section]`, block `kanohost/news-section`, da Block Patterns 4 (*Featured Split*, *3-Column Overlay Grid*, *List + Sidebar*, *Compact List*).
+- **Zero-Build Block Editor UI:** An ƙirƙiri [assets/js/news-block-editor.js](./assets/js/news-block-editor.js) mai InspectorControls (title, layout, width, sidebar, category/tag, count, sort, exclude IDs, dedupe, pagination) da `ServerSideRender` live preview.
+- **Styles & Integration:** An sabunta `functions.php`, `style.css`, `index.php`, da `assets/css/main.css` zuwa `1.4.0`.
+- **Gwaji:** PHP `18/18` OK (`php -l`) · JS `3/3` OK (`node --check`).
+
+---
+
+### [1.3.0] — 2026-12-21: Mataki na 2 na UPGRADE-PLAN.md (Dashboard na Customization)
+- **Central Options & Sanitization:** An ƙirƙiri [inc/options.php](./inc/options.php) mai single upgrade-safe option (`kh_news_settings`), strict sanitization, backward compatibility da tsofaffin `theme_mods`, font stacks, social links helpers, body modifier classes, da dynamic CSS variables.
+- **Tabbed Dashboard Settings:** An ƙirƙiri [inc/admin-settings.php](./inc/admin-settings.php) a **Appearance → Kanohost Settings** tare da tabs 6: *General*, *Header*, *Homepage*, *Posts*, *Styling & Typography*, da *Footer*.
+- **Customizer Preview:** An sabunta [inc/customizer.php](./inc/customizer.php) da [assets/js/customizer-preview.js](./assets/js/customizer-preview.js) masu amfani da `kh_news_settings[...]`. Live preview (`postMessage`) yana aiki ga breaking text, launuka da copyright; sauran controls suna amfani da refresh.
+- **Templates & CSS Wiring:** An sabunta `functions.php`, `style.css`, `assets/css/main.css`, `header.php`, `index.php`, `single.php`, `footer.php`, da `template-parts/content-card.php` domin su bi dukkan toggles (boxed/full-width, header layouts, sidebar left/right/none, home grid/list, dark mode default, typography, share/author/related/reading time/breadcrumbs, footer columns & copyright placeholders).
+- **Gwaji:** PHP `17/17` OK (`php -l`) · JS `2/2` OK (`node --check`).
+
+---
+
+### [1.2.1] — 2026-12-21: Mataki na 1 na UPGRADE-PLAN.md (Gyaran Tushe)
+- **Hana Duplicate Posts a Homepage & Rage Queries:** Featured helper a [functions.php](./functions.php) yana dawo da post objects, `pre_get_posts` kuma yana cire IDs-ɗin daga main feed. [index.php](./index.php) yana amfani da objects ɗin kai tsaye maimakon yin query na biyu bayan an samo IDs. Featured-selection query yana gudana a homepage requests, ciki har da pagination, domin kiyaye exclusion ba tare da overlap ba.
+- **Daidaita Version:** An daidaita `Version` a [style.css](./style.css) da `KH_THEME_VERSION` a [functions.php](./functions.php) zuwa `1.2.1`.
+- **Gyara Search Heading:** An cire HTML (`<span>`) daga cikin `esc_html__()` a [search.php](./search.php) tare da class `.kh-search-term`.
+- **Unified Sidebar Fallback:** An kirkiro [sidebar.php](./sidebar.php) kuma an yi amfani da `get_sidebar()` a `index.php`, `archive.php`, `search.php`, `single.php`, da `page.php`.
+- **Icons, Translatable Labels & Accessibility:** An maye gurbin emojis a [header.php](./header.php) da [single.php](./single.php) da crisp inline SVGs, an kara `data-label-*` / `data-aria-*` attributes, sannan an inganta [assets/js/main.js](./assets/js/main.js) (Escape focus restore, auto-close mobile drawer on link click, dynamic `aria-label` & `aria-pressed`).
+- **Progress Tracking:** An kirkiro [PROGRESS.md](./PROGRESS.md) a cikin folder din theme don bin diddigin dukkan matakan [UPGRADE-PLAN.md](./UPGRADE-PLAN.md).
+- **Gwaji:** PHP `14/14` sun wuce `php -l`; JS ya wuce `node --check`.
+
+---
+
+### [1.2.0] — 2026-12-21: Kawata UI/UX (Jannah-Style Magazine Design)
+
+#### 1. Shafin Farko (Homepage Magazine Layout)
+- **Hero Mosaic Grid:** An maye gurbin tsohon Hero layout da **Jannah-style Mosaic Grid** a [index.php](./index.php) (babban labari 1 a hagu + tiles 2 masu hoto da gradient overlay a dama).
+- **Trending Numbered Strip:** An kara jerin labarai 4 masu lamba (`01` zuwa `04`) a karkashin Hero Mosaic.
+- **Editorial Cards:** An inganta [template-parts/content-card.php](./template-parts/content-card.php) da category badge a saman hoto, hoton marubuci (`get_avatar`), da lokacin karatu.
+- **Ranked Sidebar Fallback:** An kirkiro [template-parts/sidebar-default.php](./template-parts/sidebar-default.php) mai nuna jerin labarai 5 masu tashe (`01`–`05`) da category chips idan ba a zuba widgets a sidebar ba.
+
+#### 2. Shafin Karanta Labari (Single Post Reading Experience)
+- **Reading Progress Bar:** An kara sandar nuna ci gaban karatu a saman shafi a [single.php](./single.php) da [assets/js/main.js](./assets/js/main.js).
+- **Social Share Bar:** An kara madannan raba labari zuwa **WhatsApp**, **X (Twitter)**, **Facebook**, da **Kwafi Link** (tare da alamar tabbaci).
+- **Author Bio Box & Related Posts:** An kara akwatin bayanin marubuci da sashin **Labarai Masu Alaka** (3-column grid ta hanyar `kh_news_get_related_posts()` a [functions.php](./functions.php)).
+
+#### 3. Multi-Column Footer
+- An inganta [footer.php](./footer.php) zuwa tsarin rukunoni 3 (**Brand Info**, **Rukunoni / Categories**, da **Hanyoyin Sauri**).
+
+#### 4. Gwajin Inganci (Verification)
+- An gudanar da `php -l` a kan dukkan fayilolin PHP 13 (ciki har da sabon `template-parts/sidebar-default.php`) — **Babu kuskuren syntax ko daya**.
+
+---
+
+### [1.1.0] — 2026-12-21: Babban Gyaran Tsari, Zane, Responsiveness & Tsaro
+
+#### 1. Tsarin Fayiloli da Tsaftar Code (Architecture & Clean Code)
+- **Fitar da CSS da JS:** An cire inline `<style>` da `<script>` daga cikin templates (`header.php`, `footer.php`, `index.php`, `single.php`) zuwa fayiloli na daban:
+  - [style.css](./style.css) — CSS tokens/variables na Light & Dark Mode da base styles.
+  - [assets/css/main.css](./assets/css/main.css) — Cikakken tsarin layout na dukkan shafuka (Home, Archive, Search, Single, Page, 404).
+  - [assets/js/main.js](./assets/js/main.js) — Sarrafa Dark Mode toggle, Mobile Drawer, Header Search, Escape key close, da Back-to-Top.
+- **Gyara Shafukan Archive, Search & Page:** A baya shafukan `archive.php`, `search.php`, da `page.php` ba su da CSS din `.kh-content-layout`, `.kh-card-grid`, da `.kh-single-layout` saboda suna cikin `index.php` da `single.php` ne kawai. Yanzu duk shafukan suna amfani da [assets/css/main.css](./assets/css/main.css).
+- **Reusable Components:** An cire maimaita HTML din katin labari zuwa [template-parts/content-card.php](./template-parts/content-card.php), sannan aka kirkiro [searchform.php](./searchform.php) da [comments.php](./comments.php).
+
+#### 2. Zane na Zamani & Responsive Design
+- **Mobile Navigation Drawer & Header Search:** An maye gurbin tsohon tsarin da ke boye menu a kan waya da **Mobile Hamburger Menu Drawer** mai aiki tare da `aria-expanded`, da kuma **Expandable Search Bar** a [header.php](./header.php).
+- **Dark Mode ba tare da FOUC ba:** An saka karamin script a `wp_head` (priority `1`) a [functions.php](./functions.php) domin saita `data-theme="dark"` tun kafin shafi ya bayyana, tare da goyon bayan `prefers-color-scheme`.
+- **Inganta UI/UX na Labarai:**
+  - Pulse indicator mai motsi a kan *Mai Dumi-Dumi* (Breaking News).
+  - Hover zoom da ingantaccen gradient overlay a Hero section.
+  - Sticky sidebar a kan manyan alluna (`@media` > 960px).
+  - Breadcrumb, lokacin karatu (`kh_news_reading_time()`), da Next/Previous post navigation a [single.php](./single.php).
+  - Accessibility: Skip-to-content link (`.skip-link`) da `:focus-visible` outlines.
+
+#### 3. Karfafa Tsaro (Security Hardening)
+- **Strict Output Escaping:** An tabbatar da `esc_html()`, `esc_url()`, da `esc_attr()` a dukkan fitar da bayanai a templates (kamar `get_the_author()`, `get_the_title()`, `get_permalink()`, `get_bloginfo()`, da `get_search_query()`).
+- **Customizer CSS Injection Protection:** An maye gurbin raw `<style>` echo da `sanitize_hex_color()` tare da `wp_add_inline_style()` a [functions.php](./functions.php).
+- **WordPress & HTTP Hardening:**
+  - Boye sigar WordPress daga `<head>`, RSS feeds (`the_generator`), da asset query strings (`style_loader_src` / `script_loader_src`).
+  - Cire `rsd_link`, `wlwmanifest_link`, da `wp_shortlink_wp_head`.
+  - Rufe `xmlrpc_enabled` domin kariya daga hare-haren amplification/brute-force.
+  - Sanya HTTP security headers a `send_headers`: `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, da `Permissions-Policy`.
+
+#### 4. Gwajin Inganci (Verification)
+- An gudanar da `php -l` a kan dukkan fayilolin PHP 12:
+  - `404.php`, `archive.php`, `comments.php`, `footer.php`, `functions.php`, `header.php`, `index.php`, `page.php`, `search.php`, `searchform.php`, `single.php`, `template-parts/content-card.php` — **Babu kuskuren syntax ko daya**.
+
+---
+
+## Jerin Fayilolin Theme din (Current Inventory)
+
+| Fayil | Matsayi | Aikin sa |
+| :--- | :--- | :--- |
+| [functions.php](./functions.php) | An sabunta | Setup, enqueue, security hardening, customizer, helpers |
+| [style.css](./style.css) | An sabunta | Theme metadata, CSS variables, base typography & accessibility |
+| [assets/css/main.css](./assets/css/main.css) | Sabo | Cikakken responsive layout da UI components |
+| [assets/js/main.js](./assets/js/main.js) | Sabo | Dark mode, mobile drawer, search bar, back-to-top |
+| [header.php](./header.php) | An sabunta | Topbar, header, desktop/mobile nav, search bar |
+| [footer.php](./footer.php) | An sabunta | Footer layout, menu, copyright, back-to-top |
+| [index.php](./index.php) | An sabunta | Hero section, trending list, card grid, pagination |
+| [single.php](./single.php) | An sabunta | Breadcrumb, labari, tags, post nav, comments |
+| [page.php](./page.php) | An sabunta | Tsarin shafuka na dindindin |
+| [archive.php](./archive.php) | An sabunta | Rukunin labarai (categories, tags, authors, dates) |
+| [search.php](./search.php) | An sabunta | Sakamakon bincike |
+| [404.php](./404.php) | An sabunta | Shafin kuskuren 404 |
+| [inc/tools.php](./inc/tools.php) | Sabo (v1.6.0) | Starter layouts, Reset-to-default & JSON Export/Import |
+| [inc/meta-boxes.php](./inc/meta-boxes.php) | Sabo (v1.5.0) | Category/Post/Page overrides & inheritance resolver |
+| [inc/news-blocks.php](./inc/news-blocks.php) | Sabo (v1.4.0) | Dynamic Gutenberg News Section block, shortcode & patterns |
+| [assets/js/news-block-editor.js](./assets/js/news-block-editor.js) | Sabo (v1.4.0) | Zero-build Gutenberg editor UI with live ServerSideRender |
+| [inc/options.php](./inc/options.php) | Sabo (v1.3.0) | Shared defaults, sanitization, dynamic CSS & helpers |
+| [inc/admin-settings.php](./inc/admin-settings.php) | Sabo (v1.3.0) | Tabbed Settings API dashboard (Appearance → Kanohost Settings) |
+| [inc/customizer.php](./inc/customizer.php) | Sabo (v1.3.0) | Customizer panel wired to `kh_news_settings` |
+| [assets/js/customizer-preview.js](./assets/js/customizer-preview.js) | Sabo (v1.3.0) | Live preview script for Customizer |
+| [sidebar.php](./sidebar.php) | Sabo (v1.2.1) | Unified sidebar template with default fallback |
+| [PROGRESS.md](./PROGRESS.md) | Sabo (v1.2.1) | Progress tracking & update log against UPGRADE-PLAN.md |
+| [template-parts/content-card.php](./template-parts/content-card.php) | Sabo (v1.2.0) | Reusable Jannah-style post card component |
+| [template-parts/sidebar-default.php](./template-parts/sidebar-default.php) | Sabo (v1.2.0) | Ranked posts & category chips sidebar fallback |
+| [searchform.php](./searchform.php) | Sabo | Custom accessible search form |
+| [comments.php](./comments.php) | Sabo | Comments list da comment form |
+
+---
+
+## Bita na baya-bayan nan — 2026-12-21
+
+- An cire query na biyu da ke ɗauko featured post objects bayan an samo IDs; homepage da main-query exclusion yanzu suna amfani da cached objects daga helper ɗaya.
+- An cire `wp_count_posts()` daga gyaran homepage main query.
+- An daidaita bayanin pagination: featured-selection query yana gudana a pagination domin kada featured posts su maimaitu ko su jawo overlap.
+- An fayyace iyakar Customizer `postMessage` preview: breaking text, colors da copyright ne ke canzawa kai tsaye; sauran controls suna buƙatar refresh.
+- Starter layouts presets ne na theme settings, ba cikakken shigo da demo content ba.
+- An mayar da file links zuwa relative paths.
+- Lambobin syntax checks da ke cikin release log rahotanni ne na lokacin da aka gudanar da su; ba a sake gudanar da su a wannan bita ba.
+
+### Production quality follow-up
+
+- **Article schema:** `single.php` ya ƙara article URL da `mainEntityOfPage`. Publisher Organization yana bayyana site URL da logo URL idan akwai custom logo ko site icon.
+- **Accessibility:** An maye gurbin publisher schema `display:none` da visually-hidden CSS; sakon “Copied!” yana sanar da assistive technology ta hanyar live status region; reduced-motion preference yanzu yana kashe smooth scrolling da transitions/animations masu tsawo.
+- **Copy link resilience:** Clipboard API idan bai samu ko ya gaza ba, ana gwada hanyar fallback; UI yana nuna “Copied!” ne kawai idan an kwafa link ɗin.
+- **Verification:** An sake gudanar da syntax checks: PHP files `20/20` sun wuce `php -l`; JS files `3/3` sun wuce `node --check`. Ba a gudanar da live WordPress/browser checks ba.
+
+### Release 1.7.0 — Widget Customization
+
+- An kunna WordPress block-based Widgets editor.
+- An adana `Main Sidebar (Fallback)` mai ID `sidebar-1` don compatibility, tare da ƙarin widget areas na homepage, single article, archive/search da pages.
+- Sidebar template yana zaɓar widget area bisa nau'in shafi, sannan ya koma `sidebar-1` ko built-in fallback idan babu widgets a context area.
+- An ƙara widget areas uku na footer (`footer-1` zuwa `footer-3`) waɗanda ke bin zaɓin footer columns. Widgets a column suna maye gurbin built-in content na wannan column.
+- An ɗaga version metadata zuwa `1.7.0`.
+- **Verification:** An sake gudanar da `php -l` a PHP files `20/20` da `node --check` a JS files `3/3`; duk sun wuce. Ba a yi live WordPress/browser checks ba.
+
+### Release 1.8.1 — Static Front Page and Active UX Layer
+
+- An ƙara [front-page.php](./front-page.php) domin WordPress static Home page ya nuna editor content (idan akwai), Featured Stories, Trending Now da Latest News maimakon page title da sidebar kaɗai.
+- Latest News yana amfani da `home_layout`, `home_posts_count` da `sidebar_position`; featured category ana amfani da ita a Featured Stories, kuma block renderer yana rage maimaituwar posts.
+- An haɗa [assets/css/ux-refresh.css](./assets/css/ux-refresh.css) a frontend bayan `main.css` tare da `filemtime()` cache-busting. Wannan yana tabbatar da sabon UI layer yana lodawa.
+- An ɗaga `style.css` da `KH_THEME_VERSION` zuwa `1.8.1`.
+- **Verification:** PHP syntax checks `21/21` da JavaScript `3/3` sun wuce; live WordPress/browser review bai faru ba tukuna.
+
+### Theme Settings propagation follow-up — 2026-12-22
+
+- An gano cewa `assets/css/ux-refresh.css` yana da fixed `line-height` da article-title `font-size` waɗanda ke override dinamik tokens na dashboard.
+- An canza su su karanta `--kh-line-height` da `--kh-h1-size`, don `Body Line Height` da `Article Title Size (H1)` su shafi frontend.
+- Ba a gudanar da live browser check ba; cache purge na site/CDN na iya zama dole don ganin sabon CSS.
