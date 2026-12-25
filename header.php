@@ -19,6 +19,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<?php
+	// Avoid duplicating Open Graph / Twitter tags when major SEO plugins are active.
+	if ( ! defined( 'WPSEO_VERSION' ) && ! defined( 'RANK_MATH_VERSION' ) && ! defined( 'AIOSEO_VERSION' ) && is_single() && has_post_thumbnail() ) :
+		?>
+		<?php
+		$kh_og_image = wp_get_attachment_image_src( get_post_thumbnail_id(), 'large' );
+		$kh_og_desc  = wp_strip_all_tags( (string) get_the_excerpt() );
+		?>
+		<meta property="og:type" content="article">
+		<meta property="og:title" content="<?php echo esc_attr( get_the_title() ); ?>">
+		<meta property="og:description" content="<?php echo esc_attr( $kh_og_desc ); ?>">
+		<meta property="og:url" content="<?php echo esc_url( get_permalink() ); ?>">
+		<meta property="og:site_name" content="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
+		<?php if ( $kh_og_image ) : ?>
+			<meta property="og:image" content="<?php echo esc_url( $kh_og_image[0] ); ?>">
+			<meta property="og:image:width" content="<?php echo esc_attr( (string) $kh_og_image[1] ); ?>">
+			<meta property="og:image:height" content="<?php echo esc_attr( (string) $kh_og_image[2] ); ?>">
+		<?php endif; ?>
+		<meta name="twitter:card" content="summary_large_image">
+		<meta name="twitter:title" content="<?php echo esc_attr( get_the_title() ); ?>">
+		<meta name="twitter:description" content="<?php echo esc_attr( $kh_og_desc ); ?>">
+		<?php if ( $kh_og_image ) : ?>
+			<meta name="twitter:image" content="<?php echo esc_url( $kh_og_image[0] ); ?>">
+		<?php endif; ?>
+	<?php endif; ?>
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>

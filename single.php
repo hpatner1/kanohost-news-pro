@@ -138,6 +138,15 @@ get_header();
 					<a class="kh-share-btn kh-share-fb" href="<?php echo esc_url( 'https://www.facebook.com/sharer/sharer.php?u=' . $post_url ); ?>" target="_blank" rel="noopener noreferrer">
 						Facebook
 					</a>
+					<a class="kh-share-btn kh-share-tg" href="<?php echo esc_url( 'https://t.me/share/url?url=' . $post_url . '&text=' . $post_title ); ?>" target="_blank" rel="noopener noreferrer">
+						Telegram
+					</a>
+					<a class="kh-share-btn kh-share-li" href="<?php echo esc_url( 'https://www.linkedin.com/sharing/share-offsite/?url=' . $post_url ); ?>" target="_blank" rel="noopener noreferrer">
+						LinkedIn
+					</a>
+					<a class="kh-share-btn kh-share-em" href="<?php echo esc_url( 'mailto:?subject=' . $post_title . '&body=' . $post_url ); ?>" rel="noopener noreferrer">
+						Email
+					</a>
 					<button
 						id="kh-copy-link"
 						type="button"

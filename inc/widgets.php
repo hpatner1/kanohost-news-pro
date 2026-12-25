@@ -602,6 +602,81 @@ class KH_News_Widget_Breaking extends WP_Widget {
 	}
 }
 
+/**
+ * 9. Kanohost: Categories List Widget
+ */
+class KH_News_Widget_Categories_List extends WP_Widget {
+	public function __construct() {
+		parent::__construct(
+			'kh_news_categories_list',
+			__( 'Kanohost: Categories List', 'kanohost-news-pro' ),
+			array( 'description' => __( 'Display categories as a clean vertical list with post counts.', 'kanohost-news-pro' ) )
+		);
+	}
+
+	public function widget( $args, $instance ) {
+		$title      = ! empty( $instance['title'] ) ? $instance['title'] : __( 'Categories', 'kanohost-news-pro' );
+		$limit      = ! empty( $instance['limit'] ) ? min( 30, max( 2, absint( $instance['limit'] ) ) ) : 10;
+		$show_count = ! empty( $instance['show_count'] );
+		$orderby    = ( isset( $instance['orderby'] ) && in_array( $instance['orderby'], array( 'name', 'count' ), true ) ) ? $instance['orderby'] : 'count';
+		$order      = 'count' === $orderby ? 'DESC' : 'ASC';
+
+		$cats = get_categories( array(
+			'orderby'    => $orderby,
+			'order'      => $order,
+			'number'     => $limit,
+			'hide_empty' => true,
+		) );
+		if ( empty( $cats ) ) {
+			return;
+		}
+
+		echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( $title ) {
+			echo $args['before_title'] . esc_html( apply_filters( 'widget_title', $title ) ) . $args['after_title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		echo '<ul class="kh-widget-cat-list">';
+		foreach ( $cats as $cat ) {
+			echo '<li>';
+			echo '<a href="' . esc_url( get_category_link( $cat->term_id ) ) . '">' . esc_html( $cat->name ) . '</a>';
+			if ( $show_count ) {
+				echo ' <span class="kh-chip-count">(' . esc_html( number_format_i18n( $cat->count ) ) . ')</span>';
+			}
+			echo '</li>';
+		}
+		echo '</ul>';
+		echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	public function form( $instance ) {
+		$title      = isset( $instance['title'] ) ? $instance['title'] : __( 'Categories', 'kanohost-news-pro' );
+		$limit      = isset( $instance['limit'] ) ? absint( $instance['limit'] ) : 10;
+		$show_count = ! empty( $instance['show_count'] );
+		$orderby    = isset( $instance['orderby'] ) ? $instance['orderby'] : 'count';
+		?>
+		<p><label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Title:', 'kanohost-news-pro' ); ?></label>
+			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>"></p>
+		<p><label for="<?php echo esc_attr( $this->get_field_id( 'orderby' ) ); ?>"><?php esc_html_e( 'Sort By:', 'kanohost-news-pro' ); ?></label>
+			<select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'orderby' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'orderby' ) ); ?>">
+				<option value="count" <?php selected( $orderby, 'count' ); ?>><?php esc_html_e( 'Most Posts', 'kanohost-news-pro' ); ?></option>
+				<option value="name" <?php selected( $orderby, 'name' ); ?>><?php esc_html_e( 'Name (A-Z)', 'kanohost-news-pro' ); ?></option>
+			</select></p>
+		<p><label for="<?php echo esc_attr( $this->get_field_id( 'limit' ) ); ?>"><?php esc_html_e( 'Max Categories:', 'kanohost-news-pro' ); ?></label>
+			<input class="tiny-text" id="<?php echo esc_attr( $this->get_field_id( 'limit' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'limit' ) ); ?>" type="number" min="2" max="30" value="<?php echo esc_attr( (string) $limit ); ?>"></p>
+		<p><label><input type="checkbox" name="<?php echo esc_attr( $this->get_field_name( 'show_count' ) ); ?>" value="1" <?php checked( $show_count ); ?>> <?php esc_html_e( 'Show post counts', 'kanohost-news-pro' ); ?></label></p>
+		<?php
+	}
+
+	public function update( $new_instance, $old_instance ) {
+		return array(
+			'title'      => sanitize_text_field( $new_instance['title'] ?? '' ),
+			'limit'      => min( 30, max( 2, absint( $new_instance['limit'] ?? 10 ) ) ),
+			'show_count' => ! empty( $new_instance['show_count'] ) ? 1 : 0,
+			'orderby'    => ( isset( $new_instance['orderby'] ) && in_array( $new_instance['orderby'], array( 'name', 'count' ), true ) ) ? $new_instance['orderby'] : 'count',
+		);
+	}
+}
+
 function kh_news_register_custom_widgets() {
 	register_widget( 'KH_News_Widget_Posts' );
 	register_widget( 'KH_News_Widget_Categories' );
@@ -611,5 +686,6 @@ function kh_news_register_custom_widgets() {
 	register_widget( 'KH_News_Widget_Ad' );
 	register_widget( 'KH_News_Widget_Author' );
 	register_widget( 'KH_News_Widget_Breaking' );
+	register_widget( 'KH_News_Widget_Categories_List' );
 }
 add_action( 'widgets_init', 'kh_news_register_custom_widgets' );

@@ -186,3 +186,11 @@ Wannan takarda tana bin diddigin aiwatar da [UPGRADE-PLAN.md](./UPGRADE-PLAN.md)
 
 ### [1.1.0] — 2026-12-21 (Architecture, Responsive & Security)
 - An fitar da CSS/JS zuwa `assets/`, an kara Mobile Menu Drawer, Search Bar, Dark Mode anti-FOUC script, `content-card.php`, `searchform.php`, `comments.php`, strict escaping, da HTTP/WordPress security hardening.
+
+### Magazine PDF Section — 2026-12-25
+- **Custom Post Type:** `kh_magazine` (slug `/magazines/`) tare da featured image cover, PDF upload meta box (tare da MIME type check `application/pdf`), issue/volume, publication date, page count.
+- **Templates:** `archive-kh_magazine.php`, `single-kh_magazine.php`, `page-magazines.php` (Magazine Showcase template tare da pagination & dedupe na latest issue).
+- **UI/UX & Review Fixes:** Modern 3D Digital Newsstand upgrade (`.kh-mag-spine`, ambient dark hero + live stats pills, overlapping featured issue card, hover "Read Issue →" pill, breadcrumbs, dark PDF reader shell with fullscreen link, `More Issues` 3-col grid, SVG button icons), `.kh-mag-badge-inline` fix (`position: static`), `.kh-share-tg`/`.kh-share-li`/`.kh-share-em` colors, da SEO plugin guard ga OG/Twitter meta tags a `header.php`.
+- **DearFlip support:** Single page yana amfani da `apply_filters( 'the_content', $content )` don gudanar da shortcodes na DearFlip ba tare da karya quotes ba.
+- **Rewrite:** Auto-flush rewrite rules per theme version.
+- **Verification:** PHP `php -l` duk fayiloli `28/28` sun wuce; JS `3/3` sun wuce `node --check`.

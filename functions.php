@@ -21,7 +21,7 @@ require_once get_template_directory() . '/inc/meta-boxes.php';
 require_once get_template_directory() . '/inc/widgets.php';
 require_once get_template_directory() . '/inc/tools.php';
 require_once get_template_directory() . '/inc/seo-schema.php';
-
+require_once get_template_directory() . '/inc/magazines.php';
 /**
  * 1. Core Theme Setup & Plugin Support
  */
