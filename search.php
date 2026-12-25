@@ -45,11 +45,15 @@ get_header();
 					</div>
 				<?php endif; ?>
 			<?php else : ?>
-				<div class="kh-empty-box" style="text-align: center;">
-					<h2 style="margin-top: 0;"><?php esc_html_e( 'No results found', 'kanohost-news-pro' ); ?></h2>
-					<p class="kh-meta" style="justify-content: center;">
-						<?php esc_html_e( 'Please try again with different keywords.', 'kanohost-news-pro' ); ?>
-					</p>
+				<div class="kh-empty-box kh-empty-box--center">
+					<h2 class="kh-search-no-results-title"><?php esc_html_e( 'No results found', 'kanohost-news-pro' ); ?></h2>
+					<p class="kh-empty-desc"><?php esc_html_e( 'Please try again with different keywords.', 'kanohost-news-pro' ); ?></p>
+					<div class="kh-empty-actions">
+						<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="kh-btn-primary"><?php esc_html_e( 'Back to Home', 'kanohost-news-pro' ); ?></a>
+						<?php $search_query = get_search_query(); if ( $search_query ) : ?>
+						<a href="<?php echo esc_url( home_url( '/' ) . '?s=' . urlencode( $search_query ) ); ?>" class="kh-btn-ghost"><?php esc_html_e( 'Try Again', 'kanohost-news-pro' ); ?></a>
+						<?php endif; ?>
+					</div>
 				</div>
 			<?php endif; ?>
 		</section>

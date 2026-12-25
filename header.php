@@ -36,13 +36,20 @@ $kh_show_search      = (bool) kh_news_get_option( 'show_header_search', 1 );
 $kh_show_cat_rail    = (bool) kh_news_get_option( 'show_category_rail', 1 );
 $kh_enable_bookmarks = (bool) kh_news_get_option( 'enable_bookmarks', 1 );
 $kh_has_social       = ! empty( kh_news_get_social_links() );
+$kh_rail_cats        = array();
 if ( ! $kh_hide_header ) :
-	$kh_rail_cats = $kh_show_cat_rail ? get_categories( array(
-		'orderby'    => 'count',
-		'order'      => 'DESC',
-		'number'     => 10,
-		'hide_empty' => true,
-	) ) : array();
+	if ( $kh_show_cat_rail ) {
+		$kh_rail_cats = get_transient( 'kh_category_rail_cats' );
+		if ( false === $kh_rail_cats ) {
+			$kh_rail_cats = get_categories( array(
+				'orderby'    => 'count',
+				'order'      => 'DESC',
+				'number'     => 10,
+				'hide_empty' => true,
+			) );
+			set_transient( 'kh_category_rail_cats', $kh_rail_cats, 30 * MINUTE_IN_SECONDS );
+		}
+	}
 	?>
 <div class="kh-topbar">
 	<div class="kh-container kh-topbar-inner">
@@ -53,7 +60,9 @@ if ( ! $kh_hide_header ) :
 					<?php esc_html_e( 'Breaking News', 'kanohost-news-pro' ); ?>
 				</span>
 				<?php if ( 'latest_posts' === kh_news_get_option( 'breaking_ticker_mode', 'static' ) ) : ?>
-					<?php
+				<?php
+				$kh_ticker_posts = get_transient( 'kh_breaking_ticker_posts' );
+				if ( false === $kh_ticker_posts ) {
 					$kh_ticker_posts = get_posts( array(
 						'post_type'           => 'post',
 						'post_status'         => 'publish',
@@ -61,7 +70,9 @@ if ( ! $kh_hide_header ) :
 						'ignore_sticky_posts' => 1,
 						'no_found_rows'       => true,
 					) );
-					?>
+					set_transient( 'kh_breaking_ticker_posts', $kh_ticker_posts, 15 * MINUTE_IN_SECONDS );
+				}
+				?>
 					<?php if ( ! empty( $kh_ticker_posts ) ) : ?>
 						<div class="kh-ticker-wrap" data-ticker-auto="1" aria-live="off">
 							<div class="kh-ticker-items">
@@ -234,24 +245,67 @@ if ( ! $kh_hide_header ) :
 		</div>
 	</div>
 <?php endif; ?>
+<?php endif; ?>
 
-<!-- Slide-Over Mobile Navigation Drawer -->
+<!-- Slide-Over Mobile Navigation Drawer (renders even when the header is hidden) -->
 <div id="kh-drawer-backdrop" class="kh-drawer-backdrop" hidden></div>
-<nav id="kh-mobile-drawer" class="kh-mobile-drawer" aria-label="<?php esc_attr_e( 'Mobile Menu', 'kanohost-news-pro' ); ?>">
+<div id="kh-mobile-drawer" class="kh-mobile-drawer">
 	<div class="kh-drawer-head">
 		<span class="kh-brand-link"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
 		<button id="kh-mobile-close" type="button" class="kh-icon-btn" aria-label="<?php esc_attr_e( 'Close menu', 'kanohost-news-pro' ); ?>">&times;</button>
 	</div>
-	<?php
-	wp_nav_menu( array(
-		'theme_location' => 'primary',
-		'container'      => false,
-		'menu_class'     => 'kh-mobile-menu-list',
-		'fallback_cb'    => false,
-	) );
-	?>
-</nav>
-<?php endif; ?>
+
+	<?php if ( (bool) kh_news_get_option( 'mobile_drawer_show_search', 1 ) ) : ?>
+		<form class="kh-drawer-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+			<label class="skip-link" for="kh-drawer-q"><?php esc_html_e( 'Search articles', 'kanohost-news-pro' ); ?></label>
+			<input id="kh-drawer-q" type="search" name="s" placeholder="<?php esc_attr_e( 'Search headlines…', 'kanohost-news-pro' ); ?>">
+			<button type="submit" class="kh-btn-primary"><?php esc_html_e( 'Search', 'kanohost-news-pro' ); ?></button>
+		</form>
+	<?php endif; ?>
+
+	<?php if ( (bool) kh_news_get_option( 'mobile_drawer_show_categories', 1 ) && ! empty( $kh_rail_cats ) ) : ?>
+		<div class="kh-drawer-section">
+			<h4 class="kh-drawer-title"><?php esc_html_e( 'Categories', 'kanohost-news-pro' ); ?></h4>
+			<div class="kh-cat-chips">
+				<a class="kh-cat-chip" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Latest', 'kanohost-news-pro' ); ?></a>
+				<?php foreach ( array_slice( $kh_rail_cats, 0, 12 ) as $kh_dcat ) : ?>
+					<a class="kh-cat-chip" href="<?php echo esc_url( get_category_link( $kh_dcat->term_id ) ); ?>">
+						<?php echo esc_html( $kh_dcat->name ); ?>
+					</a>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	<?php endif; ?>
+
+	<nav class="kh-drawer-nav" aria-label="<?php esc_attr_e( 'Mobile Menu', 'kanohost-news-pro' ); ?>">
+		<?php
+		wp_nav_menu( array(
+			'theme_location' => 'mobile',
+			'container'      => false,
+			'menu_class'     => 'kh-mobile-menu-list',
+			'fallback_cb'    => false,
+		) );
+		?>
+	</nav>
+
+	<?php if ( (bool) kh_news_get_option( 'mobile_drawer_show_newsletter', 1 ) ) : ?>
+		<div class="kh-drawer-section">
+			<h4 class="kh-drawer-title"><?php esc_html_e( 'Daily Briefing', 'kanohost-news-pro' ); ?></h4>
+			<?php echo kh_news_render_newsletter_cta( array( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				'style'       => 'card',
+				'headline'    => __( 'Get top headlines in your inbox', 'kanohost-news-pro' ),
+				'description' => __( 'A short, fast read — every morning.', 'kanohost-news-pro' ),
+				'button_text' => __( 'Subscribe', 'kanohost-news-pro' ),
+			) ); ?>
+		</div>
+	<?php endif; ?>
+
+	<?php if ( is_active_sidebar( 'sidebar-mobile' ) ) : ?>
+		<div class="kh-drawer-section kh-drawer-widgets">
+			<?php dynamic_sidebar( 'sidebar-mobile' ); ?>
+		</div>
+	<?php endif; ?>
+</div>
 
 <main id="primary" class="kh-main">
 	<div class="kh-container">

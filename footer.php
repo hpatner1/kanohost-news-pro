@@ -13,7 +13,11 @@ $kh_hide_footer = is_page() && '1' === get_post_meta( get_the_ID(), 'kh_page_hid
 $show_cats      = (bool) kh_news_get_option( 'show_footer_cats', 1 );
 $show_social    = (bool) kh_news_get_option( 'show_footer_social', 1 );
 $show_top       = (bool) kh_news_get_option( 'show_back_to_top', 1 );
-$footer_cols    = absint( kh_news_get_option( 'footer_columns', 3 ) );
+$footer_cols    = min( 4, max( 1, absint( kh_news_get_option( 'footer_columns', 3 ) ) ) );
+$footer_layout  = kh_news_get_option( 'footer_layout', 'columns' );
+if ( ! in_array( $footer_layout, array( 'columns', 'classic', 'minimal', 'brand' ), true ) ) {
+	$footer_layout = 'columns';
+}
 
 $footer_cats = ( ! $kh_hide_footer && $show_cats ) ? get_categories( array(
 	'orderby'    => 'count',
@@ -27,42 +31,46 @@ $footer_cats = ( ! $kh_hide_footer && $show_cats ) ? get_categories( array(
 <?php if ( ! $kh_hide_footer ) : ?>
 <footer class="kh-footer">
 	<div class="kh-container">
-		<div class="kh-footer-grid">
-			<div class="kh-footer-column">
-				<?php if ( is_active_sidebar( 'footer-1' ) ) : ?>
-					<?php dynamic_sidebar( 'footer-1' ); ?>
-				<?php else : ?>
-				<h3 class="kh-footer-title">
-					<?php echo esc_html( get_bloginfo( 'name' ) ); ?>
-				</h3>
-				<p class="kh-footer-desc">
-					<?php echo esc_html( get_bloginfo( 'description' ) ); ?>
-				</p>
-				<?php if ( $show_social ) : ?>
-					<?php kh_news_render_social_links( 'kh-footer-social' ); ?>
-				<?php endif; ?>
-				<?php endif; ?>
+		<?php if ( 'brand' === $footer_layout ) : ?>
+			<div class="kh-footer-grid kh-footer-brand-grid">
+				<div class="kh-footer-column kh-footer-brand">
+					<h3 class="kh-footer-title">
+						<?php echo esc_html( get_bloginfo( 'name' ) ); ?>
+					</h3>
+					<p class="kh-footer-desc">
+						<?php echo esc_html( get_bloginfo( 'description' ) ); ?>
+					</p>
+					<?php if ( $show_social ) : ?>
+						<?php kh_news_render_social_links( 'kh-footer-social' ); ?>
+					<?php endif; ?>
+				</div>
 			</div>
-
-			<?php if ( $footer_cols >= 2 ) : ?>
+		<?php elseif ( 'minimal' === $footer_layout ) : ?>
+			<div class="kh-footer-grid kh-footer-minimal-grid">
 				<div class="kh-footer-column">
-					<?php if ( is_active_sidebar( 'footer-2' ) ) : ?>
-						<?php dynamic_sidebar( 'footer-2' ); ?>
-					<?php elseif ( 3 === $footer_cols && $show_cats ) : ?>
-						<h4 class="kh-footer-heading"><?php esc_html_e( 'Categories', 'kanohost-news-pro' ); ?></h4>
-						<?php if ( ! empty( $footer_cats ) ) : ?>
-							<ul class="kh-footer-cat-list">
-								<?php foreach ( $footer_cats as $cat ) : ?>
-									<li>
-										<a href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>">
-											<?php echo esc_html( $cat->name ); ?>
-										</a>
-									</li>
-								<?php endforeach; ?>
-							</ul>
-						<?php endif; ?>
+					<h3 class="kh-footer-title">
+						<?php echo esc_html( get_bloginfo( 'name' ) ); ?>
+					</h3>
+					<p class="kh-footer-desc">
+						<?php echo esc_html( get_bloginfo( 'description' ) ); ?>
+					</p>
+					<?php if ( $show_social ) : ?>
+						<?php kh_news_render_social_links( 'kh-footer-social' ); ?>
+					<?php endif; ?>
+				</div>
+				<div class="kh-footer-column">
+					<h4 class="kh-footer-heading"><?php esc_html_e( 'Categories', 'kanohost-news-pro' ); ?></h4>
+					<?php if ( ! empty( $footer_cats ) ) : ?>
+						<ul class="kh-footer-cat-list">
+							<?php foreach ( $footer_cats as $cat ) : ?>
+								<li>
+									<a href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>">
+										<?php echo esc_html( $cat->name ); ?>
+									</a>
+								</li>
+							<?php endforeach; ?>
+						</ul>
 					<?php else : ?>
-						<h4 class="kh-footer-heading"><?php esc_html_e( 'Quick Links', 'kanohost-news-pro' ); ?></h4>
 						<nav aria-label="<?php esc_attr_e( 'Footer Menu', 'kanohost-news-pro' ); ?>">
 							<?php
 							wp_nav_menu( array(
@@ -75,13 +83,35 @@ $footer_cats = ( ! $kh_hide_footer && $show_cats ) ? get_categories( array(
 						</nav>
 					<?php endif; ?>
 				</div>
-			<?php endif; ?>
-
-			<?php if ( 3 === $footer_cols ) : ?>
+			</div>
+		<?php elseif ( 'classic' === $footer_layout ) : ?>
+			<div class="kh-footer-grid kh-footer-classic-grid">
 				<div class="kh-footer-column">
-					<?php if ( is_active_sidebar( 'footer-3' ) ) : ?>
-						<?php dynamic_sidebar( 'footer-3' ); ?>
-					<?php elseif ( $show_cats ) : ?>
+					<h3 class="kh-footer-title">
+						<?php echo esc_html( get_bloginfo( 'name' ) ); ?>
+					</h3>
+					<p class="kh-footer-desc">
+						<?php echo esc_html( get_bloginfo( 'description' ) ); ?>
+					</p>
+					<?php if ( $show_social ) : ?>
+						<?php kh_news_render_social_links( 'kh-footer-social' ); ?>
+					<?php endif; ?>
+				</div>
+				<div class="kh-footer-column">
+					<h4 class="kh-footer-heading"><?php esc_html_e( 'Categories', 'kanohost-news-pro' ); ?></h4>
+					<?php if ( ! empty( $footer_cats ) ) : ?>
+						<ul class="kh-footer-cat-list">
+							<?php foreach ( $footer_cats as $cat ) : ?>
+								<li>
+									<a href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>">
+										<?php echo esc_html( $cat->name ); ?>
+									</a>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				</div>
+				<div class="kh-footer-column">
 					<h4 class="kh-footer-heading"><?php esc_html_e( 'Quick Links', 'kanohost-news-pro' ); ?></h4>
 					<nav aria-label="<?php esc_attr_e( 'Footer Menu', 'kanohost-news-pro' ); ?>">
 						<?php
@@ -93,10 +123,78 @@ $footer_cats = ( ! $kh_hide_footer && $show_cats ) ? get_categories( array(
 						) );
 						?>
 					</nav>
+				</div>
+			</div>
+		<?php else : ?>
+			<div class="kh-footer-grid">
+				<div class="kh-footer-column">
+					<?php if ( is_active_sidebar( 'footer-1' ) ) : ?>
+						<?php dynamic_sidebar( 'footer-1' ); ?>
+					<?php else : ?>
+						<h3 class="kh-footer-title">
+							<?php echo esc_html( get_bloginfo( 'name' ) ); ?>
+						</h3>
+						<p class="kh-footer-desc">
+							<?php echo esc_html( get_bloginfo( 'description' ) ); ?>
+						</p>
+						<?php if ( $show_social ) : ?>
+							<?php kh_news_render_social_links( 'kh-footer-social' ); ?>
+						<?php endif; ?>
 					<?php endif; ?>
 				</div>
-			<?php endif; ?>
-		</div>
+
+				<?php for ( $col = 2; $col <= $footer_cols; $col++ ) : ?>
+					<div class="kh-footer-column">
+						<?php if ( is_active_sidebar( 'footer-' . $col ) ) : ?>
+							<?php dynamic_sidebar( 'footer-' . $col ); ?>
+						<?php elseif ( 2 === $col ) : ?>
+							<?php if ( $show_cats ) : ?>
+								<h4 class="kh-footer-heading"><?php esc_html_e( 'Categories', 'kanohost-news-pro' ); ?></h4>
+								<?php if ( ! empty( $footer_cats ) ) : ?>
+									<ul class="kh-footer-cat-list">
+										<?php foreach ( $footer_cats as $cat ) : ?>
+											<li>
+												<a href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>">
+													<?php echo esc_html( $cat->name ); ?>
+												</a>
+											</li>
+										<?php endforeach; ?>
+									</ul>
+								<?php endif; ?>
+							<?php else : ?>
+								<h4 class="kh-footer-heading"><?php esc_html_e( 'Quick Links', 'kanohost-news-pro' ); ?></h4>
+								<nav aria-label="<?php esc_attr_e( 'Footer Menu', 'kanohost-news-pro' ); ?>">
+									<?php
+									wp_nav_menu( array(
+										'theme_location' => 'footer',
+										'container'      => false,
+										'menu_class'     => 'kh-footer-menu',
+										'fallback_cb'    => false,
+									) );
+									?>
+								</nav>
+							<?php endif; ?>
+						<?php elseif ( 3 === $col || 4 === $col ) : ?>
+							<?php if ( 3 === $col ) : ?>
+								<h4 class="kh-footer-heading"><?php esc_html_e( 'Quick Links', 'kanohost-news-pro' ); ?></h4>
+								<nav aria-label="<?php esc_attr_e( 'Footer Menu', 'kanohost-news-pro' ); ?>">
+									<?php
+									wp_nav_menu( array(
+										'theme_location' => 'footer',
+										'container'      => false,
+										'menu_class'     => 'kh-footer-menu',
+										'fallback_cb'    => false,
+									) );
+									?>
+								</nav>
+							<?php else : ?>
+								<?php echo kh_news_render_newsletter_cta( array( 'style' => 'dark' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+							<?php endif; ?>
+						<?php endif; ?>
+					</div>
+				<?php endfor; ?>
+			</div>
+		<?php endif; ?>
 
 		<div class="kh-footer-bottom">
 			<span class="kh-footer-copyright" data-site="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>">
@@ -125,6 +223,10 @@ $footer_cats = ( ! $kh_hide_footer && $show_cats ) ? get_categories( array(
 <?php endif; ?>
 
 <?php if ( kh_news_get_option( 'enable_mobile_bottom_bar', 1 ) ) : ?>
+	<?php
+	$kh_mb_cats     = get_categories( array( 'orderby' => 'count', 'order' => 'DESC', 'number' => 1, 'hide_empty' => true ) );
+	$kh_mb_cat_url  = ! empty( $kh_mb_cats ) ? get_category_link( $kh_mb_cats[0]->term_id ) : home_url( '/' );
+	?>
 	<!-- Thumb-Friendly Mobile Bottom Quick Bar -->
 	<nav class="kh-mobile-bottom-bar" aria-label="<?php esc_attr_e( 'Mobile quick navigation', 'kanohost-news-pro' ); ?>">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="kh-mb-item <?php echo esc_attr( is_front_page() || is_home() ? 'is-active' : '' ); ?>">
@@ -137,20 +239,30 @@ $footer_cats = ( ! $kh_hide_footer && $show_cats ) ? get_categories( array(
 				<span><?php esc_html_e( 'Search', 'kanohost-news-pro' ); ?></span>
 			</button>
 		<?php endif; ?>
-		<?php if ( kh_news_get_option( 'enable_bookmarks', 1 ) ) : ?>
+		<?php if ( kh_news_get_option( 'mobile_bar_categories', 1 ) ) : ?>
+			<a href="<?php echo esc_url( $kh_mb_cat_url ); ?>" class="kh-mb-item">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+				<span><?php esc_html_e( 'Topics', 'kanohost-news-pro' ); ?></span>
+			</a>
+		<?php endif; ?>
+		<?php if ( kh_news_get_option( 'enable_bookmarks', 1 ) && kh_news_get_option( 'mobile_bar_saved', 1 ) ) : ?>
 			<button type="button" class="kh-mb-item" data-trigger="kh-bookmarks-toggle">
 				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
 				<span><?php esc_html_e( 'Saved', 'kanohost-news-pro' ); ?></span>
 			</button>
 		<?php endif; ?>
-		<button type="button" class="kh-mb-item" data-trigger="kh-mobile-toggle">
-			<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-			<span><?php esc_html_e( 'Menu', 'kanohost-news-pro' ); ?></span>
-		</button>
-		<button type="button" class="kh-mb-item" data-trigger="kh-back-to-top">
-			<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
-			<span><?php esc_html_e( 'Top', 'kanohost-news-pro' ); ?></span>
-		</button>
+		<?php if ( kh_news_get_option( 'mobile_bar_menu', 1 ) ) : ?>
+			<button type="button" class="kh-mb-item" data-trigger="kh-mobile-toggle">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+				<span><?php esc_html_e( 'Menu', 'kanohost-news-pro' ); ?></span>
+			</button>
+		<?php endif; ?>
+		<?php if ( kh_news_get_option( 'mobile_bar_top', 1 ) ) : ?>
+			<button type="button" class="kh-mb-item" data-trigger="kh-back-to-top">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+				<span><?php esc_html_e( 'Top', 'kanohost-news-pro' ); ?></span>
+			</button>
+		<?php endif; ?>
 	</nav>
 <?php endif; ?>
 

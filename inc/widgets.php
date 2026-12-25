@@ -323,10 +323,293 @@ class KH_News_Widget_Newsletter extends WP_Widget {
 	}
 }
 
+/**
+ * 5. Kanohost: Tag Chips Widget
+ */
+class KH_News_Widget_Tags extends WP_Widget {
+	public function __construct() {
+		parent::__construct(
+			'kh_news_tags',
+			__( 'Kanohost: Topic Chips', 'kanohost-news-pro' ),
+			array( 'description' => __( 'Display popular tags as modern clickable chip buttons.', 'kanohost-news-pro' ) )
+		);
+	}
+
+	public function widget( $args, $instance ) {
+		$title      = ! empty( $instance['title'] ) ? $instance['title'] : __( 'Popular Topics', 'kanohost-news-pro' );
+		$limit      = ! empty( $instance['limit'] ) ? min( 30, max( 2, absint( $instance['limit'] ) ) ) : 12;
+		$show_count = ! empty( $instance['show_count'] );
+
+		$tags = get_tags( array(
+			'orderby' => 'count',
+			'order'   => 'DESC',
+			'number'  => $limit,
+			'hide_empty' => true,
+		) );
+		if ( empty( $tags ) ) {
+			return;
+		}
+
+		echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( $title ) {
+			echo $args['before_title'] . esc_html( apply_filters( 'widget_title', $title ) ) . $args['after_title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		echo '<div class="kh-tag-cloud">';
+		foreach ( $tags as $tag ) {
+			echo '<a class="kh-tag-chip" href="' . esc_url( get_tag_link( $tag->term_id ) ) . '">';
+			echo esc_html( $tag->name );
+			if ( $show_count ) {
+				echo ' <span class="kh-chip-count">' . esc_html( number_format_i18n( $tag->count ) ) . '</span>';
+			}
+			echo '</a>';
+		}
+		echo '</div>';
+		echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	public function form( $instance ) {
+		$title      = isset( $instance['title'] ) ? $instance['title'] : __( 'Popular Topics', 'kanohost-news-pro' );
+		$limit      = isset( $instance['limit'] ) ? absint( $instance['limit'] ) : 12;
+		$show_count = ! empty( $instance['show_count'] );
+		?>
+		<p><label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Title:', 'kanohost-news-pro' ); ?></label>
+			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>"></p>
+		<p><label for="<?php echo esc_attr( $this->get_field_id( 'limit' ) ); ?>"><?php esc_html_e( 'Max Tags:', 'kanohost-news-pro' ); ?></label>
+			<input class="tiny-text" id="<?php echo esc_attr( $this->get_field_id( 'limit' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'limit' ) ); ?>" type="number" min="2" max="30" value="<?php echo esc_attr( (string) $limit ); ?>"></p>
+		<p><label><input type="checkbox" name="<?php echo esc_attr( $this->get_field_name( 'show_count' ) ); ?>" value="1" <?php checked( $show_count ); ?>> <?php esc_html_e( 'Show tag counts', 'kanohost-news-pro' ); ?></label></p>
+		<?php
+	}
+
+	public function update( $new_instance, $old_instance ) {
+		return array(
+			'title'      => sanitize_text_field( $new_instance['title'] ?? '' ),
+			'limit'      => min( 30, max( 2, absint( $new_instance['limit'] ?? 12 ) ) ),
+			'show_count' => ! empty( $new_instance['show_count'] ) ? 1 : 0,
+		);
+	}
+}
+
+/**
+ * 6. Kanohost: Advertisement HTML Widget
+ */
+class KH_News_Widget_Ad extends WP_Widget {
+	public function __construct() {
+		parent::__construct(
+			'kh_news_ad',
+			__( 'Kanohost: Advertisement', 'kanohost-news-pro' ),
+			array( 'description' => __( 'Embed a custom HTML banner or ad code in any widget area.', 'kanohost-news-pro' ) )
+		);
+	}
+
+	public function widget( $args, $instance ) {
+		$title = ! empty( $instance['title'] ) ? $instance['title'] : '';
+		$html  = isset( $instance['html'] ) ? $instance['html'] : '';
+
+		echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( $title ) {
+			echo $args['before_title'] . esc_html( apply_filters( 'widget_title', $title ) ) . $args['after_title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		if ( '' !== trim( (string) $html ) ) {
+			echo '<div class="kh-widget-ad">' . wp_kses_post( (string) $html ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	public function form( $instance ) {
+		$title = isset( $instance['title'] ) ? $instance['title'] : '';
+		$html  = isset( $instance['html'] ) ? $instance['html'] : '';
+		?>
+		<p><label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Title (optional):', 'kanohost-news-pro' ); ?></label>
+			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>"></p>
+		<p><label for="<?php echo esc_attr( $this->get_field_id( 'html' ) ); ?>"><?php esc_html_e( 'Ad / HTML Code:', 'kanohost-news-pro' ); ?></label>
+			<textarea class="widefat code" rows="6" id="<?php echo esc_attr( $this->get_field_id( 'html' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'html' ) ); ?>"><?php echo esc_textarea( $html ); ?></textarea></p>
+		<?php
+	}
+
+	public function update( $new_instance, $old_instance ) {
+		return array(
+			'title' => sanitize_text_field( $new_instance['title'] ?? '' ),
+			'html'  => wp_kses_post( $new_instance['html'] ?? '' ),
+		);
+	}
+}
+
+/**
+ * 7. Kanohost: Author Card Widget
+ */
+class KH_News_Widget_Author extends WP_Widget {
+	public function __construct() {
+		parent::__construct(
+			'kh_news_author',
+			__( 'Kanohost: Author Card', 'kanohost-news-pro' ),
+			array( 'description' => __( 'Display a clean author bio card with avatar and social-free profile link.', 'kanohost-news-pro' ) )
+		);
+	}
+
+	public function widget( $args, $instance ) {
+		$title        = ! empty( $instance['title'] ) ? $instance['title'] : __( 'About the Author', 'kanohost-news-pro' );
+		$show_avatar  = ! empty( $instance['show_avatar'] );
+		$show_bio     = ! empty( $instance['show_bio'] );
+		$description  = ! empty( $instance['description'] ) ? $instance['description'] : '';
+
+		$user_id    = get_the_author_meta( 'ID' );
+		$author     = get_userdata( $user_id );
+		if ( ! $author ) {
+			return;
+		}
+
+		echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( $title ) {
+			echo $args['before_title'] . esc_html( apply_filters( 'widget_title', $title ) ) . $args['after_title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		?>
+		<div class="kh-widget-author">
+			<?php if ( $show_avatar ) : ?>
+				<?php echo get_avatar( $user_id, 96 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php endif; ?>
+			<h4 class="kh-side-title">
+				<a href="<?php echo esc_url( get_author_posts_url( $user_id ) ); ?>"><?php echo esc_html( $author->display_name ); ?></a>
+			</h4>
+			<?php if ( $show_bio ) : ?>
+				<?php
+				$bio = $description ? $description : get_the_author_meta( 'description', $user_id );
+				if ( '' !== trim( (string) $bio ) ) {
+					echo '<p class="kh-author-bio">' . esc_html( wp_strip_all_tags( (string) $bio ) ) . '</p>';
+				}
+				?>
+			<?php endif; ?>
+			<a class="kh-btn-ghost kh-btn-sm" href="<?php echo esc_url( get_author_posts_url( $user_id ) ); ?>">
+				<?php esc_html_e( 'View profile', 'kanohost-news-pro' ); ?> &rarr;
+			</a>
+		</div>
+		<?php
+		echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	public function form( $instance ) {
+		$title       = isset( $instance['title'] ) ? $instance['title'] : __( 'About the Author', 'kanohost-news-pro' );
+		$show_avatar = ! empty( $instance['show_avatar'] );
+		$show_bio    = ! empty( $instance['show_bio'] );
+		$description = isset( $instance['description'] ) ? $instance['description'] : '';
+		?>
+		<p><label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Title:', 'kanohost-news-pro' ); ?></label>
+			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>"></p>
+		<p><label><input type="checkbox" name="<?php echo esc_attr( $this->get_field_name( 'show_avatar' ) ); ?>" value="1" <?php checked( $show_avatar ); ?>> <?php esc_html_e( 'Show author avatar', 'kanohost-news-pro' ); ?></label></p>
+		<p><label><input type="checkbox" name="<?php echo esc_attr( $this->get_field_name( 'show_bio' ) ); ?>" value="1" <?php checked( $show_bio ); ?>> <?php esc_html_e( 'Show bio / custom description', 'kanohost-news-pro' ); ?></label></p>
+		<p><label for="<?php echo esc_attr( $this->get_field_id( 'description' ) ); ?>"><?php esc_html_e( 'Custom Description (optional):', 'kanohost-news-pro' ); ?></label>
+			<textarea class="widefat" rows="3" id="<?php echo esc_attr( $this->get_field_id( 'description' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'description' ) ); ?>"><?php echo esc_textarea( $description ); ?></textarea></p>
+		<?php
+	}
+
+	public function update( $new_instance, $old_instance ) {
+		return array(
+			'title'       => sanitize_text_field( $new_instance['title'] ?? '' ),
+			'show_avatar' => ! empty( $new_instance['show_avatar'] ) ? 1 : 0,
+			'show_bio'    => ! empty( $new_instance['show_bio'] ) ? 1 : 0,
+			'description' => sanitize_textarea_field( $new_instance['description'] ?? '' ),
+		);
+	}
+}
+
+/**
+ * 8. Kanohost: Breaking News Widget
+ */
+class KH_News_Widget_Breaking extends WP_Widget {
+	public function __construct() {
+		parent::__construct(
+			'kh_news_breaking',
+			__( 'Kanohost: Breaking Headlines', 'kanohost-news-pro' ),
+			array( 'description' => __( 'A compact pulsing list of the latest headlines, optionally filtered by category.', 'kanohost-news-pro' ) )
+		);
+	}
+
+	public function widget( $args, $instance ) {
+		$title    = ! empty( $instance['title'] ) ? $instance['title'] : __( 'Breaking News', 'kanohost-news-pro' );
+		$count    = ! empty( $instance['count'] ) ? min( 10, max( 1, absint( $instance['count'] ) ) ) : 5;
+		$category = ! empty( $instance['category'] ) ? absint( $instance['category'] ) : 0;
+
+		$q_args = array(
+			'post_type'           => 'post',
+			'post_status'         => 'publish',
+			'posts_per_page'      => $count,
+			'orderby'             => 'date',
+			'order'               => 'DESC',
+			'ignore_sticky_posts' => 1,
+			'no_found_rows'       => true,
+		);
+		if ( $category > 0 ) {
+			$q_args['cat'] = $category;
+		}
+
+		$query = new WP_Query( $q_args );
+		if ( ! $query->have_posts() ) {
+			return;
+		}
+
+		echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		if ( $title ) {
+			echo $args['before_title'] . esc_html( apply_filters( 'widget_title', $title ) ) . $args['after_title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		echo '<ol class="kh-ranked-list kh-breaking-list">';
+		while ( $query->have_posts() ) {
+			$query->the_post();
+			?>
+			<li class="kh-ranked-item kh-breaking-item">
+				<span class="kh-pulse-dot" aria-hidden="true"></span>
+				<div>
+					<a href="<?php echo esc_url( get_permalink() ); ?>"><?php echo esc_html( get_the_title() ); ?></a>
+					<div class="kh-meta">
+						<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
+					</div>
+				</div>
+			</li>
+			<?php
+		}
+		echo '</ol>';
+		wp_reset_postdata();
+		echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+
+	public function form( $instance ) {
+		$title    = isset( $instance['title'] ) ? $instance['title'] : __( 'Breaking News', 'kanohost-news-pro' );
+		$count    = isset( $instance['count'] ) ? absint( $instance['count'] ) : 5;
+		$category = isset( $instance['category'] ) ? absint( $instance['category'] ) : 0;
+		?>
+		<p><label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Title:', 'kanohost-news-pro' ); ?></label>
+			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>"></p>
+		<p><label for="<?php echo esc_attr( $this->get_field_id( 'count' ) ); ?>"><?php esc_html_e( 'Number of Headlines:', 'kanohost-news-pro' ); ?></label>
+			<input class="tiny-text" id="<?php echo esc_attr( $this->get_field_id( 'count' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'count' ) ); ?>" type="number" min="1" max="10" value="<?php echo esc_attr( (string) $count ); ?>"></p>
+		<p><label for="<?php echo esc_attr( $this->get_field_id( 'category' ) ); ?>"><?php esc_html_e( 'Category:', 'kanohost-news-pro' ); ?></label>
+			<?php
+			wp_dropdown_categories( array(
+				'show_option_all' => __( 'All Categories', 'kanohost-news-pro' ),
+				'name'            => $this->get_field_name( 'category' ),
+				'id'              => $this->get_field_id( 'category' ),
+				'selected'        => $category,
+				'class'           => 'widefat',
+				'hide_empty'      => false,
+			) );
+			?></p>
+		<?php
+	}
+
+	public function update( $new_instance, $old_instance ) {
+		return array(
+			'title'    => sanitize_text_field( $new_instance['title'] ?? '' ),
+			'count'    => min( 10, max( 1, absint( $new_instance['count'] ?? 5 ) ) ),
+			'category' => absint( $new_instance['category'] ?? 0 ),
+		);
+	}
+}
+
 function kh_news_register_custom_widgets() {
 	register_widget( 'KH_News_Widget_Posts' );
 	register_widget( 'KH_News_Widget_Categories' );
 	register_widget( 'KH_News_Widget_Social' );
 	register_widget( 'KH_News_Widget_Newsletter' );
+	register_widget( 'KH_News_Widget_Tags' );
+	register_widget( 'KH_News_Widget_Ad' );
+	register_widget( 'KH_News_Widget_Author' );
+	register_widget( 'KH_News_Widget_Breaking' );
 }
 add_action( 'widgets_init', 'kh_news_register_custom_widgets' );

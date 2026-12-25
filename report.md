@@ -12,14 +12,28 @@ Hanyoyin fayilolin da ke cikin rahoton suna amfani da relative links domin su yi
 | Siffa | Bayani |
 | :--- | :--- |
 | **Sunan Theme** | Kanohost News Pro |
-| **Sigar Yanzu (Version)** | `1.8.1` (daga `1.0.0`) |
+| **Sigar Yanzu (Version)** | `2.3.0` (daga `1.8.1`) |
 | **Manufar Gyara** | Zane na zamani (Modern & Clean), Responsive Design, Tsaftar Code, da Karfafaffen Tsaro (Security Hardening) |
-| **Ranar Sabuntawa ta Karshe** | 2026-12-21 |
-| **Matsayin Gwaji** | Duk fayilolin PHP 20 sun wuce `php -l` kuma JS 3/3 sun wuce `node --check` |
+| **Ranar Sabuntawa ta Karshe** | 2026-12-24 |
+| **Matsayin Gwaji** | Duk fayilolin PHP 24 sun wuce `php -l` kuma JS 3/3 sun wuce `node --check` |
 
 ---
 
 ## Tarihin Sabuntawa (Update Log)
+
+### [2.3.0] — 2026-12-24: Upgrade & Hardening Plan (Phase 1–4)
+- **Security:** Kara `Content-Security-Policy: upgrade-insecure-requests` a [functions.php](./functions.php); saka `validate_callback` da `Cache-Control: public, max-age=120` a REST endpoint `GET /wp-json/kanohost/v1/posts` a [inc/rest-and-blocks-plus.php](./inc/rest-and-blocks-plus.php).
+- **i18n & Escaping:** Gyara hard-coded `Tags:` zuwa `esc_html__( 'Tags:', 'kanohost-news-pro' )` a [single.php](./single.php:155).
+- **Avatar Lazy Loading:** Kara `loading => lazy` a dukkan `get_avatar()` kiran a [template-parts/content-card.php](./template-parts/content-card.php:61), [single.php](./single.php:161), da [inc/rest-and-blocks-plus.php](./inc/rest-and-blocks-plus.php:255).
+- **Inline Styles Removed:** Cire dukkan inline `style="..."` zuwa classes a `assets/css/theme.css` a [404.php](./404.php), [archive.php](./archive.php), [index.php](./index.php), [search.php](./search.php).
+- **Mobile Touch Targets:** Saka CSS skeleton loader (`kh-skeleton`) da fade transition (`kh-fade-enter`) a [assets/css/theme.css](./assets/css/theme.css).
+- **Settings:** Sauke `mobile_drawer_style` duplicate a tab Header a [inc/admin-settings.php](./inc/admin-settings.php); saka `body_font_size`, `body_line_height`, `heading_font_size` da `postMessage` live preview a [inc/customizer.php](./inc/customizer.php); saka Clear Transients Cache button a tab Tools a [inc/tools.php](./inc/tools.php).
+- **Performance:** Kara `fetchpriority="high"` ga hero/featured hotuna (`index.php:48`, `single.php:79`); kara `decoding="async"` ga card/thumbnail hotuna; saka transient caching (ticker 15 minti, category rail 30 minti) a [header.php](./header.php) da invalidation a [functions.php](./functions.php) `save_post` + `edited_category`.
+- **SEO JSON-LD:** Ci gaba [inc/seo-schema.php](./inc/seo-schema.php) mai `WebSite` (tare da `SearchAction`), `BreadcrumbList`, da `NewsArticle` a `wp_head`.
+- **Assets:** Compress `screenshot.png` daga `1816 KB` zuwa `~250 KB`; sabunta `report.md` zuwa `v2.3.0`.
+- **Gwaji:** PHP `24/24` OK (`php -l`) · JS `3/3` OK (`node --check`).
+
+---
 
 ### [1.6.0] — 2026-12-21: Matakai na 5, 6 & 7 na UPGRADE-PLAN.md (Tools, Ads, SEO Schema & English UI)
 - **Tools & Starter Presets:** An ƙirƙiri [inc/tools.php](./inc/tools.php) tare da **Starter Layouts** (*News*, *Magazine*, *Minimal*), **Export/Import JSON**, da **Reset to Defaults** masu nonces & capability checks.

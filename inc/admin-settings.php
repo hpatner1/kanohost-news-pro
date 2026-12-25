@@ -193,14 +193,7 @@ function kh_news_render_settings_page() {
 									'default'  => __( 'Default (Logo left, menu right)', 'kanohost-news-pro' ),
 									'centered' => __( 'Centered Logo', 'kanohost-news-pro' ),
 									'compact'  => __( 'Compact', 'kanohost-news-pro' ),
-								)
-							);
-							kh_news_field_select(
-								'mobile_drawer_style',
-								__( 'Mobile Menu Drawer Style', 'kanohost-news-pro' ),
-								array(
-									'full-width' => __( 'Full Width', 'kanohost-news-pro' ),
-									'compact'    => __( 'Compact Dropdown', 'kanohost-news-pro' ),
+									'split'    => __( 'Split (Menu centered between logo & actions)', 'kanohost-news-pro' ),
 								)
 							);
 							kh_news_field_checkbox( 'sticky_header', __( 'Sticky Header', 'kanohost-news-pro' ), __( 'Pin header to the top while scrolling', 'kanohost-news-pro' ) );
@@ -262,6 +255,13 @@ function kh_news_render_settings_page() {
 							kh_news_field_checkbox( 'mobile_show_topbar', __( 'Show Breaking Top Bar on Mobile', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'mobile_show_cat_rail', __( 'Show Category Rail on Mobile', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'mobile_hide_excerpt', __( 'Compact Mobile Cards', 'kanohost-news-pro' ), __( 'Hide card excerpts on small phone screens for tighter scrolling', 'kanohost-news-pro' ) );
+							kh_news_field_checkbox( 'mobile_drawer_show_search', __( 'Search Box in Mobile Drawer', 'kanohost-news-pro' ) );
+							kh_news_field_checkbox( 'mobile_drawer_show_categories', __( 'Category Chips in Mobile Drawer', 'kanohost-news-pro' ) );
+							kh_news_field_checkbox( 'mobile_drawer_show_newsletter', __( 'Newsletter Box in Mobile Drawer', 'kanohost-news-pro' ) );
+							kh_news_field_checkbox( 'mobile_bar_categories', __( 'Bottom Bar: Categories', 'kanohost-news-pro' ) );
+							kh_news_field_checkbox( 'mobile_bar_saved', __( 'Bottom Bar: Saved', 'kanohost-news-pro' ) );
+							kh_news_field_checkbox( 'mobile_bar_menu', __( 'Bottom Bar: Menu', 'kanohost-news-pro' ) );
+							kh_news_field_checkbox( 'mobile_bar_top', __( 'Bottom Bar: Back to Top', 'kanohost-news-pro' ) );
 							kh_news_field_select(
 								'mobile_card_img_ratio',
 								__( 'Mobile Card Image Ratio', 'kanohost-news-pro' ),
@@ -392,9 +392,20 @@ function kh_news_render_settings_page() {
 								'footer_columns',
 								__( 'Footer Columns', 'kanohost-news-pro' ),
 								array(
+									'4' => __( '4 Columns', 'kanohost-news-pro' ),
 									'3' => __( '3 Columns', 'kanohost-news-pro' ),
 									'2' => __( '2 Columns', 'kanohost-news-pro' ),
 									'1' => __( '1 Column', 'kanohost-news-pro' ),
+								)
+							);
+							kh_news_field_select(
+								'footer_layout',
+								__( 'Footer Layout Style', 'kanohost-news-pro' ),
+								array(
+									'columns' => __( 'Widget Columns (uses footer widget areas)', 'kanohost-news-pro' ),
+									'classic' => __( 'Classic (About, Categories, Quick Links)', 'kanohost-news-pro' ),
+									'minimal' => __( 'Minimal (About + Categories)', 'kanohost-news-pro' ),
+									'brand'   => __( 'Brand (Centered single column)', 'kanohost-news-pro' ),
 								)
 							);
 							kh_news_field_checkbox( 'show_footer_cats', __( 'Show Categories Column', 'kanohost-news-pro' ) );

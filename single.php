@@ -76,7 +76,7 @@ get_header();
 				<?php $kh_featured_style = kh_news_resolve_setting( 'featured_style', get_the_ID() ); ?>
 				<?php if ( has_post_thumbnail() && 'hidden' !== $kh_featured_style ) : ?>
 					<div class="kh-article-featured-img">
-						<?php the_post_thumbnail( 'wide' === $kh_featured_style ? 'full' : 'large', array( 'itemprop' => 'image' ) ); ?>
+						<?php the_post_thumbnail( 'wide' === $kh_featured_style ? 'full' : 'large', array( 'itemprop' => 'image', 'fetchpriority' => 'high' ) ); ?>
 					</div>
 				<?php endif; ?>
 
@@ -152,13 +152,13 @@ get_header();
 				</div>
 				<?php endif; ?>
 
-				<?php the_tags( '<div class="kh-article-tags"><span>Tags:</span> ', ' ', '</div>' ); ?>
+				<?php the_tags( '<div class="kh-article-tags"><span>' . esc_html__( 'Tags:', 'kanohost-news-pro' ) . '</span> ', ' ', '</div>' ); ?>
 
 				<?php if ( kh_news_resolve_setting( 'show_author_box', get_the_ID() ) ) : ?>
 				<!-- Author Bio Box -->
 				<div class="kh-author-box">
 					<div class="kh-author-avatar">
-						<?php echo get_avatar( get_the_author_meta( 'ID' ), 68, '', get_the_author() ); ?>
+						<?php echo get_avatar( get_the_author_meta( 'ID' ), 68, '', get_the_author(), array( 'loading' => 'lazy' ) ); ?>
 					</div>
 					<div>
 						<h3 class="kh-author-name"><?php echo esc_html( get_the_author() ); ?></h3>

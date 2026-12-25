@@ -1,0 +1,34 @@
+# Design, QA & planning artifacts (not part of the theme)
+screenshot.png
+prototype.html
+PHASE-0-AUDIT.md
+PHASE-1-IA-WIREFRAMES.md
+PHASE-2-VISUAL-DIRECTION.md
+PHASE-3-PROTOTYPE.md
+UI-UX-MAJOR-UPGRADE-PLAN.md
+kanohost_news_pro_upgrade_plan_v2_3_0.md
+
+# Dependencies / build output
+node_modules/
+vendor/
+dist/
+build/
+
+# Logs / caches
+*.log
+cache/
+wp-cache/
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor / tooling
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo

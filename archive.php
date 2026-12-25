@@ -42,8 +42,13 @@ get_header();
 					</div>
 				<?php endif; ?>
 			<?php else : ?>
-				<div class="kh-empty-box">
-					<p style="margin: 0;"><?php esc_html_e( 'No articles found in this archive yet.', 'kanohost-news-pro' ); ?></p>
+				<div class="kh-empty-box kh-archive-empty kh-empty-box--center">
+					<h2 class="kh-empty-title"><?php esc_html_e( 'No articles found', 'kanohost-news-pro' ); ?></h2>
+					<p class="kh-empty-desc"><?php esc_html_e( 'This archive doesn\'t have any published articles yet.', 'kanohost-news-pro' ); ?></p>
+					<div class="kh-empty-actions">
+						<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="kh-btn-primary"><?php esc_html_e( 'Back to Home', 'kanohost-news-pro' ); ?></a>
+						<a href="<?php echo esc_url( home_url( '/category/' ) ); ?>" class="kh-btn-ghost"><?php esc_html_e( 'Browse Categories', 'kanohost-news-pro' ); ?></a>
+					</div>
 				</div>
 			<?php endif; ?>
 		</section>

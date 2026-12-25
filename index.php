@@ -45,7 +45,7 @@ get_header();
 					<article class="kh-hero-card">
 						<a href="<?php echo esc_url( get_permalink( $post->ID ) ); ?>" class="kh-hero-img-wrap">
 							<?php if ( has_post_thumbnail( $post->ID ) ) : ?>
-								<?php echo get_the_post_thumbnail( $post->ID, 'kh-hero', array( 'class' => 'kh-hero-img', 'loading' => 'eager' ) ); ?>
+								<?php echo get_the_post_thumbnail( $post->ID, 'kh-hero', array( 'class' => 'kh-hero-img', 'loading' => 'eager', 'fetchpriority' => 'high' ) ); ?>
 							<?php else : ?>
 								<div class="kh-img-placeholder kh-hero-img" aria-hidden="true"></div>
 							<?php endif; ?>
@@ -53,7 +53,7 @@ get_header();
 								<?php if ( ! empty( $categories ) ) : ?>
 									<span class="kh-badge"><?php echo esc_html( $categories[0]->name ); ?></span>
 								<?php endif; ?>
-								<h1 class="kh-hero-title"><?php echo esc_html( get_the_title( $post->ID ) ); ?></h1>
+								<h1 class="kh-hero-title"><?php echo esc_html( kh_news_get_safe_title( $post->ID ) ); ?></h1>
 								<div class="kh-meta kh-meta-light">
 									<time datetime="<?php echo esc_attr( get_the_date( 'c', $post->ID ) ); ?>">
 										<?php echo esc_html( get_the_date( '', $post->ID ) ); ?>
@@ -87,7 +87,7 @@ get_header();
 										<?php if ( ! empty( $cat ) ) : ?>
 											<span class="kh-badge kh-badge-primary"><?php echo esc_html( $cat[0]->name ); ?></span>
 										<?php endif; ?>
-										<h2 class="kh-hero-tile-title"><?php echo esc_html( get_the_title( $post->ID ) ); ?></h2>
+										<h2 class="kh-hero-tile-title"><?php echo esc_html( kh_news_get_safe_title( $post->ID ) ); ?></h2>
 										<time class="kh-meta kh-meta-light" datetime="<?php echo esc_attr( get_the_date( 'c', $post->ID ) ); ?>">
 											<?php echo esc_html( get_the_date( '', $post->ID ) ); ?>
 										</time>
@@ -120,7 +120,7 @@ get_header();
 							<?php endif; ?>
 							<h3 class="kh-side-title">
 								<a href="<?php echo esc_url( get_permalink( $post->ID ) ); ?>">
-									<?php echo esc_html( get_the_title( $post->ID ) ); ?>
+									<?php echo esc_html( kh_news_get_safe_title( $post->ID ) ); ?>
 								</a>
 							</h3>
 						</div>
@@ -162,7 +162,7 @@ get_header();
 			<?php get_sidebar(); ?>
 		</div>
 	<?php elseif ( is_paged() || empty( $featured_posts ) ) : ?>
-		<div class="kh-empty-box" style="text-align: center;">
+		<div class="kh-empty-box kh-empty-box--center">
 			<h2><?php esc_html_e( 'No articles found', 'kanohost-news-pro' ); ?></h2>
 			<p><?php esc_html_e( 'Please check back soon for the latest updates.', 'kanohost-news-pro' ); ?></p>
 		</div>

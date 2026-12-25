@@ -47,9 +47,9 @@ function kh_news_get_displayed_ids() {
 /**
  * Render a compact thumbnail helper for editorial layouts.
  */
-function kh_news_render_thumb( $post_id, $size = 'kh-card', $class = 'kh-hero-img', $loading = 'lazy' ) {
+function kh_news_render_thumb( $post_id, $size = 'kh-card', $class = 'kh-hero-img', $loading = 'lazy', $decoding = 'async' ) {
 	if ( has_post_thumbnail( $post_id ) ) {
-		echo get_the_post_thumbnail( $post_id, $size, array( 'class' => $class, 'loading' => $loading ) );
+		echo get_the_post_thumbnail( $post_id, $size, array( 'class' => $class, 'loading' => $loading, 'decoding' => $decoding ) );
 	} else {
 		echo '<div class="kh-img-placeholder ' . esc_attr( $class ) . '" aria-hidden="true"></div>';
 	}
@@ -207,16 +207,23 @@ function kh_news_render_section( $atts = array() ) {
 							?>
 							<article class="kh-bento-lead kh-hero-tile">
 								<a href="<?php echo esc_url( get_permalink( $lead->ID ) ); ?>" class="kh-hero-img-wrap">
-									<?php kh_news_render_thumb( $lead->ID, 'kh-hero', 'kh-hero-img', 'eager' ); ?>
+									<?php kh_news_render_thumb( $lead->ID, 'kh-hero', 'kh-hero-img', 'eager', 'sync' ); ?>
 									<div class="kh-hero-overlay">
 										<?php if ( ! empty( $lead_cats ) ) : ?>
 											<span class="kh-badge"><?php echo esc_html( $lead_cats[0]->name ); ?></span>
 										<?php endif; ?>
-										<h3 class="kh-hero-title"><?php echo esc_html( get_the_title( $lead->ID ) ); ?></h3>
+										<h3 class="kh-hero-title"><?php echo esc_html( kh_news_get_safe_title( $lead->ID ) ); ?></h3>
+										<?php if ( ! empty( $args['show_excerpt'] ) ) : ?>
+											<p class="kh-hero-excerpt"><?php echo esc_html( kh_news_get_clean_excerpt( $lead->ID, 16 ) ); ?></p>
+										<?php endif; ?>
 										<div class="kh-meta kh-meta-light">
 											<span><?php echo esc_html( get_the_author_meta( 'display_name', (int) $lead->post_author ) ); ?></span>
 											<span>&bull;</span>
 											<time datetime="<?php echo esc_attr( get_the_date( 'c', $lead->ID ) ); ?>"><?php echo esc_html( get_the_date( '', $lead->ID ) ); ?></time>
+											<?php if ( ! empty( $args['show_excerpt'] ) ) : ?>
+												<span>&bull;</span>
+												<span><?php echo esc_html( kh_news_reading_time( $lead->ID ) ); ?></span>
+											<?php endif; ?>
 										</div>
 									</div>
 								</a>
@@ -230,7 +237,7 @@ function kh_news_render_section( $atts = array() ) {
 											<?php if ( ! empty( $cats ) ) : ?>
 												<span class="kh-badge kh-badge-primary"><?php echo esc_html( $cats[0]->name ); ?></span>
 											<?php endif; ?>
-											<h3 class="kh-hero-tile-title"><?php echo esc_html( get_the_title( $item->ID ) ); ?></h3>
+											<h3 class="kh-hero-tile-title"><?php echo esc_html( kh_news_get_safe_title( $item->ID ) ); ?></h3>
 											<time class="kh-meta kh-meta-light" datetime="<?php echo esc_attr( get_the_date( 'c', $item->ID ) ); ?>"><?php echo esc_html( get_the_date( '', $item->ID ) ); ?></time>
 										</div>
 									</a>
@@ -256,7 +263,7 @@ function kh_news_render_section( $atts = array() ) {
 											<?php if ( ! empty( $cats ) ) : ?>
 												<span class="kh-cat-text"><?php echo esc_html( $cats[0]->name ); ?></span>
 											<?php endif; ?>
-											<h3 class="kh-card-title"><a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( get_the_title( $item->ID ) ); ?></a></h3>
+											<h3 class="kh-card-title"><a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( kh_news_get_safe_title( $item->ID ) ); ?></a></h3>
 										</div>
 									</article>
 								<?php endforeach; ?>
@@ -270,8 +277,8 @@ function kh_news_render_section( $atts = array() ) {
 										<?php if ( ! empty( $lcats ) ) : ?>
 											<span class="kh-badge"><?php echo esc_html( $lcats[0]->name ); ?></span>
 										<?php endif; ?>
-										<h3 class="kh-hero-title"><?php echo esc_html( get_the_title( $lead->ID ) ); ?></h3>
-										<p class="kh-hero-excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt( $lead->ID ), 20, '...' ) ); ?></p>
+										<h3 class="kh-hero-title"><?php echo esc_html( kh_news_get_safe_title( $lead->ID ) ); ?></h3>
+										<p class="kh-hero-excerpt"><?php echo esc_html( kh_news_get_clean_excerpt( $lead->ID ) ); ?></p>
 									</div>
 								</a>
 							</article>
@@ -281,7 +288,7 @@ function kh_news_render_section( $atts = array() ) {
 									<?php foreach ( $right as $item ) : ?>
 										<li class="kh-ranked-item">
 											<div>
-												<a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( get_the_title( $item->ID ) ); ?></a>
+												<a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( kh_news_get_safe_title( $item->ID ) ); ?></a>
 												<div class="kh-meta">
 													<time datetime="<?php echo esc_attr( get_the_date( 'c', $item->ID ) ); ?>"><?php echo esc_html( get_the_date( '', $item->ID ) ); ?></time>
 												</div>
@@ -306,7 +313,7 @@ function kh_news_render_section( $atts = array() ) {
 										<?php if ( ! empty( $cats ) ) : ?>
 											<span class="kh-badge"><?php echo esc_html( $cats[0]->name ); ?></span>
 										<?php endif; ?>
-										<h3 class="kh-hero-tile-title kh-lead-title"><?php echo esc_html( get_the_title( $lead->ID ) ); ?></h3>
+										<h3 class="kh-hero-tile-title kh-lead-title"><?php echo esc_html( kh_news_get_safe_title( $lead->ID ) ); ?></h3>
 										<time class="kh-meta kh-meta-light" datetime="<?php echo esc_attr( get_the_date( 'c', $lead->ID ) ); ?>"><?php echo esc_html( get_the_date( '', $lead->ID ) ); ?></time>
 									</div>
 								</a>
@@ -317,14 +324,14 @@ function kh_news_render_section( $atts = array() ) {
 									<?php foreach ( $rest as $item ) : ?>
 										<?php $rcats = get_the_category( $item->ID ); ?>
 										<article class="kh-side-card">
-											<a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>" class="kh-side-thumb" aria-label="<?php echo esc_attr( get_the_title( $item->ID ) ); ?>">
+											<a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>" class="kh-side-thumb" aria-label="<?php echo esc_attr( kh_news_get_safe_title( $item->ID ) ); ?>">
 												<?php kh_news_render_thumb( $item->ID, 'kh-thumb', '', 'lazy' ); ?>
 											</a>
 											<div>
 												<?php if ( ! empty( $rcats ) ) : ?>
 													<span class="kh-cat-text"><?php echo esc_html( $rcats[0]->name ); ?></span>
 												<?php endif; ?>
-												<h4 class="kh-side-title"><a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( get_the_title( $item->ID ) ); ?></a></h4>
+												<h4 class="kh-side-title"><a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( kh_news_get_safe_title( $item->ID ) ); ?></a></h4>
 												<time class="kh-meta" datetime="<?php echo esc_attr( get_the_date( 'c', $item->ID ) ); ?>"><?php echo esc_html( get_the_date( '', $item->ID ) ); ?></time>
 											</div>
 										</article>
@@ -344,7 +351,7 @@ function kh_news_render_section( $atts = array() ) {
 											<?php if ( ! empty( $cats ) ) : ?>
 												<span class="kh-badge kh-badge-primary"><?php echo esc_html( $cats[0]->name ); ?></span>
 											<?php endif; ?>
-											<h3 class="kh-hero-tile-title"><?php echo esc_html( get_the_title( $item->ID ) ); ?></h3>
+											<h3 class="kh-hero-tile-title"><?php echo esc_html( kh_news_get_safe_title( $item->ID ) ); ?></h3>
 											<time class="kh-meta kh-meta-light" datetime="<?php echo esc_attr( get_the_date( 'c', $item->ID ) ); ?>"><?php echo esc_html( get_the_date( '', $item->ID ) ); ?></time>
 										</div>
 									</a>
@@ -366,8 +373,8 @@ function kh_news_render_section( $atts = array() ) {
 												<span class="kh-cat-text" style="margin:0;"><?php echo esc_html( $cats[0]->name ); ?></span>
 											<?php endif; ?>
 										</div>
-										<h3 class="kh-card-title" style="margin:4px 0;"><a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( get_the_title( $item->ID ) ); ?></a></h3>
-										<p class="kh-card-excerpt" style="margin:0;"><?php echo esc_html( wp_trim_words( get_the_excerpt( $item->ID ), 16, '...' ) ); ?></p>
+										<h3 class="kh-card-title" style="margin:4px 0;"><a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( kh_news_get_safe_title( $item->ID ) ); ?></a></h3>
+										<p class="kh-card-excerpt" style="margin:0;"><?php echo esc_html( kh_news_get_clean_excerpt( $item->ID ) ); ?></p>
 									</div>
 								</li>
 							<?php endforeach; ?>
@@ -384,7 +391,7 @@ function kh_news_render_section( $atts = array() ) {
 											<strong class="kh-opinion-author"><?php echo esc_html( get_the_author_meta( 'display_name', (int) $item->post_author ) ); ?></strong>
 										</div>
 									</div>
-									<h3 class="kh-card-title kh-opinion-title"><a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>">&ldquo;<?php echo esc_html( get_the_title( $item->ID ) ); ?>&rdquo;</a></h3>
+									<h3 class="kh-card-title kh-opinion-title"><a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>">&ldquo;<?php echo esc_html( kh_news_get_safe_title( $item->ID ) ); ?>&rdquo;</a></h3>
 									<time class="kh-meta" datetime="<?php echo esc_attr( get_the_date( 'c', $item->ID ) ); ?>"><?php echo esc_html( get_the_date( '', $item->ID ) ); ?></time>
 								</article>
 							<?php endforeach; ?>
@@ -395,7 +402,7 @@ function kh_news_render_section( $atts = array() ) {
 							<?php foreach ( $posts as $item ) : ?>
 								<li class="kh-ranked-item">
 									<div>
-										<a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( get_the_title( $item->ID ) ); ?></a>
+										<a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( kh_news_get_safe_title( $item->ID ) ); ?></a>
 										<div class="kh-meta">
 											<time datetime="<?php echo esc_attr( get_the_date( 'c', $item->ID ) ); ?>"><?php echo esc_html( get_the_date( '', $item->ID ) ); ?></time>
 										</div>
@@ -416,7 +423,7 @@ function kh_news_render_section( $atts = array() ) {
 										<?php if ( ! empty( $cats ) ) : ?>
 											<span class="kh-cat-text"><?php echo esc_html( $cats[0]->name ); ?></span>
 										<?php endif; ?>
-										<h3 class="kh-card-title"><a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( get_the_title( $item->ID ) ); ?></a></h3>
+										<h3 class="kh-card-title"><a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( kh_news_get_safe_title( $item->ID ) ); ?></a></h3>
 										<time class="kh-meta" datetime="<?php echo esc_attr( get_the_date( 'c', $item->ID ) ); ?>"><?php echo esc_html( get_the_date( '', $item->ID ) ); ?></time>
 									</div>
 								</article>
@@ -492,6 +499,9 @@ function kh_news_render_newsletter_cta( $atts = array() ) {
 		)
 	);
 	$style = in_array( $args['style'], array( 'dark', 'card', 'gradient' ), true ) ? $args['style'] : 'dark';
+	static $instance = 0;
+	$instance++;
+	$email_id = 'kh-nl-email-' . $instance;
 	ob_start();
 	?>
 	<section class="kh-newsletter-cta kh-newsletter--<?php echo esc_attr( $style ); ?>">
@@ -501,8 +511,8 @@ function kh_news_render_newsletter_cta( $atts = array() ) {
 			<p><?php echo esc_html( $args['description'] ); ?></p>
 		</div>
 		<form class="kh-newsletter-form" method="post" action="<?php echo esc_url( $args['action_url'] ); ?>">
-			<label class="skip-link" for="kh-nl-email"><?php esc_html_e( 'Email address', 'kanohost-news-pro' ); ?></label>
-			<input id="kh-nl-email" type="email" name="email" placeholder="<?php esc_attr_e( 'you@example.com', 'kanohost-news-pro' ); ?>" required>
+			<label class="skip-link" for="<?php echo esc_attr( $email_id ); ?>"><?php esc_html_e( 'Email address', 'kanohost-news-pro' ); ?></label>
+			<input id="<?php echo esc_attr( $email_id ); ?>" type="email" name="email" placeholder="<?php esc_attr_e( 'you@example.com', 'kanohost-news-pro' ); ?>" required>
 			<button type="submit" class="kh-btn-primary"><?php echo esc_html( $args['button_text'] ); ?></button>
 		</form>
 	</section>

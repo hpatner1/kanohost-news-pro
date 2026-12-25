@@ -82,6 +82,72 @@ function kh_news_starter_presets() {
 				'footer_columns'     => 2,
 			),
 		),
+		'sports'   => array(
+			'label'       => __( 'Sports', 'kanohost-news-pro' ),
+			'description' => __( 'High-energy sports layout: boxed, centered header, breaking ticker + hero mosaic, grid feed, right sidebar, bold red accent, 3-column footer.', 'kanohost-news-pro' ),
+			'settings'    => array(
+				'site_layout'        => 'boxed',
+				'header_layout'      => 'centered',
+				'sticky_header'      => 1,
+				'show_breaking_news' => 1,
+				'show_hero_mosaic'   => 1,
+				'show_trending'      => 1,
+				'home_layout'        => 'grid',
+				'sidebar_position'   => 'right',
+				'post_layout'        => 'sidebar',
+				'primary_color'      => '#dc2626',
+				'accent_color'       => '#f59e0b',
+				'navy_color'         => '#0f172a',
+				'bg_color'           => '#fef2f2',
+				'body_font'          => 'inter',
+				'heading_font'       => 'inter',
+				'footer_columns'     => 3,
+			),
+		),
+		'tech'     => array(
+			'label'       => __( 'Tech', 'kanohost-news-pro' ),
+			'description' => __( 'Modern tech publication: dark navy header, full-width, compact header, hero mosaic, grid feed, left sidebar, cyan accent, 4-column footer.', 'kanohost-news-pro' ),
+			'settings'    => array(
+				'site_layout'        => 'full-width',
+				'header_layout'      => 'compact',
+				'sticky_header'      => 1,
+				'show_breaking_news' => 1,
+				'show_hero_mosaic'   => 1,
+				'show_trending'      => 1,
+				'home_layout'        => 'grid',
+				'sidebar_position'   => 'left',
+				'post_layout'        => 'sidebar',
+				'primary_color'      => '#0ea5e9',
+				'accent_color'       => '#22d3ee',
+				'navy_color'         => '#020617',
+				'bg_color'           => '#f0f9ff',
+				'body_font'          => 'inter',
+				'heading_font'       => 'inter',
+				'footer_columns'     => 4,
+			),
+		),
+		'elegant'  => array(
+			'label'       => __( 'Elegant', 'kanohost-news-pro' ),
+			'description' => __( 'Premium editorial: boxed, serif headlines, Georgia body, soft rose accent, hero mosaic, list feed, right sidebar, 3-column footer.', 'kanohost-news-pro' ),
+			'settings'    => array(
+				'site_layout'        => 'boxed',
+				'header_layout'      => 'default',
+				'sticky_header'      => 1,
+				'show_breaking_news' => 1,
+				'show_hero_mosaic'   => 1,
+				'show_trending'      => 1,
+				'home_layout'        => 'list',
+				'sidebar_position'   => 'right',
+				'post_layout'        => 'sidebar',
+				'primary_color'      => '#be185d',
+				'accent_color'       => '#9333ea',
+				'navy_color'         => '#1e1b4b',
+				'bg_color'           => '#fdf2f8',
+				'body_font'          => 'georgia',
+				'heading_font'       => 'georgia',
+				'footer_columns'     => 3,
+			),
+		),
 	);
 }
 
@@ -150,14 +216,27 @@ function kh_news_handle_tools_actions() {
 				__( 'Theme settings imported successfully.', 'kanohost-news-pro' ),
 				'updated'
 			);
-		} else {
-			add_settings_error(
-				'kh_news_settings_group',
-				'kh_settings_import_error',
-				__( 'Invalid JSON format. Please check your exported settings file.', 'kanohost-news-pro' ),
-				'error'
-			);
-		}
+	} else {
+		add_settings_error(
+			'kh_news_settings_group',
+			'kh_settings_import_error',
+			__( 'Invalid JSON format. Please check your exported settings file.', 'kanohost-news-pro' ),
+			'error'
+		);
+	}
+}
+
+	// Clear theme transients cache.
+	if ( isset( $_POST['kh_news_action'] ) && 'clear_transients' === sanitize_key( wp_unslash( $_POST['kh_news_action'] ) ) ) {
+		check_admin_referer( 'kh_news_clear_transients_nonce' );
+		delete_transient( 'kh_breaking_ticker_posts' );
+		delete_transient( 'kh_category_rail_cats' );
+		add_settings_error(
+			'kh_news_settings_group',
+			'kh_transients_cleared',
+			__( 'Theme transients cache cleared successfully.', 'kanohost-news-pro' ),
+			'updated'
+		);
 	}
 }
 add_action( 'admin_init', 'kh_news_handle_tools_actions' );
@@ -214,6 +293,15 @@ function kh_news_render_tools_tab() {
 			<button type="submit" class="button" style="color:#b91c1c;border-color:#b91c1c;" onclick="return confirm('Reset all theme settings to defaults?');">
 				<?php esc_html_e( 'Reset All Settings', 'kanohost-news-pro' ); ?>
 			</button>
+		</form>
+
+		<hr>
+		<h2><?php esc_html_e( 'Clear Transients Cache', 'kanohost-news-pro' ); ?></h2>
+		<p class="description"><?php esc_html_e( 'Flush theme transients (Breaking Ticker, Category Rail) to force a fresh fetch on next page load.', 'kanohost-news-pro' ); ?></p>
+		<form method="post" style="margin:12px 0;">
+			<?php wp_nonce_field( 'kh_news_clear_transients_nonce' ); ?>
+			<input type="hidden" name="kh_news_action" value="clear_transients">
+			<button type="submit" class="button"><?php esc_html_e( 'Clear Transients Cache', 'kanohost-news-pro' ); ?></button>
 		</form>
 	</div>
 	<?php

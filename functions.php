@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KH_THEME_VERSION', '2.2.0' );
+define( 'KH_THEME_VERSION', '2.4.0' );
 
 // Load modular theme architecture.
 require_once get_template_directory() . '/inc/options.php';
@@ -20,6 +20,7 @@ require_once get_template_directory() . '/inc/rest-and-blocks-plus.php';
 require_once get_template_directory() . '/inc/meta-boxes.php';
 require_once get_template_directory() . '/inc/widgets.php';
 require_once get_template_directory() . '/inc/tools.php';
+require_once get_template_directory() . '/inc/seo-schema.php';
 
 /**
  * 1. Core Theme Setup & Plugin Support
@@ -54,6 +55,7 @@ function kh_news_setup() {
 
 	register_nav_menus( array(
 		'primary' => esc_html__( 'Primary Menu (Header)', 'kanohost-news-pro' ),
+		'mobile'  => esc_html__( 'Mobile Menu (Drawer)', 'kanohost-news-pro' ),
 		'footer'  => esc_html__( 'Footer Menu', 'kanohost-news-pro' ),
 	) );
 
@@ -78,25 +80,6 @@ function kh_news_scripts() {
 			array( 'kanohost-news-style' ),
 			(string) filemtime( $bundle_css_path )
 		);
-	} else {
-		$main_css_path = get_template_directory() . '/assets/css/main.css';
-		if ( file_exists( $main_css_path ) ) {
-			wp_enqueue_style(
-				'kanohost-news-main',
-				get_template_directory_uri() . '/assets/css/main.css',
-				array( 'kanohost-news-style' ),
-				(string) filemtime( $main_css_path )
-			);
-		}
-		$ux_css_path = get_template_directory() . '/assets/css/ux-refresh.css';
-		if ( file_exists( $ux_css_path ) ) {
-			wp_enqueue_style(
-				'kanohost-news-ux-refresh',
-				get_template_directory_uri() . '/assets/css/ux-refresh.css',
-				array( 'kanohost-news-main' ),
-				(string) filemtime( $ux_css_path )
-			);
-		}
 	}
 
 	// Inject sanitized dynamic CSS variables from Dashboard / Customizer settings.
@@ -154,6 +137,7 @@ function kh_news_widgets_init() {
 		'sidebar-single' => esc_html__( 'Single Article Sidebar', 'kanohost-news-pro' ),
 		'sidebar-archive'=> esc_html__( 'Archive and Search Sidebar', 'kanohost-news-pro' ),
 		'sidebar-page'   => esc_html__( 'Page Sidebar', 'kanohost-news-pro' ),
+		'sidebar-mobile' => esc_html__( 'Mobile Drawer Widgets', 'kanohost-news-pro' ),
 	);
 
 	foreach ( $sidebars as $sidebar_id => $sidebar_name ) {
@@ -168,7 +152,7 @@ function kh_news_widgets_init() {
 		) );
 	}
 
-	for ( $column = 1; $column <= 3; $column++ ) {
+	for ( $column = 1; $column <= 4; $column++ ) {
 		register_sidebar( array(
 			'name'          => sprintf( esc_html__( 'Footer Column %d', 'kanohost-news-pro' ), $column ),
 			'id'            => 'footer-' . $column,
@@ -205,6 +189,7 @@ function kh_news_security_headers() {
 	if ( headers_sent() || is_admin() ) {
 		return;
 	}
+	header( 'Content-Security-Policy: upgrade-insecure-requests' );
 	header( 'X-Content-Type-Options: nosniff' );
 	header( 'X-Frame-Options: SAMEORIGIN' );
 	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
@@ -304,3 +289,60 @@ function kh_news_modify_homepage_query( $query ) {
 	$query->set( 'post__not_in', array_map( 'absint', $featured_ids ) );
 }
 add_action( 'pre_get_posts', 'kh_news_modify_homepage_query' );
+
+/**
+ * Clear theme transients when posts or categories are updated.
+ *
+ * @since 2.3.0
+ */
+function kh_news_clear_transients() {
+	delete_transient( 'kh_breaking_ticker_posts' );
+	delete_transient( 'kh_category_rail_cats' );
+}
+add_action( 'save_post', 'kh_news_clear_transients', 999 );
+add_action( 'edited_category', 'kh_news_clear_transients', 999 );
+
+/**
+ * 9. Helper: Safe post title with fallback for empty titles.
+ * Prevents empty accessible names in links and headings.
+ *
+ * @param int|null $post_id Post ID. Defaults to current post.
+ * @return string Safe title string, never empty.
+ */
+function kh_news_get_safe_title( $post_id = null ) {
+	$post_id = $post_id ? absint( $post_id ) : get_the_ID();
+	$title   = get_the_title( $post_id );
+	if ( '' === trim( (string) $title ) ) {
+		return __( 'Untitled Article', 'kanohost-news-pro' );
+	}
+	return (string) $title;
+}
+
+/**
+ * 10. Helper: Clean excerpt stripped of leading entities/whitespace.
+ * Removes stray &nbsp;, author names, and empty results.
+ *
+ * @param int|null $post_id Post ID. Defaults to current post.
+ * @param int      $length  Max number of words.
+ * @return string Clean excerpt string.
+ */
+function kh_news_get_clean_excerpt( $post_id = null, $length = 18 ) {
+	$post_id = $post_id ? absint( $post_id ) : get_the_ID();
+	$excerpt = get_the_excerpt( $post_id );
+	if ( '' === trim( (string) $excerpt ) ) {
+		$excerpt = get_post_field( 'post_content', $post_id );
+	}
+	$excerpt = wp_strip_all_tags( (string) $excerpt );
+	$excerpt = str_replace( '&nbsp;', '', $excerpt );
+	$excerpt = html_entity_decode( $excerpt, ENT_QUOTES, 'UTF-8' );
+	$title = get_the_title( $post_id );
+	if ( '' !== trim( (string) $title ) && 0 === strpos( $excerpt, $title ) ) {
+		$excerpt = substr( $excerpt, strlen( $title ) );
+	}
+	$excerpt = preg_replace( '/^[\s&]+/', '', $excerpt );
+	$excerpt = trim( $excerpt );
+	if ( '' === $excerpt ) {
+		return __( 'No excerpt available.', 'kanohost-news-pro' );
+	}
+	return wp_trim_words( $excerpt, absint( $length ), '…' );
+}

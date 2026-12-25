@@ -29,23 +29,49 @@ function kh_news_register_rest_routes() {
 				'category' => array(
 					'type'              => 'string',
 					'sanitize_callback' => 'sanitize_title',
+					'validate_callback' => 'kh_news_validate_category',
 					'default'           => '',
 				),
 				'count'    => array(
 					'type'              => 'integer',
 					'sanitize_callback' => 'absint',
+					'validate_callback' => 'kh_news_validate_count',
 					'default'           => 4,
 				),
 				'format'   => array(
 					'type'              => 'string',
 					'sanitize_callback' => 'sanitize_key',
-					'default'           => 'cards', // cards | mini
+					'validate_callback' => 'kh_news_validate_format',
+					'default'           => 'cards',
 				),
 			),
 		)
 	);
 }
 add_action( 'rest_api_init', 'kh_news_register_rest_routes' );
+
+function kh_news_validate_category( $value, $request, $param ) {
+	return is_string( $value ) || '' === $value;
+}
+
+function kh_news_validate_count( $value, $request, $param ) {
+	if ( is_int( $value ) ) {
+		return $value >= 1 && $value <= 8;
+	}
+
+	$value = is_string( $value ) ? trim( $value ) : '';
+
+	return false !== filter_var( $value, FILTER_VALIDATE_INT, array(
+		'options' => array(
+			'min_range' => 1,
+			'max_range' => 8,
+		),
+	) );
+}
+
+function kh_news_validate_format( $value, $request, $param ) {
+	return in_array( $value, array( 'cards', 'mini' ), true );
+}
 
 /**
  * REST callback returning sanitized HTML for Category Tabs or Mega-Dropdown.
@@ -54,9 +80,10 @@ add_action( 'rest_api_init', 'kh_news_register_rest_routes' );
  * @return WP_REST_Response
  */
 function kh_news_rest_get_posts( WP_REST_Request $request ) {
-	$cat_slug = (string) $request->get_param( 'category' );
-	$count    = min( 8, max( 1, absint( $request->get_param( 'count' ) ) ) );
-	$format   = ( 'mini' === $request->get_param( 'format' ) ) ? 'mini' : 'cards';
+	$cat_param = $request->get_param( 'category' );
+	$cat_slug  = is_string( $cat_param ) ? sanitize_title( $cat_param ) : '';
+	$count     = min( 8, max( 1, absint( $request->get_param( 'count' ) ) ) );
+	$format    = ( 'mini' === $request->get_param( 'format' ) ) ? 'mini' : 'cards';
 
 	$q_args = array(
 		'post_type'           => 'post',
@@ -110,7 +137,7 @@ function kh_news_rest_get_posts( WP_REST_Request $request ) {
 	return rest_ensure_response( array(
 		'html'  => (string) ob_get_clean(),
 		'count' => (int) $query->post_count,
-	) );
+	), 200, array( 'Cache-Control' => 'public, max-age=120' ) );
 }
 
 /**
@@ -252,7 +279,7 @@ function kh_news_render_author_strip( $atts = array() ) {
 					?>
 					<article class="kh-card kh-author-card">
 						<div class="kh-author-card-avatar">
-							<?php echo get_avatar( $author->ID, 72, '', $author->display_name ); ?>
+							<?php echo get_avatar( $author->ID, 72, '', $author->display_name, array( 'loading' => 'lazy' ) ); ?>
 						</div>
 						<h3 class="kh-author-card-name">
 							<a href="<?php echo esc_url( get_author_posts_url( $author->ID ) ); ?>">

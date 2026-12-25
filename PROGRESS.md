@@ -8,15 +8,21 @@ Wannan takarda tana bin diddigin aiwatar da [UPGRADE-PLAN.md](./UPGRADE-PLAN.md)
 
 | Siffa | Bayani |
 | :--- | :--- |
-| **Sigar Yanzu (Theme Version)** | `2.2.0` |
-| **Matakin da aka kammala** | Cycling Breaking Ticker, REST API + Interactive Category Tabs Block, Author Strip Block, Header Mega-Dropdown, Ad Slot Polish & Consolidated `theme.css` Bundle ✅ |
+| **Sigar Yanzu (Theme Version)** | `2.3.0` |
+| **Matakin da aka kammala** | `2.3.0` — Upgrade & Hardening Plan (Phase 1–4: Security, UI/UX, Settings, Performance/JSON-LD) ✅ |
 | **Mataki na gaba** | Live WordPress browser QA matrix (`#1` saved for last) |
-| **Ranar Sabuntawa ta Karshe** | 2026-12-22 |
-| **Gwajin Syntax** | PHP `23/23` OK (`php -l`) · JS `3/3` OK (`node --check`) |
+| **Ranar Sabuntawa ta Karshe** | 2026-12-24 |
+| **Gwajin Syntax** | PHP `24/24` OK (`php -l`) · JS `3/3` OK (`node --check`) |
 
 ---
 
 ## Jadawalin Ci Gaba (Roadmap Checklist)
+
+### Release `2.3.0` — Upgrade & Hardening Plan (Phase 1–4) — ✅ AN KAMMALA
+- [x] **Security (Phase 1):** CSP `upgrade-insecure-requests` header; REST `validate_callback` (`kh_news_validate_category/count/format`) + `Cache-Control: public, max-age=120` on `GET /wp-json/kanohost/v1/posts`; `Tags:` i18n a `single.php:155`; avatar `loading => lazy` a `content-card.php`/`single.php`/`rest-and-blocks-plus.php`.
+- [x] **UI/UX (Phase 2):** Inline `style="..."` removed from `404.php`/`archive.php`/`index.php`/`search.php` → CSS classes in `theme.css`; skeleton loader (`kh-skeleton`/`kh-skeleton-shimmer`) + fade transition (`kh-fade-enter`) CSS.
+- [x] **Settings (Phase 3):** `mobile_drawer_style` duplicate removed (Header tab); `body_font_size`/`body_line_height`/`heading_font_size` added to Customizer with `postMessage`; Clear Transients Cache button (nonce + `manage_options`) in Tools tab; `report.md` → `v2.3.0`; `screenshot.png` compressed 1816 KB → 249 KB.
+- [x] **Performance/SEO (Phase 4):** `fetchpriority="high"` on hero/featured; `decoding="async"` on cards/thumbnails; transient caching for Breaking Ticker (15m) + Category Rail (30m) with `delete_transient()` on `save_post`/`edited_category`; `inc/seo-schema.php` with JSON-LD `WebSite` (SearchAction), `BreadcrumbList`, `NewsArticle` on `wp_head`.
 
 ### Release `2.2.0` — Ticker, Category Tabs, Mega-Dropdown, Author Strip & Bundle Polish — ✅ AN KAMMALA
 - [x] **Cycling Breaking News Ticker** (`breaking_ticker_mode`: `static` / `latest_posts` cycling 5 headlines with pause-on-hover and prev/next buttons) across `inc/options.php`, `inc/admin-settings.php`, `inc/customizer.php`, `header.php`, and `assets/js/main.js`.
@@ -160,6 +166,16 @@ Wannan takarda tana bin diddigin aiwatar da [UPGRADE-PLAN.md](./UPGRADE-PLAN.md)
 - **UX stylesheet:** An enqueue `assets/css/ux-refresh.css` bayan `main.css` ta `filemtime()` cache-busting.
 - **Theme version:** An daidaita `style.css` da `KH_THEME_VERSION` zuwa `1.8.1`.
 - **Verification:** PHP syntax checks `21/21` da JavaScript `3/3` sun wuce. Live WordPress/browser review bai faru ba tukuna.
+
+### Release 2.4.0 — Advanced Widgets, Header/Footer Layouts, Mobile
+- **Widgets:** An kunna 8 nau'ikan widgets: News Posts, Topic Pills, Social Links, Newsletter Box, Topic Chips, Advertisement HTML, Author Card, da Breaking Headlines.
+- **Widget areas:** An ƙara "Mobile Drawer Widgets" da `footer-4`; yawa 10 ne su daga sidebars 5 + footer 4. Za a zaɓi footer columns 1-4.
+- **Header & Footer layouts:** An ƙara header "split" (logo | menu centered | actions) da footer layouts: columns (widget areas), classic (About/Categories/Quick Links), minimal (About/Categories), da brand (centered).
+- **Mobile:** An ƙara drawer: search box, category chips, newsletter box, da widgets; kuma configurable bottom bar (Categories, Saved, Menu, Top).
+- **Accessibility:** Escape ya ce drawer/search, focus zai koma; 44px targets da focus-visible.
+- **Version:** An ɗaga version zuwa 2.4.0 (style.css da `KH_THEME_VERSION`).
+- **Verification:** PHP `php -l` daga fayilu da aka maye gurbin ɗaya duk sun wuce; JS `node --check` ya wuce. Ba a gudanar da live WordPress/browser ba.
+- **Render harness (stubbed WordPress):** footer columns 1-4 + layouts columns/classic/minimal/brand sun bayyana daidai (widget fallback, categories, quick links, newsletter); header drawer yana bayyana da search/categories/newsletter/menu/widgets ko kuma idan header yaɓe.
 
 ### Settings propagation fix — 2026-12-22
 - An cire hard-coded UX line-height da font-size overrides da suke rinjayar `body_line_height` da `heading_font_size`; CSS yanzu yana amfani da dynamic tokens daga Theme Settings.

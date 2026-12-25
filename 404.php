@@ -22,17 +22,17 @@ $kh_404_cats = get_categories( array(
 <div class="kh-container kh-404-wrap">
 	<div class="kh-404-box">
 		<h1 class="kh-404-code">404</h1>
-		<h2 style="margin: 14px 0 10px; font-size: var(--kh-text-xl);">
+		<h2 class="kh-404-title">
 			<?php esc_html_e( 'Page not found!', 'kanohost-news-pro' ); ?>
 		</h2>
-		<p style="color: var(--kh-text-muted); margin-bottom: 24px;">
+		<p class="kh-404-desc">
 			<?php esc_html_e( 'The page you are looking for may have been moved or deleted. Search below or explore trending stories.', 'kanohost-news-pro' ); ?>
 		</p>
-		<div style="margin-bottom: 20px; display: flex; justify-content: center;">
+		<div class="kh-404-search-wrap">
 			<?php get_search_form(); ?>
 		</div>
 		<?php if ( ! empty( $kh_404_cats ) ) : ?>
-			<div class="kh-cat-chips" style="justify-content: center; margin-bottom: 24px;">
+			<div class="kh-cat-chips kh-404-chips">
 				<?php foreach ( $kh_404_cats as $cat ) : ?>
 					<a class="kh-cat-chip" href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>">
 						<?php echo esc_html( $cat->name ); ?>
@@ -45,7 +45,7 @@ $kh_404_cats = get_categories( array(
 		</a>
 	</div>
 
-	<div style="margin-top: 40px;">
+	<div class="kh-404-trending-wrap">
 		<?php
 		echo kh_news_render_section( array( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			'title'  => __( 'Trending Now', 'kanohost-news-pro' ),

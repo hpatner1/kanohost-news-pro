@@ -11,12 +11,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 $categories  = get_the_category();
 $heading_tag = ( is_home() || is_front_page() ) ? 'h3' : 'h2';
+$kh_title    = kh_news_get_safe_title();
+$kh_excerpt  = kh_news_get_clean_excerpt( null, ( is_archive() || is_search() ) ? absint( kh_news_get_option( 'archive_excerpt_length', 18 ) ) : 18 );
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'kh-card' ); ?>>
 	<div class="kh-card-img-link">
-		<a href="<?php echo esc_url( get_permalink() ); ?>" aria-label="<?php echo esc_attr( get_the_title() ); ?>">
+		<a href="<?php echo esc_url( get_permalink() ); ?>" aria-label="<?php echo esc_attr( $kh_title ); ?>">
 			<?php if ( has_post_thumbnail() ) : ?>
-				<?php the_post_thumbnail( 'kh-card', array( 'class' => 'kh-card-img', 'loading' => 'lazy' ) ); ?>
+				<?php the_post_thumbnail( 'kh-card', array( 'class' => 'kh-card-img', 'loading' => 'lazy', 'decoding' => 'async' ) ); ?>
 			<?php else : ?>
 				<div class="kh-img-placeholder kh-card-img" aria-hidden="true"></div>
 			<?php endif; ?>
@@ -31,7 +33,7 @@ $heading_tag = ( is_home() || is_front_page() ) ? 'h3' : 'h2';
 				type="button"
 				class="kh-card-bm kh-bookmark-toggle"
 				data-post-id="<?php echo esc_attr( (string) get_the_ID() ); ?>"
-				data-post-title="<?php echo esc_attr( get_the_title() ); ?>"
+				data-post-title="<?php echo esc_attr( $kh_title ); ?>"
 				data-post-url="<?php echo esc_url( get_permalink() ); ?>"
 				aria-pressed="false"
 				aria-label="<?php esc_attr_e( 'Save article', 'kanohost-news-pro' ); ?>"
@@ -45,20 +47,17 @@ $heading_tag = ( is_home() || is_front_page() ) ? 'h3' : 'h2';
 	<div class="kh-card-body">
 		<<?php echo $heading_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="kh-card-title">
 			<a href="<?php echo esc_url( get_permalink() ); ?>">
-				<?php echo esc_html( get_the_title() ); ?>
+				<?php echo esc_html( $kh_title ); ?>
 			</a>
 		</<?php echo $heading_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 
 		<p class="kh-card-excerpt">
-			<?php
-			$kh_excerpt_len = ( is_archive() || is_search() ) ? absint( kh_news_get_option( 'archive_excerpt_length', 18 ) ) : 18;
-			echo esc_html( wp_trim_words( get_the_excerpt(), max( 8, $kh_excerpt_len ), '...' ) );
-			?>
+			<?php echo esc_html( $kh_excerpt ); ?>
 		</p>
 
 		<div class="kh-card-footer-meta">
 			<span class="kh-author-mini">
-				<?php echo get_avatar( get_the_author_meta( 'ID' ), 22, '', get_the_author() ); ?>
+				<?php echo get_avatar( get_the_author_meta( 'ID' ), 22, '', get_the_author(), array( 'loading' => 'lazy' ) ); ?>
 				<span><?php echo esc_html( get_the_author() ); ?></span>
 			</span>
 			<span>

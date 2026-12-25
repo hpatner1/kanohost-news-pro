@@ -4,7 +4,7 @@ Theme URI: https://kanohost.com
 Author: Kanohost
 Author URI: https://kanohost.com
 Description: Modern, fast, clean, responsive, and security-hardened WordPress news & magazine theme built for Kanohost. Features OLED Dark Mode, 14 Grid Templates, Gutenberg News Blocks & Patterns, Ctrl+K Search, Auto TOC, Bookmarks, Yoast SEO compatibility, and Classic/Gutenberg Editor support.
-Version: 2.2.0
+Version: 2.4.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 8.0
@@ -68,6 +68,14 @@ Text Domain: kanohost-news-pro
   --kh-dur: 260ms;
   --kh-dur-slow: 420ms;
 
+  /* Touch targets (WCAG 2.2 AA: 44px minimum, 48px preferred) */
+  --kh-touch-sm: 44px;
+  --kh-touch-lg: 48px;
+
+  /* Focus ring */
+  --kh-focus-ring: 2.5px solid var(--kh-primary);
+  --kh-focus-offset: 2px;
+
   /* Layout & Customizer Defaults */
   --kh-container-width: 1280px;
   --kh-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -130,8 +138,8 @@ a:hover {
 }
 
 :where(a, button, input, textarea, select, summary):focus-visible {
-  outline: 2.5px solid var(--kh-primary);
-  outline-offset: 2px;
+  outline: var(--kh-focus-ring);
+  outline-offset: var(--kh-focus-offset);
 }
 
 img {

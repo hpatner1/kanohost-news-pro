@@ -49,6 +49,7 @@ function kh_news_customize_register( $wp_customize ) {
 			'default'  => __( 'Default (Logo left, menu right)', 'kanohost-news-pro' ),
 			'centered' => __( 'Centered Logo', 'kanohost-news-pro' ),
 			'compact'  => __( 'Compact', 'kanohost-news-pro' ),
+			'split'    => __( 'Split (Menu centered)', 'kanohost-news-pro' ),
 		),
 	) );
 	foreach ( array(
@@ -250,6 +251,41 @@ function kh_news_customize_register( $wp_customize ) {
 		'type'    => 'select',
 		'choices' => $font_choices,
 	) );
+	kh_news_customizer_add_option( $wp_customize, 'body_font_size', 'absint', 'postMessage' );
+	$wp_customize->add_control( KH_NEWS_OPTION_KEY . '[body_font_size]', array(
+		'label'   => esc_html__( 'Body Font Size', 'kanohost-news-pro' ),
+		'section' => 'kh_sec_styling',
+		'type'    => 'number',
+		'input_attrs' => array(
+			'min' => 14,
+			'max' => 20,
+			'step' => 1,
+			'unit' => 'px',
+		),
+	) );
+	kh_news_customizer_add_option( $wp_customize, 'body_line_height', null, 'postMessage' );
+	$wp_customize->add_control( KH_NEWS_OPTION_KEY . '[body_line_height]', array(
+		'label'   => esc_html__( 'Body Line Height', 'kanohost-news-pro' ),
+		'section' => 'kh_sec_styling',
+		'type'    => 'number',
+		'input_attrs' => array(
+			'min' => 1.35,
+			'max' => 2.1,
+			'step' => 0.05,
+		),
+	) );
+	kh_news_customizer_add_option( $wp_customize, 'heading_font_size', 'absint', 'postMessage' );
+	$wp_customize->add_control( KH_NEWS_OPTION_KEY . '[heading_font_size]', array(
+		'label'   => esc_html__( 'Article Title Size (H1)', 'kanohost-news-pro' ),
+		'section' => 'kh_sec_styling',
+		'type'    => 'number',
+		'input_attrs' => array(
+			'min' => 24,
+			'max' => 46,
+			'step' => 1,
+			'unit' => 'px',
+		),
+	) );
 
 	// 6. Footer.
 	$wp_customize->add_section( 'kh_sec_footer', array(
@@ -262,9 +298,22 @@ function kh_news_customize_register( $wp_customize ) {
 		'section' => 'kh_sec_footer',
 		'type'    => 'select',
 		'choices' => array(
+			4 => __( '4 Columns', 'kanohost-news-pro' ),
 			3 => __( '3 Columns', 'kanohost-news-pro' ),
 			2 => __( '2 Columns', 'kanohost-news-pro' ),
 			1 => __( '1 Column', 'kanohost-news-pro' ),
+		),
+	) );
+	kh_news_customizer_add_option( $wp_customize, 'footer_layout', 'sanitize_key' );
+	$wp_customize->add_control( KH_NEWS_OPTION_KEY . '[footer_layout]', array(
+		'label'   => esc_html__( 'Footer Layout Style', 'kanohost-news-pro' ),
+		'section' => 'kh_sec_footer',
+		'type'    => 'select',
+		'choices' => array(
+			'columns' => __( 'Widget Columns', 'kanohost-news-pro' ),
+			'classic' => __( 'Classic', 'kanohost-news-pro' ),
+			'minimal' => __( 'Minimal', 'kanohost-news-pro' ),
+			'brand'   => __( 'Brand', 'kanohost-news-pro' ),
 		),
 	) );
 	kh_news_customizer_add_option( $wp_customize, 'show_footer_social', 'absint' );

@@ -101,6 +101,18 @@
     el.addEventListener('click', function () { setSearchOpen(false, true); });
   });
 
+  // Escape closes the active overlay and returns focus to its trigger.
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (mobileDrawer && mobileDrawer.classList.contains('is-open')) {
+      setDrawerOpen(false, true);
+      return;
+    }
+    if (searchModal && !searchModal.hidden) {
+      setSearchOpen(false, true);
+    }
+  });
+
   // 5. Saved Articles / Bookmarks (localStorage)
   var BM_KEY = 'kh-bookmarks';
   var bmBtn = document.getElementById('kh-bookmarks-toggle');
