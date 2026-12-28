@@ -82,7 +82,7 @@ if ( ! $kh_hide_header ) :
 			<?php if ( $kh_show_breaking ) : ?>
 				<span class="kh-breaking-pill">
 					<span class="kh-pulse-dot" aria-hidden="true"></span>
-					<?php esc_html_e( 'Breaking News', 'kanohost-news-pro' ); ?>
+					<?php echo esc_html( (string) kh_news_get_option( 'breaking_label', __( 'Breaking News', 'kanohost-news-pro' ) ) ); ?>
 				</span>
 				<?php if ( 'latest_posts' === kh_news_get_option( 'breaking_ticker_mode', 'static' ) ) : ?>
 				<?php
@@ -151,21 +151,13 @@ if ( ! $kh_hide_header ) :
 
 <header id="kh-header" class="kh-header">
 	<div class="kh-container kh-header-inner">
-		<div class="kh-brand">
-			<?php if ( has_custom_logo() ) : ?>
-				<?php the_custom_logo(); ?>
-			<?php else : ?>
-				<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="kh-brand-link">
-					<?php echo esc_html( get_bloginfo( 'name' ) ); ?>
-				</a>
-			<?php endif; ?>
-		</div>
+		<div class="kh-brand"><?php kh_news_render_brand( 'header' ); ?></div>
 
 		<div class="kh-header-actions">
 			<nav class="kh-nav" aria-label="<?php esc_attr_e( 'Primary Menu', 'kanohost-news-pro' ); ?>">
 				<?php
 				wp_nav_menu( array(
-					'theme_location' => 'primary',
+					'theme_location' => kh_news_get_option( 'header_menu_location', 'primary' ),
 					'container'      => false,
 					'menu_class'     => 'kh-menu-list',
 					'fallback_cb'    => false,
@@ -276,21 +268,39 @@ if ( ! $kh_hide_header ) :
 <div id="kh-drawer-backdrop" class="kh-drawer-backdrop" hidden></div>
 <div id="kh-mobile-drawer" class="kh-mobile-drawer">
 	<div class="kh-drawer-head">
-		<span class="kh-brand-link"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
+		<strong class="kh-brand-link"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></strong>
 		<button id="kh-mobile-close" type="button" class="kh-icon-btn" aria-label="<?php esc_attr_e( 'Close menu', 'kanohost-news-pro' ); ?>">&times;</button>
+	</div>
+	<div class="kh-drawer-appearance">
+		<span class="kh-drawer-appearance-label"><?php esc_html_e( 'Appearance', 'kanohost-news-pro' ); ?></span>
+		<button
+			class="kh-theme-toggle kh-drawer-theme-toggle"
+			type="button"
+			aria-label="<?php esc_attr_e( 'Switch to dark mode', 'kanohost-news-pro' ); ?>"
+			aria-pressed="false"
+			data-label-dark="<?php esc_attr_e( 'Dark Mode', 'kanohost-news-pro' ); ?>"
+			data-label-light="<?php esc_attr_e( 'Light Mode', 'kanohost-news-pro' ); ?>"
+			data-aria-dark="<?php esc_attr_e( 'Switch to dark mode', 'kanohost-news-pro' ); ?>"
+			data-aria-light="<?php esc_attr_e( 'Switch to light mode', 'kanohost-news-pro' ); ?>"
+		>
+			<svg class="kh-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+			<svg class="kh-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+			<span class="kh-theme-label"><?php esc_html_e( 'Dark Mode', 'kanohost-news-pro' ); ?></span>
+			<span class="kh-drawer-appearance-hint"><?php esc_html_e( 'Change site colors', 'kanohost-news-pro' ); ?></span>
+		</button>
 	</div>
 
 	<?php if ( (bool) kh_news_get_option( 'mobile_drawer_show_search', 1 ) ) : ?>
 		<form class="kh-drawer-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<label class="skip-link" for="kh-drawer-q"><?php esc_html_e( 'Search articles', 'kanohost-news-pro' ); ?></label>
-			<input id="kh-drawer-q" type="search" name="s" placeholder="<?php esc_attr_e( 'Search headlines…', 'kanohost-news-pro' ); ?>">
-			<button type="submit" class="kh-btn-primary"><?php esc_html_e( 'Search', 'kanohost-news-pro' ); ?></button>
+			<input id="kh-drawer-q" type="search" name="s" placeholder="<?php echo esc_attr( (string) kh_news_get_option( 'mobile_drawer_search_placeholder', __( 'Search headlines…', 'kanohost-news-pro' ) ) ); ?>">
+			<button type="submit" class="kh-btn-primary"><?php echo esc_html( (string) kh_news_get_option( 'mobile_drawer_search_button', __( 'Search', 'kanohost-news-pro' ) ) ); ?></button>
 		</form>
 	<?php endif; ?>
 
 	<?php if ( (bool) kh_news_get_option( 'mobile_drawer_show_categories', 1 ) && ! empty( $kh_rail_cats ) ) : ?>
 		<div class="kh-drawer-section">
-			<h4 class="kh-drawer-title"><?php esc_html_e( 'Categories', 'kanohost-news-pro' ); ?></h4>
+			<h4 class="kh-drawer-title"><?php echo esc_html( (string) kh_news_get_option( 'mobile_drawer_categories_title', __( 'Categories', 'kanohost-news-pro' ) ) ); ?></h4>
 			<div class="kh-cat-chips">
 				<a class="kh-cat-chip" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Latest', 'kanohost-news-pro' ); ?></a>
 				<?php foreach ( array_slice( $kh_rail_cats, 0, 12 ) as $kh_dcat ) : ?>
@@ -302,10 +312,13 @@ if ( ! $kh_hide_header ) :
 		</div>
 	<?php endif; ?>
 
+	<?php if ( '' !== trim( (string) kh_news_get_option( 'mobile_drawer_menu_title', '' ) ) ) : ?>
+		<h4 class="kh-drawer-title kh-drawer-menu-title"><?php echo esc_html( (string) kh_news_get_option( 'mobile_drawer_menu_title', '' ) ); ?></h4>
+	<?php endif; ?>
 	<nav class="kh-drawer-nav" aria-label="<?php esc_attr_e( 'Mobile Menu', 'kanohost-news-pro' ); ?>">
 		<?php
 		wp_nav_menu( array(
-			'theme_location' => 'mobile',
+			'theme_location' => kh_news_get_option( 'mobile_menu_location', 'mobile' ),
 			'container'      => false,
 			'menu_class'     => 'kh-mobile-menu-list',
 			'fallback_cb'    => false,
@@ -313,26 +326,29 @@ if ( ! $kh_hide_header ) :
 		?>
 	</nav>
 
+	<?php if ( 'before_newsletter' === kh_news_get_option( 'mobile_drawer_widgets_position', 'after_newsletter' ) ) : ?>
+		<?php kh_news_render_mobile_drawer_widgets(); ?>
+	<?php endif; ?>
+
 	<?php if ( (bool) kh_news_get_option( 'mobile_drawer_show_newsletter', 1 ) ) : ?>
 		<div class="kh-drawer-section">
-			<h4 class="kh-drawer-title"><?php esc_html_e( 'Daily Briefing', 'kanohost-news-pro' ); ?></h4>
 			<?php echo kh_news_render_newsletter_cta( array( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				'style'       => 'card',
-				'headline'    => __( 'Get top headlines in your inbox', 'kanohost-news-pro' ),
-				'description' => __( 'A short, fast read — every morning.', 'kanohost-news-pro' ),
-				'button_text' => __( 'Subscribe', 'kanohost-news-pro' ),
+				'badge_text'  => (string) kh_news_get_option( 'mobile_drawer_newsletter_section_title', __( 'Daily Briefing', 'kanohost-news-pro' ) ),
+				'headline'    => (string) kh_news_get_option( 'mobile_drawer_newsletter_title', __( 'Get top headlines in your inbox', 'kanohost-news-pro' ) ),
+				'description' => (string) kh_news_get_option( 'mobile_drawer_newsletter_description', __( 'A short, fast read — every morning.', 'kanohost-news-pro' ) ),
+				'button_text' => (string) kh_news_get_option( 'mobile_drawer_newsletter_button', __( 'Subscribe', 'kanohost-news-pro' ) ),
 			) ); ?>
 		</div>
 	<?php endif; ?>
 
-	<?php if ( is_active_sidebar( 'sidebar-mobile' ) ) : ?>
-		<div class="kh-drawer-section kh-drawer-widgets">
-			<?php dynamic_sidebar( 'sidebar-mobile' ); ?>
-		</div>
+	<?php if ( 'before_newsletter' !== kh_news_get_option( 'mobile_drawer_widgets_position', 'after_newsletter' ) ) : ?>
+		<?php kh_news_render_mobile_drawer_widgets(); ?>
 	<?php endif; ?>
 </div>
 
 <main id="primary" class="kh-main">
 	<div class="kh-container">
 		<?php kh_news_render_ad_slot( 'ad_header_below' ); ?>
+		<?php kh_news_render_ad_slot( 'ad_mobile_header' ); ?>
 	</div>

@@ -44,11 +44,12 @@ $featured_slug     = ( $featured_term && ! is_wp_error( $featured_term ) ) ? $fe
 	<?php if ( kh_news_get_option( 'show_hero_mosaic', 1 ) ) : ?>
 		<?php
 		echo kh_news_render_section( array( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			'title'    => __( 'Top Stories', 'kanohost-news-pro' ),
-			'layout'   => 'bento',
-			'count'    => 4,
-			'category' => $featured_slug,
-			'dedupe'   => true,
+			'title'        => __( 'Top Stories', 'kanohost-news-pro' ),
+			'layout'       => 'bento',
+			'count'        => 4,
+			'category'     => $featured_slug,
+			'dedupe'       => true,
+			'lead_heading' => 'h1',
 		) );
 		?>
 	<?php endif; ?>
@@ -77,9 +78,11 @@ $featured_slug     = ( $featured_term && ! is_wp_error( $featured_term ) ) ? $fe
 	) );
 	?>
 
-	<div class="kh-container">
-		<?php echo kh_news_render_newsletter_cta( array( 'style' => 'gradient' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-	</div>
+	<?php if ( (bool) kh_news_get_option( 'show_home_newsletter', 1 ) ) : ?>
+		<div class="kh-container">
+			<?php echo kh_news_render_newsletter_cta( array( 'style' => 'gradient' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+		</div>
+	<?php endif; ?>
 </div>
 
 <?php get_footer(); ?>

@@ -11,8 +11,23 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-global $wp_query;
-$total_issues = isset( $wp_query->found_posts ) ? (int) $wp_query->found_posts : 0;
+$search = isset( $_GET['magazine_search'] ) ? sanitize_text_field( wp_unslash( $_GET['magazine_search'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$sort   = isset( $_GET['magazine_sort'] ) ? sanitize_key( wp_unslash( $_GET['magazine_sort'] ) ) : 'newest'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$sort   = in_array( $sort, array( 'newest', 'oldest' ), true ) ? $sort : 'newest';
+$paged  = max( 1, absint( get_query_var( 'paged' ) ) );
+$archive_args = array(
+	'post_type'      => 'kh_magazine',
+	'post_status'    => 'publish',
+	'posts_per_page' => 12,
+	'paged'          => $paged,
+	'orderby'        => 'date',
+	'order'          => ( 'oldest' === $sort ) ? 'ASC' : 'DESC',
+);
+if ( $search ) {
+	$archive_args['s'] = $search;
+}
+$magazines = new WP_Query( $archive_args );
+$total_issues = (int) $magazines->found_posts;
 ?>
 <div class="kh-mag-showcase">
 	<section class="kh-mag-hero kh-mag-hero--compact">
@@ -35,9 +50,26 @@ $total_issues = isset( $wp_query->found_posts ) ? (int) $wp_query->found_posts :
 	</section>
 
 	<div class="kh-container kh-mag-library">
-		<?php if ( have_posts() ) : ?>
+		<div class="kh-mag-library-toolbar">
+			<div class="kh-mag-toolbar-copy">
+				<span class="kh-mag-toolbar-kicker"><?php esc_html_e( 'Digital editions', 'kanohost-news-pro' ); ?></span>
+				<p><?php echo esc_html( sprintf( _n( '%s issue found', '%s issues found', $total_issues, 'kanohost-news-pro' ), number_format_i18n( $total_issues ) ) ); ?></p>
+			</div>
+			<form class="kh-mag-filter-form" method="get" action="<?php echo esc_url( get_post_type_archive_link( 'kh_magazine' ) ); ?>" role="search">
+				<label class="screen-reader-text" for="kh-magazine-search"><?php esc_html_e( 'Search magazines', 'kanohost-news-pro' ); ?></label>
+				<input id="kh-magazine-search" type="search" name="magazine_search" value="<?php echo esc_attr( $search ); ?>" placeholder="<?php esc_attr_e( 'Search issues…', 'kanohost-news-pro' ); ?>">
+				<label class="screen-reader-text" for="kh-magazine-sort"><?php esc_html_e( 'Sort magazines', 'kanohost-news-pro' ); ?></label>
+				<select id="kh-magazine-sort" name="magazine_sort">
+					<option value="newest" <?php selected( $sort, 'newest' ); ?>><?php esc_html_e( 'Newest first', 'kanohost-news-pro' ); ?></option>
+					<option value="oldest" <?php selected( $sort, 'oldest' ); ?>><?php esc_html_e( 'Oldest first', 'kanohost-news-pro' ); ?></option>
+				</select>
+				<button class="kh-mag-filter-submit" type="submit"><?php esc_html_e( 'Find issues', 'kanohost-news-pro' ); ?></button>
+				<?php if ( $search || 'newest' !== $sort ) : ?><a class="kh-mag-filter-reset" href="<?php echo esc_url( get_post_type_archive_link( 'kh_magazine' ) ); ?>"><?php esc_html_e( 'Clear', 'kanohost-news-pro' ); ?></a><?php endif; ?>
+			</form>
+		</div>
+		<?php if ( $magazines->have_posts() ) : ?>
 			<div class="kh-mag-grid">
-				<?php while ( have_posts() ) : the_post();
+				<?php while ( $magazines->have_posts() ) : $magazines->the_post();
 					$pdf_url = kh_magazine_pdf_url( get_the_ID() );
 					$issue   = kh_magazine_meta( get_the_ID(), 'issue' );
 					$pub     = kh_magazine_meta( get_the_ID(), 'pub_date' );
@@ -94,20 +126,24 @@ $total_issues = isset( $wp_query->found_posts ) ? (int) $wp_query->found_posts :
 
 			<div class="kh-pagination">
 				<?php
-				the_posts_pagination( array(
+				echo wp_kses_post( paginate_links( array(
+					'total'     => $magazines->max_num_pages,
+					'current'   => $paged,
 					'mid_size'  => 2,
-					'prev_text' => esc_html__( '« Previous', 'kanohost-news-pro' ),
-					'next_text' => esc_html__( 'Next »', 'kanohost-news-pro' ),
-				) );
+					'prev_text' => esc_html__( 'Previous', 'kanohost-news-pro' ),
+					'next_text' => esc_html__( 'Next', 'kanohost-news-pro' ),
+					'add_args'  => array_filter( array( 'magazine_search' => $search, 'magazine_sort' => ( 'newest' !== $sort ) ? $sort : '' ) ),
+				) ) );
 				?>
 			</div>
 		<?php else : ?>
 			<div class="kh-empty-box kh-empty-box--center">
-				<h2><?php esc_html_e( 'No magazines yet', 'kanohost-news-pro' ); ?></h2>
-				<p><?php esc_html_e( 'Published issues will appear here.', 'kanohost-news-pro' ); ?></p>
-				<a class="kh-btn-primary" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Back to Home', 'kanohost-news-pro' ); ?></a>
+				<h2><?php echo esc_html( $search ? __( 'No matching issues', 'kanohost-news-pro' ) : __( 'No magazines yet', 'kanohost-news-pro' ) ); ?></h2>
+				<p><?php echo esc_html( $search ? __( 'Try another title or clear your search to see the full collection.', 'kanohost-news-pro' ) : __( 'Published issues will appear here.', 'kanohost-news-pro' ) ); ?></p>
+				<a class="kh-btn-primary" href="<?php echo esc_url( get_post_type_archive_link( 'kh_magazine' ) ); ?>"><?php esc_html_e( 'Clear filters', 'kanohost-news-pro' ); ?></a>
 			</div>
 		<?php endif; ?>
 	</div>
 </div>
+<?php wp_reset_postdata(); ?>
 <?php get_footer(); ?>

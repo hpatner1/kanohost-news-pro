@@ -85,8 +85,10 @@ function kh_news_render_section( $atts = array() ) {
 			'show_excerpt' => true,
 			'show_author'  => true,
 			'show_date'    => true,
+			'lead_heading' => 'h3',
 		)
 	);
+	$lead_tag = in_array( $args['lead_heading'], array( 'h1', 'h2', 'h3' ), true ) ? $args['lead_heading'] : 'h3';
 
 	$allowed_layouts = array(
 		'bento',
@@ -212,7 +214,7 @@ function kh_news_render_section( $atts = array() ) {
 										<?php if ( ! empty( $lead_cats ) ) : ?>
 											<span class="kh-badge"><?php echo esc_html( $lead_cats[0]->name ); ?></span>
 										<?php endif; ?>
-										<h3 class="kh-hero-title"><?php echo esc_html( kh_news_get_safe_title( $lead->ID ) ); ?></h3>
+										<<?php echo $lead_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="kh-hero-title"><?php echo esc_html( kh_news_get_safe_title( $lead->ID ) ); ?></<?php echo $lead_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 										<?php if ( ! empty( $args['show_excerpt'] ) ) : ?>
 											<p class="kh-hero-excerpt"><?php echo esc_html( kh_news_get_clean_excerpt( $lead->ID, 16 ) ); ?></p>
 										<?php endif; ?>
@@ -277,7 +279,7 @@ function kh_news_render_section( $atts = array() ) {
 										<?php if ( ! empty( $lcats ) ) : ?>
 											<span class="kh-badge"><?php echo esc_html( $lcats[0]->name ); ?></span>
 										<?php endif; ?>
-										<h3 class="kh-hero-title"><?php echo esc_html( kh_news_get_safe_title( $lead->ID ) ); ?></h3>
+										<<?php echo $lead_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> class="kh-hero-title"><?php echo esc_html( kh_news_get_safe_title( $lead->ID ) ); ?></<?php echo $lead_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 										<p class="kh-hero-excerpt"><?php echo esc_html( kh_news_get_clean_excerpt( $lead->ID ) ); ?></p>
 									</div>
 								</a>
@@ -491,6 +493,7 @@ function kh_news_render_newsletter_cta( $atts = array() ) {
 	$args = wp_parse_args(
 		is_array( $atts ) ? $atts : array(),
 		array(
+			'badge_text'  => __( 'Daily Briefing', 'kanohost-news-pro' ),
 			'headline'    => __( 'Stay ahead of the headlines', 'kanohost-news-pro' ),
 			'description' => __( 'Get our crisp daily news briefing delivered straight to your inbox.', 'kanohost-news-pro' ),
 			'button_text' => __( 'Subscribe', 'kanohost-news-pro' ),
@@ -506,7 +509,7 @@ function kh_news_render_newsletter_cta( $atts = array() ) {
 	?>
 	<section class="kh-newsletter-cta kh-newsletter--<?php echo esc_attr( $style ); ?>">
 		<div class="kh-newsletter-copy">
-			<span class="kh-badge"><?php esc_html_e( 'Daily Briefing', 'kanohost-news-pro' ); ?></span>
+			<?php if ( '' !== trim( (string) $args['badge_text'] ) ) : ?><span class="kh-badge"><?php echo esc_html( $args['badge_text'] ); ?></span><?php endif; ?>
 			<h3><?php echo esc_html( $args['headline'] ); ?></h3>
 			<p><?php echo esc_html( $args['description'] ); ?></p>
 		</div>

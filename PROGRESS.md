@@ -8,15 +8,56 @@ Wannan takarda tana bin diddigin aiwatar da [UPGRADE-PLAN.md](./UPGRADE-PLAN.md)
 
 | Siffa | Bayani |
 | :--- | :--- |
-| **Sigar Yanzu (Theme Version)** | `2.3.0` |
-| **Matakin da aka kammala** | `2.3.0` — Upgrade & Hardening Plan (Phase 1–4: Security, UI/UX, Settings, Performance/JSON-LD) ✅ |
-| **Mataki na gaba** | Live WordPress browser QA matrix (`#1` saved for last) |
-| **Ranar Sabuntawa ta Karshe** | 2026-12-24 |
-| **Gwajin Syntax** | PHP `24/24` OK (`php -l`) · JS `3/3` OK (`node --check`) |
+| **Sigar Yanzu (Theme Version)** | `2.8.0` |
+| **Matakin da aka kammala** | `2.8.0` — Ten Starter Layouts with four additional editorial design presets. |
+| **Mataki na gaba** | Preview and apply the new Starter Layouts in WordPress. |
+| **Ranar Sabuntawa ta Karshe** | 2026-12-28 |
+| **Gwajin Syntax** | Ba a gudanar da syntax checks a wannan mataki ba. |
 
 ---
 
 ## Jadawalin Ci Gaba (Roadmap Checklist)
+
+### Release `2.8.0` — Ten Distinct Starter Layouts — 🟡 AN AIWATAR, QA NA JIRA
+- [x] Expand Starter Layouts to ten total, keeping the six existing presets.
+- [x] Add Civic Journal, Midnight Wire, Visual Desk, and The Ledger with distinct palettes, typography, headers, feed/sidebar choices, and footer styles.
+- [x] Add color swatches to the preset cards for easier visual comparison.
+- [ ] Preview each preset on desktop and mobile in WordPress.
+
+### Release `2.7.1` — Mobile Dark Logo, Drawer Spacing & Homepage Newsletter — 🟡 AN AIWATAR, QA NA JIRA
+- [x] Add a separate mobile dark-mode logo picker with fallback to the regular mobile logo.
+- [x] Add clear spacing and individual surfaces around Mobile Drawer Widgets.
+- [x] Add a Homepage Newsletter Box toggle to Theme Settings and Customizer.
+- [ ] Verify light/dark mobile logo switching and homepage visibility in a live WordPress site.
+
+### Release `2.7.0` — Mobile Drawer Widgets & Frontend Copy Controls — 🟡 AN AIWATAR, QA NA JIRA
+- [x] Make the registered **Mobile Drawer Widgets** area configurable: show/hide, optional section heading, placement before or after Daily Briefing, and explanatory guidance in Appearance → Widgets.
+- [x] Move mobile drawer content into Theme Settings and Customizer: search placeholder/button, category/menu headings, Daily Briefing section heading, newsletter title/description/button.
+- [x] Make all mobile bottom bar labels and the Breaking News badge text editable.
+- [x] Sanitize all new text and choice options through the centralized settings sanitizer.
+- [ ] Verify settings persist and widget ordering/layout in a live WordPress site.
+
+### Release `2.6.1` — Mobile Dark Mode & Site Surface Colors — 🟡 AN AIWATAR, QA NA JIRA
+- [x] Add a Light/Dark control to the mobile drawer and keep the desktop and mobile controls synchronized, including labels and `aria-pressed` state.
+- [x] Give the dark palette higher CSS specificity than dynamic light-mode `bg_color`, so Theme Settings no longer forces a light background over dark mode.
+- [x] Tune dark-mode background, surface, border, text and shadow tokens across the site; style email fields and drawer controls for the dark surface.
+- [ ] Review mobile drawer behavior and every major dark-mode surface in a live WordPress site.
+
+### Release `2.6.0` — Logo Size Guidance & Magazine Library Refresh — 🟡 AN AIWATAR, QA NA JIRA
+- [x] **Logo size indicator:** Theme Settings shows recommended source dimensions and actual selected image dimensions. Light/dark and mobile recommendations reflect their display sizes; Customizer controls show the same guidance.
+- [x] **Magazine Library:** Add title search, newest/oldest sorting, matching issue count, clear-filter state and filter-preserving pagination to the page template and CPT archive.
+- [x] **Magazine cards:** Improve consistent cover ratios, card heights, action alignment, responsive filter controls and keyboard focus visibility.
+- [x] **Install package:** Build a clean `kanohost-news-pro-v2.6.0.zip` with the theme files and no Git or planning artifacts.
+- [ ] **Visual QA:** Install the ZIP in WordPress and review the header/footer, logo indicators, Magazine Library and PDF reader on desktop and mobile.
+
+### Release `2.5.0` — Responsive Header & Footer Templates — 🟡 AN AIWATAR, QA NA JIRA
+- [x] **Desktop headers:** Keep four selectable layouts and expose the primary or secondary header menu location.
+- [x] **Mobile headers:** Add four independent templates (standard, centered, stacked, compact), an optional compact mobile logo and a configurable drawer menu location.
+- [x] **Light/dark logos:** Add Media Library pickers for separate light and dark artwork, with WordPress custom-logo fallback.
+- [x] **Desktop footers:** Keep the four existing footer layouts and add an independently assignable footer menu location.
+- [x] **Mobile footers:** Add four responsive presentations (stacked, centered, compact, banded).
+- [x] **Ads:** Add a dedicated mobile header ad slot alongside the existing below-header slot.
+- [ ] **Visual QA:** Check each desktop/mobile header and footer combination in a live WordPress site; inspect logo contrast, menu assignments, ad placement and narrow-screen overflow.
 
 ### Release `2.3.0` — Upgrade & Hardening Plan (Phase 1–4) — ✅ AN KAMMALA
 - [x] **Security (Phase 1):** CSP `upgrade-insecure-requests` header; REST `validate_callback` (`kh_news_validate_category/count/format`) + `Cache-Control: public, max-age=120` on `GET /wp-json/kanohost/v1/posts`; `Tags:` i18n a `single.php:155`; avatar `loading => lazy` a `content-card.php`/`single.php`/`rest-and-blocks-plus.php`.

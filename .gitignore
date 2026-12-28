@@ -19,6 +19,9 @@ build/
 cache/
 wp-cache/
 
+# Release archives (keep outside the theme repo)
+*.zip
+
 # Local environment / secrets
 .env
 .env.*

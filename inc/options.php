@@ -30,10 +30,18 @@ function kh_news_defaults() {
 		'show_back_to_top'   => 1,
 
 		// Header.
-		'header_layout'      => 'default', // default | centered | compact
+		'header_layout'      => 'default', // desktop: default | centered | compact | split
+		'mobile_header_layout' => 'standard', // standard | centered | stacked | compact
+		'header_menu_location' => 'primary', // primary | primary_secondary
+		'mobile_menu_location' => 'mobile', // mobile | primary | primary_secondary
+		'logo_light_id'      => 0,
+		'logo_dark_id'       => 0,
+		'logo_mobile_id'     => 0,
+		'logo_mobile_dark_id' => 0,
 		'mobile_drawer_style' => 'full-width', // full-width | compact
 		'sticky_header'      => 1,
 		'show_breaking_news' => 1,
+		'breaking_label'     => __( 'Breaking News', 'kanohost-news-pro' ),
 		'breaking_ticker_mode' => 'static', // static | latest_posts
 		'breaking_text'      => __( 'Welcome to Kanohost News Pro — Trusted news and insights every day.', 'kanohost-news-pro' ),
 		'show_header_date'   => 1,
@@ -49,6 +57,7 @@ function kh_news_defaults() {
 		'home_layout'        => 'grid', // grid | list
 		'show_hero_mosaic'   => 1,
 		'show_trending'      => 1,
+		'show_home_newsletter' => 1,
 		'featured_category'  => 0,
 		'home_posts_count'   => 0, // 0 = use WordPress Reading setting.
 
@@ -91,6 +100,23 @@ function kh_news_defaults() {
 		'mobile_drawer_show_categories' => 1,
 		'mobile_drawer_show_search'     => 1,
 		'mobile_drawer_show_newsletter' => 1,
+		'mobile_drawer_show_widgets'    => 1,
+		'mobile_drawer_widgets_position' => 'after_newsletter', // before_newsletter | after_newsletter
+		'mobile_drawer_widgets_title' => '',
+		'mobile_drawer_search_placeholder' => __( 'Search headlines…', 'kanohost-news-pro' ),
+		'mobile_drawer_search_button' => __( 'Search', 'kanohost-news-pro' ),
+		'mobile_drawer_categories_title' => __( 'Categories', 'kanohost-news-pro' ),
+		'mobile_drawer_menu_title' => '',
+		'mobile_drawer_newsletter_section_title' => __( 'Daily Briefing', 'kanohost-news-pro' ),
+		'mobile_drawer_newsletter_title' => __( 'Get top headlines in your inbox', 'kanohost-news-pro' ),
+		'mobile_drawer_newsletter_description' => __( 'A short, fast read — every morning.', 'kanohost-news-pro' ),
+		'mobile_drawer_newsletter_button' => __( 'Subscribe', 'kanohost-news-pro' ),
+		'mobile_bar_label_home' => __( 'Home', 'kanohost-news-pro' ),
+		'mobile_bar_label_search' => __( 'Search', 'kanohost-news-pro' ),
+		'mobile_bar_label_topics' => __( 'Topics', 'kanohost-news-pro' ),
+		'mobile_bar_label_saved' => __( 'Saved', 'kanohost-news-pro' ),
+		'mobile_bar_label_menu' => __( 'Menu', 'kanohost-news-pro' ),
+		'mobile_bar_label_top' => __( 'Top', 'kanohost-news-pro' ),
 		'mobile_bar_categories'         => 1,
 		'mobile_bar_saved'              => 1,
 		'mobile_bar_menu'               => 1,
@@ -99,12 +125,15 @@ function kh_news_defaults() {
 		// Footer.
 		'footer_columns'     => 3, // 1 | 2 | 3 | 4
 		'footer_layout'      => 'columns', // columns | classic | minimal | brand
+		'mobile_footer_layout' => 'stacked', // stacked | centered | compact | banded
+		'footer_menu_location' => 'footer', // footer | footer_secondary
 		'show_footer_cats'   => 1,
 		'show_footer_social' => 1,
 		'footer_copyright'   => '© {year} {site}. All rights reserved.',
 
 		// Ad Slots.
 		'ad_header_below'    => '',
+		'ad_mobile_header'   => '',
 		'ad_post_top'        => '',
 		'ad_post_bottom'     => '',
 	);
@@ -186,6 +215,51 @@ function kh_news_get_option( $key, $default = null ) {
 }
 
 /**
+ * Render a site mark with dedicated light, dark, and optional mobile artwork.
+ *
+ * @param string $context Brand placement: header or footer.
+ */
+function kh_news_render_brand( $context = 'header' ) {
+	$context  = ( 'footer' === $context ) ? 'footer' : 'header';
+	$light_id = absint( kh_news_get_option( 'logo_light_id', 0 ) );
+	$dark_id  = absint( kh_news_get_option( 'logo_dark_id', 0 ) );
+	$mobile_id = absint( kh_news_get_option( 'logo_mobile_id', 0 ) );
+	$mobile_dark_id = absint( kh_news_get_option( 'logo_mobile_dark_id', 0 ) );
+	$custom_id = absint( get_theme_mod( 'custom_logo' ) );
+	$light_id = $light_id ? $light_id : $custom_id;
+	$light_id = $light_id ? $light_id : $dark_id;
+	$dark_id  = $dark_id ? $dark_id : $light_id;
+	$brand_name = get_bloginfo( 'name' );
+	$classes = 'kh-brand-link kh-brand-mark kh-brand-mark--' . $context;
+	if ( $mobile_id ) {
+		$classes .= ' has-mobile-logo';
+	}
+	if ( $mobile_dark_id ) {
+		$classes .= ' has-mobile-dark-logo';
+	}
+	?>
+	<a class="<?php echo esc_attr( $classes ); ?>" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( $brand_name ); ?>">
+		<?php if ( $light_id || $mobile_id || $mobile_dark_id ) : ?>
+			<?php if ( $light_id ) : ?>
+				<?php echo wp_get_attachment_image( $light_id, 'full', false, array( 'class' => 'kh-brand-logo kh-brand-logo--light', 'alt' => $brand_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php endif; ?>
+			<?php if ( $dark_id ) : ?>
+				<?php echo wp_get_attachment_image( $dark_id, 'full', false, array( 'class' => 'kh-brand-logo kh-brand-logo--dark', 'alt' => $brand_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php endif; ?>
+			<?php if ( $mobile_id ) : ?>
+				<?php echo wp_get_attachment_image( $mobile_id, 'full', false, array( 'class' => 'kh-brand-logo kh-brand-logo--mobile', 'alt' => $brand_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php endif; ?>
+			<?php if ( $mobile_dark_id ) : ?>
+				<?php echo wp_get_attachment_image( $mobile_dark_id, 'full', false, array( 'class' => 'kh-brand-logo kh-brand-logo--mobile-dark', 'alt' => $brand_name ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+			<?php endif; ?>
+		<?php else : ?>
+			<span class="kh-brand-text"><?php echo esc_html( $brand_name ); ?></span>
+		<?php endif; ?>
+	</a>
+	<?php
+}
+
+/**
  * Sanitize enum values against an allow-list.
  *
  * @param mixed    $value    Input value.
@@ -239,6 +313,8 @@ function kh_news_sanitize_options( $input ) {
 		'mobile_drawer_show_categories',
 		'mobile_drawer_show_search',
 		'mobile_drawer_show_newsletter',
+		'mobile_drawer_show_widgets',
+		'show_home_newsletter',
 		'mobile_bar_categories',
 		'mobile_bar_saved',
 		'mobile_bar_menu',
@@ -258,10 +334,16 @@ function kh_news_sanitize_options( $input ) {
 		'site_layout'       => array( 'full-width', 'boxed' ),
 		'sidebar_position'  => array( 'right', 'left', 'none' ),
 		'header_layout'        => array( 'default', 'centered', 'compact', 'split' ),
+		'mobile_header_layout' => array( 'standard', 'centered', 'stacked', 'compact' ),
+		'header_menu_location' => array( 'primary', 'primary_secondary' ),
+		'mobile_menu_location' => array( 'mobile', 'primary', 'primary_secondary' ),
 		'footer_layout'        => array( 'columns', 'classic', 'minimal', 'brand' ),
+		'mobile_footer_layout' => array( 'stacked', 'centered', 'compact', 'banded' ),
+		'footer_menu_location' => array( 'footer', 'footer_secondary' ),
 		'breaking_ticker_mode' => array( 'static', 'latest_posts' ),
 		'mobile_drawer_style' => array( 'full-width', 'compact' ),
 		'mobile_drawer_side'  => array( 'right', 'left' ),
+		'mobile_drawer_widgets_position' => array( 'before_newsletter', 'after_newsletter' ),
 		'mobile_card_img_ratio' => array( '16-10', '4-3', '1-1' ),
 		'home_layout'       => array( 'grid', 'list' ),
 		'archive_layout'    => array( 'grid', 'list' ),
@@ -273,6 +355,12 @@ function kh_news_sanitize_options( $input ) {
 	foreach ( $enums as $key => $allowed ) {
 		if ( array_key_exists( $key, $input ) ) {
 			$output[ $key ] = kh_news_sanitize_choice( $input[ $key ], $allowed, (string) $defaults[ $key ] );
+		}
+	}
+
+	foreach ( array( 'logo_light_id', 'logo_dark_id', 'logo_mobile_id', 'logo_mobile_dark_id' ) as $media_key ) {
+		if ( array_key_exists( $media_key, $input ) ) {
+			$output[ $media_key ] = absint( $input[ $media_key ] );
 		}
 	}
 
@@ -317,6 +405,28 @@ function kh_news_sanitize_options( $input ) {
 	if ( array_key_exists( 'breaking_text', $input ) ) {
 		$output['breaking_text'] = sanitize_text_field( (string) $input['breaking_text'] );
 	}
+	foreach ( array(
+		'breaking_label',
+		'mobile_drawer_search_placeholder',
+		'mobile_drawer_search_button',
+		'mobile_drawer_categories_title',
+		'mobile_drawer_menu_title',
+		'mobile_drawer_widgets_title',
+		'mobile_drawer_newsletter_section_title',
+		'mobile_drawer_newsletter_title',
+		'mobile_drawer_newsletter_description',
+		'mobile_drawer_newsletter_button',
+		'mobile_bar_label_home',
+		'mobile_bar_label_search',
+		'mobile_bar_label_topics',
+		'mobile_bar_label_saved',
+		'mobile_bar_label_menu',
+		'mobile_bar_label_top',
+	) as $text_key ) {
+		if ( array_key_exists( $text_key, $input ) ) {
+			$output[ $text_key ] = sanitize_text_field( (string) $input[ $text_key ] );
+		}
+	}
 	if ( array_key_exists( 'footer_copyright', $input ) ) {
 		$output['footer_copyright'] = sanitize_text_field( (string) $input['footer_copyright'] );
 	}
@@ -329,7 +439,7 @@ function kh_news_sanitize_options( $input ) {
 	}
 
 	// Ad slots (allowed safe HTML for non-unfiltered users, raw only for admins with unfiltered_html).
-	foreach ( array( 'ad_header_below', 'ad_post_top', 'ad_post_bottom' ) as $ad_key ) {
+	foreach ( array( 'ad_header_below', 'ad_mobile_header', 'ad_post_top', 'ad_post_bottom' ) as $ad_key ) {
 		if ( array_key_exists( $ad_key, $input ) ) {
 			$raw = (string) $input[ $ad_key ];
 			$output[ $ad_key ] = current_user_can( 'unfiltered_html' ) ? $raw : wp_kses_post( $raw );
@@ -441,11 +551,13 @@ function kh_news_body_classes( $classes ) {
 
 	$classes[] = 'kh-layout-' . sanitize_html_class( (string) $opts['site_layout'] );
 	$classes[] = 'kh-header-' . sanitize_html_class( (string) $opts['header_layout'] );
+	$classes[] = 'kh-mobile-header-' . sanitize_html_class( (string) $opts['mobile_header_layout'] );
 	$classes[] = 'kh-drawer-' . sanitize_html_class( (string) $opts['mobile_drawer_style'] );
 	$classes[] = 'kh-sidebar-' . sanitize_html_class( (string) $opts['sidebar_position'] );
 	$classes[] = 'kh-home-' . sanitize_html_class( (string) $opts['home_layout'] );
 	$classes[] = 'kh-footer-cols-' . absint( $opts['footer_columns'] );
 	$classes[] = 'kh-footer-layout-' . sanitize_html_class( (string) $opts['footer_layout'] );
+	$classes[] = 'kh-mobile-footer-' . sanitize_html_class( (string) $opts['mobile_footer_layout'] );
 
 	if ( empty( $opts['sticky_header'] ) ) {
 		$classes[] = 'kh-no-sticky-header';

@@ -15,6 +15,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/** Render the optional, widget-managed mobile drawer region. */
+function kh_news_render_mobile_drawer_widgets() {
+	if ( ! kh_news_get_option( 'mobile_drawer_show_widgets', 1 ) || ! is_active_sidebar( 'sidebar-mobile' ) ) {
+		return;
+	}
+	$title = trim( (string) kh_news_get_option( 'mobile_drawer_widgets_title', '' ) );
+	?>
+	<div class="kh-drawer-section kh-drawer-widgets">
+		<?php if ( '' !== $title ) : ?><h4 class="kh-drawer-title"><?php echo esc_html( $title ); ?></h4><?php endif; ?>
+		<?php dynamic_sidebar( 'sidebar-mobile' ); ?>
+	</div>
+	<?php
+}
+
 /**
  * 1. Kanohost: Posts Widget (Ranked or Thumbnail List)
  */

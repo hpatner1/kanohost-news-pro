@@ -12,14 +12,60 @@ Hanyoyin fayilolin da ke cikin rahoton suna amfani da relative links domin su yi
 | Siffa | Bayani |
 | :--- | :--- |
 | **Sunan Theme** | Kanohost News Pro |
-| **Sigar Yanzu (Version)** | `2.3.0` (daga `1.8.1`) |
+| **Sigar Yanzu (Version)** | `2.8.0` (daga `1.8.1`) |
 | **Manufar Gyara** | Zane na zamani (Modern & Clean), Responsive Design, Tsaftar Code, da Karfafaffen Tsaro (Security Hardening) |
-| **Ranar Sabuntawa ta Karshe** | 2026-12-24 |
-| **Matsayin Gwaji** | Duk fayilolin PHP 24 sun wuce `php -l` kuma JS 3/3 sun wuce `node --check` |
+| **Ranar Sabuntawa ta Karshe** | 2026-12-28 |
+| **Matsayin Gwaji** | Ba a gudanar da syntax checks ko live WordPress visual QA a wannan mataki ba. |
 
 ---
 
 ## Tarihin Sabuntawa (Update Log)
+
+### [2.5.0] — 2026-12-28: Responsive Header & Footer Templates
+- **Desktop header presets:** An bar zaɓuɓɓukan header guda huɗu, sannan aka ƙara zaɓin amfani da Primary ko Secondary Header Menu.
+- **Mobile header presets:** An ƙara standard, centered, stacked da compact; kowanne yana da tsarin logo da controls nasa a ƙananan allo.
+- **Logo customization:** An ƙara Media Library pickers na Light Mode Logo, Dark Mode Logo da Mobile Logo. Idan ba a saita su ba, theme yana amfani da WordPress Custom Logo ko sunan site.
+- **Menu locations:** An ƙara Secondary Header Menu da Secondary Footer Menu tare da zaɓin location a Theme Settings da Customizer.
+- **Footer presets:** An kiyaye desktop layouts guda huɗu, sannan aka ƙara mobile stacked, centered, compact da banded styles masu zaman kansu.
+- **Ads:** An ƙara Mobile Header Ad Slot daban da Below Header Ad Slot.
+- **Files:** `functions.php`, `style.css`, `header.php`, `footer.php`, `inc/options.php`, `inc/admin-settings.php`, `inc/customizer.php`, `assets/css/theme.css`, `assets/js/admin-media.js`.
+- **QA:** Syntax checks da live WordPress preview suna jiran gudanarwa. `UI-UX-UPGRADE-PLAN.md` ba a gyara shi ba.
+
+### [2.6.0] — 2026-12-28: Logo Size Guidance & Magazine Library Refresh
+- **Logo size indicators:** A Media Library picker na Theme Settings, Light/Dark logos suna nuna shawarar `440 × 96 px` da girman display na desktop/mobile; Mobile Logo yana nuna shawarar `300 × 64 px`. Ana nuna ainihin girman hoton da aka zaɓa kuma yana sabuntawa nan take.
+- **Customizer guidance:** An saka girman da ya dace a bayanin Light, Dark da Mobile logo media controls.
+- **Magazine Library:** `page-magazines.php` da `archive-kh_magazine.php` sun sami search da sort na sabon ko tsohon issue, sakamakon da ya dace, clear filters, da pagination mai riƙe da filters.
+- **Magazine presentation:** An ƙara responsive toolbar, daidaitattun cover ratios, card actions da keyboard focus states a `assets/css/theme.css`.
+- **Install ZIP:** An shirya `kanohost-news-pro-v2.6.0.zip` mai theme files kawai; an cire `.git`, screenshots da planning artifacts.
+- **QA:** Ba a gudanar da syntax checks ko WordPress visual QA ba. `UI-UX-UPGRADE-PLAN.md` bai canza ba.
+
+### [2.6.1] — 2026-12-28: Mobile Dark Mode & Site Surface Colors
+- **Mobile appearance toggle:** An saka Dark/Light button a cikin mobile drawer, tare da wata toggle guda daya da ke sabunta label, icon, `aria-label` da `aria-pressed` na desktop da mobile.
+- **Dark background fix:** An ƙara specificity ga `html[data-theme="dark"]` domin Theme Settings `bg_color` na light mode kada ya mamaye dark background.
+- **Dark palette:** An sabunta background, surface, elevated surface, borders, muted text da shadows zuwa palette mai matakai, tare da `color-scheme: dark` domin native form controls.
+- **Component styling:** An daidaita dark-mode mobile appearance control da newsletter email field da sabbin surface tokens.
+- **QA:** Ba a gudanar da live visual QA ba tukuna. `UI-UX-UPGRADE-PLAN.md` bai canza ba.
+
+### [2.8.0] — 2026-12-28: Ten Distinct Starter Layouts
+- **Adadin layouts:** Starter Layouts yanzu suna da guda 10; an bar presets shida da suke akwai, an ƙara huɗu don kaiwa goma.
+- **Sabbin designs:** *Civic Journal* (warm broadsheet), *Midnight Wire* (dark newsroom), *Visual Desk* (image-first feature layout), da *The Ledger* (business briefing).
+- **Bambancin preset:** Kowanne sabon layout yana da nasa palette, font pairing, desktop/mobile header, feed/sidebar da footer settings.
+- **Preview cards:** An ƙara swatches na launuka a katin kowane layout domin sauƙaƙa kwatantawa kafin amfani.
+- **QA:** Ba a yi live WordPress preview ba tukuna.
+
+### [2.7.1] — 2026-12-28: Mobile Dark Logo, Drawer Spacing & Homepage Newsletter
+- **Mobile dark logo:** An ƙara logo na dark mode na musamman ga mobile header, tare da amfani da Mobile Logo idan ba a zaɓi dark variant ba.
+- **Widget spacing:** An ware kowane widget a Mobile Drawer da padding, border, background da tazara domin kada abubuwan su cakudu.
+- **Homepage Newsletter Box:** An ƙara checkbox a Theme Settings → Homepage da Customizer domin nuna ko ɓoye signup banner ɗin.
+- **QA:** Ba a gudanar da live WordPress QA ba tukuna.
+
+### [2.7.0] — 2026-12-28: Mobile Drawer Widgets & Frontend Copy Controls
+- **Mobile Drawer Widgets:** An tsara `sidebar-mobile` a matsayin widget area mai zaɓin show/hide, optional heading, da matsayi kafin ko bayan Daily Briefing. An fayyace yadda ake sarrafa shi a Appearance → Widgets da Kanohost Settings → Mobile.
+- **Drawer text:** Search placeholder/button, Categories heading, Menu heading, Daily Briefing section title, da newsletter title/description/button yanzu suna cikin Theme Settings da Customizer.
+- **Mobile bottom bar:** Home, Search, Topics, Saved, Menu da Top labels sun zama editable.
+- **Header copy:** An ƙara saitin rubutun Breaking News badge.
+- **Sanitization:** Sabbin strings suna bi ta `sanitize_text_field`; matsayi da toggles suna da allow-list/boolean sanitation.
+- **QA:** Live WordPress save, widget rendering da responsive preview suna jiran duba. `UI-UX-UPGRADE-PLAN.md` bai canza ba.
 
 ### [2.3.0] — 2026-12-24: Upgrade & Hardening Plan (Phase 1–4)
 - **Security:** Kara `Content-Security-Policy: upgrade-insecure-requests` a [functions.php](./functions.php); saka `validate_callback` da `Cache-Control: public, max-age=120` a REST endpoint `GET /wp-json/kanohost/v1/posts` a [inc/rest-and-blocks-plus.php](./inc/rest-and-blocks-plus.php).

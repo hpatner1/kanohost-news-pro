@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KH_THEME_VERSION', '2.4.0' );
+define( 'KH_THEME_VERSION', '2.8.0' );
 
 // Load modular theme architecture.
 require_once get_template_directory() . '/inc/options.php';
@@ -54,9 +54,11 @@ function kh_news_setup() {
 	) );
 
 	register_nav_menus( array(
-		'primary' => esc_html__( 'Primary Menu (Header)', 'kanohost-news-pro' ),
-		'mobile'  => esc_html__( 'Mobile Menu (Drawer)', 'kanohost-news-pro' ),
-		'footer'  => esc_html__( 'Footer Menu', 'kanohost-news-pro' ),
+		'primary'           => esc_html__( 'Primary Menu (Header)', 'kanohost-news-pro' ),
+		'primary_secondary' => esc_html__( 'Secondary Header Menu', 'kanohost-news-pro' ),
+		'mobile'            => esc_html__( 'Mobile Menu (Drawer)', 'kanohost-news-pro' ),
+		'footer'            => esc_html__( 'Footer Menu', 'kanohost-news-pro' ),
+		'footer_secondary'  => esc_html__( 'Secondary Footer Menu', 'kanohost-news-pro' ),
 	) );
 
 	add_theme_support( 'responsive-embeds' );
@@ -72,8 +74,16 @@ add_action( 'after_setup_theme', 'kh_news_setup' );
 function kh_news_scripts() {
 	wp_enqueue_style( 'kanohost-news-style', get_stylesheet_uri(), array(), KH_THEME_VERSION );
 
+	$min_css_path    = get_template_directory() . '/assets/css/theme.min.css';
 	$bundle_css_path = get_template_directory() . '/assets/css/theme.css';
-	if ( file_exists( $bundle_css_path ) ) {
+	if ( file_exists( $min_css_path ) && ( ! defined( 'SCRIPT_DEBUG' ) || ! SCRIPT_DEBUG ) ) {
+		wp_enqueue_style(
+			'kanohost-news-main',
+			get_template_directory_uri() . '/assets/css/theme.min.css',
+			array( 'kanohost-news-style' ),
+			(string) filemtime( $min_css_path )
+		);
+	} elseif ( file_exists( $bundle_css_path ) ) {
 		wp_enqueue_style(
 			'kanohost-news-main',
 			get_template_directory_uri() . '/assets/css/theme.css',
@@ -86,8 +96,17 @@ function kh_news_scripts() {
 	$handle = wp_style_is( 'kanohost-news-main', 'enqueued' ) ? 'kanohost-news-main' : 'kanohost-news-style';
 	wp_add_inline_style( $handle, kh_news_build_dynamic_css() );
 
+	$min_js_path  = get_template_directory() . '/assets/js/main.min.js';
 	$main_js_path = get_template_directory() . '/assets/js/main.js';
-	if ( file_exists( $main_js_path ) ) {
+	if ( file_exists( $min_js_path ) && ( ! defined( 'SCRIPT_DEBUG' ) || ! SCRIPT_DEBUG ) ) {
+		wp_enqueue_script(
+			'kanohost-news-js',
+			get_template_directory_uri() . '/assets/js/main.min.js',
+			array(),
+			(string) filemtime( $min_js_path ),
+			true
+		);
+	} elseif ( file_exists( $main_js_path ) ) {
 		wp_enqueue_script(
 			'kanohost-news-js',
 			get_template_directory_uri() . '/assets/js/main.js',
@@ -144,7 +163,9 @@ function kh_news_widgets_init() {
 		register_sidebar( array(
 			'name'          => $sidebar_name,
 			'id'            => $sidebar_id,
-			'description'   => esc_html__( 'Widgets in this area replace the theme fallback for the matching page type.', 'kanohost-news-pro' ),
+			'description'   => ( 'sidebar-mobile' === $sidebar_id )
+				? esc_html__( 'Widgets and blocks shown inside the mobile navigation drawer. Configure visibility and placement in Kanohost Settings → Mobile.', 'kanohost-news-pro' )
+				: esc_html__( 'Widgets in this area replace the theme fallback for the matching page type.', 'kanohost-news-pro' ),
 			'before_widget' => '<section id="%1$s" class="kh-widget %2$s">',
 			'after_widget'  => '</section>',
 			'before_title'  => '<h3 class="kh-widget-title">',
@@ -300,7 +321,9 @@ function kh_news_clear_transients() {
 	delete_transient( 'kh_category_rail_cats' );
 }
 add_action( 'save_post', 'kh_news_clear_transients', 999 );
-add_action( 'edited_category', 'kh_news_clear_transients', 999 );
+add_action( 'deleted_post', 'kh_news_clear_transients', 999 );
+add_action( 'edited_term', 'kh_news_clear_transients', 999 );
+add_action( 'delete_term', 'kh_news_clear_transients', 999 );
 
 /**
  * 9. Helper: Safe post title with fallback for empty titles.

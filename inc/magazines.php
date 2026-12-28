@@ -34,7 +34,9 @@ function kh_magazine_register_post_type() {
 		'supports'           => array( 'title', 'editor', 'thumbnail', 'excerpt', 'author' ),
 		'menu_icon'          => 'dashicons-book-alt',
 		'show_in_rest'       => true,
-		'capability_type'    => 'post',
+		// Inherits 'post' capabilities by default for shared editorial teams.
+		// Override via `add_filter( 'kh_magazine_capability_type', fn() => 'magazine' );` to restrict roles.
+		'capability_type'    => apply_filters( 'kh_magazine_capability_type', 'post' ),
 		'map_meta_cap'       => true,
 	) );
 }

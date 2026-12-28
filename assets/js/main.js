@@ -19,33 +19,36 @@
   }
 
   // 1. Dark Mode Toggle
-  var themeBtn = document.getElementById('kh-theme-toggle');
+  var themeBtns = document.querySelectorAll('.kh-theme-toggle');
   function syncThemeButton() {
-    if (!themeBtn) return;
     var isDark = root.getAttribute('data-theme') === 'dark';
-    var labelEl = themeBtn.querySelector('.kh-theme-label');
-    if (labelEl) {
-      labelEl.textContent = isDark
-        ? (themeBtn.getAttribute('data-label-light') || 'Light Mode')
-        : (themeBtn.getAttribute('data-label-dark') || 'Dark Mode');
-    }
-    themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-    themeBtn.setAttribute('aria-label', isDark
-      ? (themeBtn.getAttribute('data-aria-light') || 'Switch to light mode')
-      : (themeBtn.getAttribute('data-aria-dark') || 'Switch to dark mode'));
+    themeBtns.forEach(function (themeBtn) {
+      var labelEl = themeBtn.querySelector('.kh-theme-label');
+      if (labelEl) {
+        labelEl.textContent = isDark
+          ? (themeBtn.getAttribute('data-label-light') || 'Light Mode')
+          : (themeBtn.getAttribute('data-label-dark') || 'Dark Mode');
+      }
+      themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      themeBtn.setAttribute('aria-label', isDark
+        ? (themeBtn.getAttribute('data-aria-light') || 'Switch to light mode')
+        : (themeBtn.getAttribute('data-aria-dark') || 'Switch to dark mode'));
+    });
   }
   syncThemeButton();
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      var isDark = root.getAttribute('data-theme') === 'dark';
-      if (isDark) {
-        root.removeAttribute('data-theme');
-        try { localStorage.setItem('kh-theme', 'light'); } catch (e) {}
-      } else {
-        root.setAttribute('data-theme', 'dark');
-        try { localStorage.setItem('kh-theme', 'dark'); } catch (e) {}
-      }
-      syncThemeButton();
+  if (themeBtns.length) {
+    themeBtns.forEach(function (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          root.removeAttribute('data-theme');
+          try { localStorage.setItem('kh-theme', 'light'); } catch (e) {}
+        } else {
+          root.setAttribute('data-theme', 'dark');
+          try { localStorage.setItem('kh-theme', 'dark'); } catch (e) {}
+        }
+        syncThemeButton();
+      });
     });
   }
 
