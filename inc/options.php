@@ -33,6 +33,8 @@ function kh_news_defaults() {
 		'header_layout'      => 'default', // desktop: default | centered | compact | split
 		'mobile_header_layout' => 'standard', // standard | centered | stacked | compact
 		'header_menu_location' => 'primary', // primary | primary_secondary
+		'show_desktop_menu' => 1,
+		'show_mobile_menu' => 1,
 		'mobile_menu_location' => 'mobile', // mobile | primary | primary_secondary
 		'logo_light_id'      => 0,
 		'logo_dark_id'       => 0,
@@ -292,6 +294,8 @@ function kh_news_sanitize_options( $input ) {
 		'show_breaking_news',
 		'show_header_date',
 		'show_header_search',
+		'show_desktop_menu',
+		'show_mobile_menu',
 		'show_category_rail',
 		'show_hero_mosaic',
 		'show_trending',

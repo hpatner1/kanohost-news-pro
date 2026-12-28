@@ -64,6 +64,7 @@ function kh_news_customize_register( $wp_customize ) {
 		) ) );
 	}
 	foreach ( array(
+		'show_desktop_menu'  => __( 'Show Desktop Header Menu', 'kanohost-news-pro' ),
 		'show_breaking_news' => __( 'Show Breaking News Bar', 'kanohost-news-pro' ),
 		'sticky_header'      => __( 'Sticky Header', 'kanohost-news-pro' ),
 		'show_category_rail' => __( 'Show Category Rail', 'kanohost-news-pro' ),
@@ -112,6 +113,13 @@ function kh_news_customize_register( $wp_customize ) {
 	$wp_customize->add_control( KH_NEWS_OPTION_KEY . '[mobile_menu_location]', array(
 		'label' => __( 'Mobile Drawer Menu', 'kanohost-news-pro' ), 'section' => 'kh_sec_mobile', 'type' => 'select',
 		'choices' => array( 'mobile' => __( 'Mobile Menu', 'kanohost-news-pro' ), 'primary' => __( 'Primary Header Menu', 'kanohost-news-pro' ), 'primary_secondary' => __( 'Secondary Header Menu', 'kanohost-news-pro' ) ),
+	) );
+	kh_news_customizer_add_option( $wp_customize, 'show_mobile_menu', 'absint' );
+	$wp_customize->add_control( KH_NEWS_OPTION_KEY . '[show_mobile_menu]', array(
+		'label'       => __( 'Show Mobile Menu and Drawer', 'kanohost-news-pro' ),
+		'description' => __( 'Controls the mobile menu button, drawer, and bottom-bar menu shortcut.', 'kanohost-news-pro' ),
+		'section'     => 'kh_sec_mobile',
+		'type'        => 'checkbox',
 	) );
 	kh_news_customizer_add_option( $wp_customize, 'logo_mobile_id', 'absint' );
 	$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, KH_NEWS_OPTION_KEY . '[logo_mobile_id]', array(
@@ -261,7 +269,7 @@ function kh_news_customize_register( $wp_customize ) {
 	foreach ( array(
 		'enable_toc'            => __( 'Auto Table of Contents', 'kanohost-news-pro' ),
 		'enable_font_sizer'     => __( 'Font Size Controls (A-/A/A+)', 'kanohost-news-pro' ),
-		'enable_bookmarks'      => __( 'Save / Bookmark Articles', 'kanohost-news-pro' ),
+		'enable_bookmarks'      => __( 'Enable Save / Bookmark Articles', 'kanohost-news-pro' ),
 		'enable_drop_cap'       => __( 'Editorial Drop Cap', 'kanohost-news-pro' ),
 		'enable_image_lightbox' => __( 'Image Lightbox', 'kanohost-news-pro' ),
 		'show_author_box'       => __( 'Show Author Box', 'kanohost-news-pro' ),

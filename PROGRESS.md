@@ -8,15 +8,21 @@ Wannan takarda tana bin diddigin aiwatar da [UPGRADE-PLAN.md](./UPGRADE-PLAN.md)
 
 | Siffa | Bayani |
 | :--- | :--- |
-| **Sigar Yanzu (Theme Version)** | `2.8.0` |
-| **Matakin da aka kammala** | `2.8.0` — Ten Starter Layouts with four additional editorial design presets. |
-| **Mataki na gaba** | Preview and apply the new Starter Layouts in WordPress. |
+| **Sigar Yanzu (Theme Version)** | `2.8.1` |
+| **Matakin da aka kammala** | `2.8.1` — Independent desktop/mobile menu toggles and confirmed bookmark visibility control. |
+| **Mataki na gaba** | Review the menu and bookmark toggles in WordPress settings. |
 | **Ranar Sabuntawa ta Karshe** | 2026-12-28 |
 | **Gwajin Syntax** | Ba a gudanar da syntax checks a wannan mataki ba. |
 
 ---
 
 ## Jadawalin Ci Gaba (Roadmap Checklist)
+
+### Release `2.8.1` — Navigation & Bookmark Visibility Controls — 🟡 AN AIWATAR, QA NA JIRA
+- [x] Add independent enable/disable controls for desktop navigation and the mobile menu/drawer.
+- [x] Hide the mobile drawer trigger and bottom-bar menu shortcut together when mobile menu is disabled.
+- [x] Clarify the Save / Bookmark Articles setting; it gates card bookmark buttons, saved-articles drawer, header button, and mobile Saved shortcut.
+- [ ] Verify all combinations in WordPress on desktop and mobile.
 
 ### Release `2.8.0` — Ten Distinct Starter Layouts — 🟡 AN AIWATAR, QA NA JIRA
 - [x] Expand Starter Layouts to ten total, keeping the six existing presets.

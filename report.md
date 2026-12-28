@@ -12,7 +12,7 @@ Hanyoyin fayilolin da ke cikin rahoton suna amfani da relative links domin su yi
 | Siffa | Bayani |
 | :--- | :--- |
 | **Sunan Theme** | Kanohost News Pro |
-| **Sigar Yanzu (Version)** | `2.8.0` (daga `1.8.1`) |
+| **Sigar Yanzu (Version)** | `2.8.1` (daga `1.8.1`) |
 | **Manufar Gyara** | Zane na zamani (Modern & Clean), Responsive Design, Tsaftar Code, da Karfafaffen Tsaro (Security Hardening) |
 | **Ranar Sabuntawa ta Karshe** | 2026-12-28 |
 | **Matsayin Gwaji** | Ba a gudanar da syntax checks ko live WordPress visual QA a wannan mataki ba. |
@@ -20,6 +20,12 @@ Hanyoyin fayilolin da ke cikin rahoton suna amfani da relative links domin su yi
 ---
 
 ## Tarihin Sabuntawa (Update Log)
+
+### [2.8.1] — 2026-12-28: Navigation & Bookmark Visibility Controls
+- **Desktop menu:** An ƙara toggle a Theme Settings → Header da Customizer domin nuna/ɓoye desktop navigation.
+- **Mobile menu:** An ƙara toggle a Theme Settings → Mobile da Customizer. Yana sarrafa hamburger, drawer da Menu shortcut na bottom bar tare.
+- **Save / Bookmark Articles:** An tabbatar setting ɗin yana sarrafa bookmark buttons na cards, header button, saved-articles drawer da mobile Saved shortcut; an bayyana tasirinsa a settings.
+- **QA:** Ba a yi live WordPress preview ba tukuna.
 
 ### [2.5.0] — 2026-12-28: Responsive Header & Footer Templates
 - **Desktop header presets:** An bar zaɓuɓɓukan header guda huɗu, sannan aka ƙara zaɓin amfani da Primary ko Secondary Header Menu.

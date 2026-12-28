@@ -58,6 +58,8 @@ $kh_hide_header      = is_page() && '1' === get_post_meta( get_the_ID(), 'kh_pag
 $kh_show_breaking    = (bool) kh_news_get_option( 'show_breaking_news', 1 );
 $kh_show_date        = (bool) kh_news_get_option( 'show_header_date', 1 );
 $kh_show_search      = (bool) kh_news_get_option( 'show_header_search', 1 );
+$kh_show_desktop_menu = (bool) kh_news_get_option( 'show_desktop_menu', 1 );
+$kh_show_mobile_menu = (bool) kh_news_get_option( 'show_mobile_menu', 1 );
 $kh_show_cat_rail    = (bool) kh_news_get_option( 'show_category_rail', 1 );
 $kh_enable_bookmarks = (bool) kh_news_get_option( 'enable_bookmarks', 1 );
 $kh_has_social       = ! empty( kh_news_get_social_links() );
@@ -154,6 +156,7 @@ if ( ! $kh_hide_header ) :
 		<div class="kh-brand"><?php kh_news_render_brand( 'header' ); ?></div>
 
 		<div class="kh-header-actions">
+			<?php if ( $kh_show_desktop_menu ) : ?>
 			<nav class="kh-nav" aria-label="<?php esc_attr_e( 'Primary Menu', 'kanohost-news-pro' ); ?>">
 				<?php
 				wp_nav_menu( array(
@@ -164,6 +167,7 @@ if ( ! $kh_hide_header ) :
 				) );
 				?>
 			</nav>
+			<?php endif; ?>
 
 			<?php if ( $kh_enable_bookmarks ) : ?>
 				<button
@@ -194,6 +198,7 @@ if ( ! $kh_hide_header ) :
 				</button>
 			<?php endif; ?>
 
+			<?php if ( $kh_show_mobile_menu ) : ?>
 			<button
 				id="kh-mobile-toggle"
 				class="kh-icon-btn kh-mobile-toggle"
@@ -204,6 +209,7 @@ if ( ! $kh_hide_header ) :
 			>
 				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
 			</button>
+			<?php endif; ?>
 		</div>
 	</div>
 
@@ -265,6 +271,7 @@ if ( ! $kh_hide_header ) :
 <?php endif; ?>
 
 <!-- Slide-Over Mobile Navigation Drawer (renders even when the header is hidden) -->
+<?php if ( $kh_show_mobile_menu ) : ?>
 <div id="kh-drawer-backdrop" class="kh-drawer-backdrop" hidden></div>
 <div id="kh-mobile-drawer" class="kh-mobile-drawer">
 	<div class="kh-drawer-head">
@@ -346,6 +353,7 @@ if ( ! $kh_hide_header ) :
 		<?php kh_news_render_mobile_drawer_widgets(); ?>
 	<?php endif; ?>
 </div>
+<?php endif; ?>
 
 <main id="primary" class="kh-main">
 	<div class="kh-container">

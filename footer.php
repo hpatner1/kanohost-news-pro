@@ -245,7 +245,7 @@ $footer_cats = ( ! $kh_hide_footer && $show_cats ) ? get_categories( array(
 				<span><?php echo esc_html( (string) kh_news_get_option( 'mobile_bar_label_saved', __( 'Saved', 'kanohost-news-pro' ) ) ); ?></span>
 			</button>
 		<?php endif; ?>
-		<?php if ( kh_news_get_option( 'mobile_bar_menu', 1 ) ) : ?>
+		<?php if ( kh_news_get_option( 'show_mobile_menu', 1 ) && kh_news_get_option( 'mobile_bar_menu', 1 ) ) : ?>
 			<button type="button" class="kh-mb-item" data-trigger="kh-mobile-toggle">
 				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
 				<span><?php echo esc_html( (string) kh_news_get_option( 'mobile_bar_label_menu', __( 'Menu', 'kanohost-news-pro' ) ) ); ?></span>

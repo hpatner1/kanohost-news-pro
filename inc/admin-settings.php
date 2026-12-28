@@ -259,6 +259,7 @@ function kh_news_render_settings_page() {
 								array( 'primary' => __( 'Primary Header Menu', 'kanohost-news-pro' ), 'primary_secondary' => __( 'Secondary Header Menu', 'kanohost-news-pro' ) ),
 								__( 'Assign each menu under Appearance → Menus → Manage Locations.', 'kanohost-news-pro' )
 							);
+							kh_news_field_checkbox( 'show_desktop_menu', __( 'Desktop Header Menu', 'kanohost-news-pro' ), __( 'Show or hide the desktop navigation menu.', 'kanohost-news-pro' ) );
 							kh_news_field_media( 'logo_light_id', __( 'Light Mode Logo', 'kanohost-news-pro' ), __( 'Used in light mode and as a fallback when no custom logo is set.', 'kanohost-news-pro' ) );
 							kh_news_field_media( 'logo_dark_id', __( 'Dark Mode Logo', 'kanohost-news-pro' ), __( 'Optional alternate artwork for dark mode. Leave empty to reuse the light logo.', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'sticky_header', __( 'Sticky Header', 'kanohost-news-pro' ), __( 'Pin header to the top while scrolling', 'kanohost-news-pro' ) );
@@ -318,6 +319,7 @@ function kh_news_render_settings_page() {
 								__( 'Mobile Drawer Menu', 'kanohost-news-pro' ),
 								array( 'mobile' => __( 'Mobile Menu', 'kanohost-news-pro' ), 'primary' => __( 'Primary Header Menu', 'kanohost-news-pro' ), 'primary_secondary' => __( 'Secondary Header Menu', 'kanohost-news-pro' ) )
 							);
+							kh_news_field_checkbox( 'show_mobile_menu', __( 'Mobile Menu and Drawer', 'kanohost-news-pro' ), __( 'Show or hide the mobile menu button, drawer, and bottom-bar menu button.', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'enable_mobile_bottom_bar', __( 'Mobile Bottom Quick Bar', 'kanohost-news-pro' ), __( 'Show thumb-friendly Home, Search, Saved, Menu & Top bar on phones', 'kanohost-news-pro' ) );
 							kh_news_field_select(
 								'mobile_drawer_style',
@@ -420,7 +422,7 @@ function kh_news_render_settings_page() {
 							kh_news_field_checkbox( 'show_related_posts', __( 'Related Posts', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'enable_toc', __( 'Auto Table of Contents', 'kanohost-news-pro' ), __( 'Generate collapsible TOC when an article has 3+ H2 headings', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'enable_font_sizer', __( 'Font Size Controls (A-/A/A+)', 'kanohost-news-pro' ), __( 'Allow readers to adjust article text size', 'kanohost-news-pro' ) );
-							kh_news_field_checkbox( 'enable_bookmarks', __( 'Save / Bookmark Articles', 'kanohost-news-pro' ), __( 'Client-side reading list stored in the reader browser', 'kanohost-news-pro' ) );
+							kh_news_field_checkbox( 'enable_bookmarks', __( 'Save / Bookmark Articles', 'kanohost-news-pro' ), __( 'Show or hide bookmark buttons, the saved-articles drawer, and the mobile Saved shortcut.', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'enable_drop_cap', __( 'Editorial Drop Cap', 'kanohost-news-pro' ), __( 'Style the first letter of the lead paragraph', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'enable_image_lightbox', __( 'Image Lightbox', 'kanohost-news-pro' ), __( 'Click article images to enlarge in a clean modal', 'kanohost-news-pro' ) );
 							?>

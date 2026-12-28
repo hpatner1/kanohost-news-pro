@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KH_THEME_VERSION', '2.8.0' );
+define( 'KH_THEME_VERSION', '2.8.1' );
 
 // Load modular theme architecture.
 require_once get_template_directory() . '/inc/options.php';
