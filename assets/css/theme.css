@@ -4096,12 +4096,11 @@ html[data-theme="dark"] .kh-newsletter-form input[type="email"]::placeholder { c
   body.kh-header-search-mobile-off .kh-header-search-toggle { display: none !important; }
 }
 
-/* Separate desktop and mobile drawer triggers; each exists only when enabled. */
-.kh-desktop-drawer-toggle,
-#kh-mobile-toggle { display: none !important; }
+/* One drawer trigger follows the setting for the current screen size. */
+.kh-drawer-toggle { display: none !important; }
 @media (min-width: 769px) {
-  body.kh-desktop-drawer-on .kh-desktop-drawer-toggle { display: inline-flex !important; }
+	body.kh-desktop-drawer-on .kh-drawer-toggle { display: inline-flex !important; }
 }
 @media (max-width: 768px) {
-  body.kh-mobile-drawer-on #kh-mobile-toggle { display: inline-flex !important; }
+	body.kh-mobile-drawer-on .kh-drawer-toggle { display: inline-flex !important; }
 }

@@ -95,8 +95,7 @@
 
   // 3. Slide-Over Mobile Drawer
   var mobileBtn = document.getElementById('kh-mobile-toggle');
-  var desktopDrawerBtn = document.getElementById('kh-desktop-drawer-toggle');
-  var drawerButtons = [mobileBtn, desktopDrawerBtn].filter(function (button) { return !!button; });
+  var drawerButtons = mobileBtn ? [mobileBtn] : [];
   var mobileClose = document.getElementById('kh-mobile-close');
   var mobileDrawer = document.getElementById('kh-mobile-drawer');
   var drawerBackdrop = document.getElementById('kh-drawer-backdrop');
@@ -142,7 +141,7 @@
       var drawerFocus = mobileDrawer.querySelector('#kh-mobile-close') || getFocusable(mobileDrawer)[0];
       if (drawerFocus) drawerFocus.focus();
     } else if (!open && restoreFocus) {
-      var drawerTarget = drawerReturnFocus && document.contains(drawerReturnFocus) ? drawerReturnFocus : (mobileBtn || desktopDrawerBtn);
+      var drawerTarget = drawerReturnFocus && document.contains(drawerReturnFocus) ? drawerReturnFocus : mobileBtn;
       if (drawerTarget && typeof drawerTarget.focus === 'function') drawerTarget.focus();
       drawerReturnFocus = null;
     }

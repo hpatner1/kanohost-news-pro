@@ -202,26 +202,14 @@ if ( ! $kh_hide_header ) :
 				</button>
 			<?php endif; ?>
 
-			<?php if ( $kh_show_desktop_drawer ) : ?>
-			<button
-				id="kh-desktop-drawer-toggle"
-				class="kh-icon-btn kh-desktop-drawer-toggle"
-				type="button"
-				aria-expanded="false"
-				aria-controls="kh-mobile-drawer"
-				aria-label="<?php esc_attr_e( 'Open desktop menu drawer', 'kanohost-news-pro' ); ?>"
-			>
-				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-			</button>
-			<?php endif; ?>
-			<?php if ( $kh_show_mobile_menu ) : ?>
+			<?php if ( $kh_show_mobile_menu || $kh_show_desktop_drawer ) : ?>
 			<button
 				id="kh-mobile-toggle"
-				class="kh-icon-btn kh-mobile-toggle"
+				class="kh-icon-btn kh-mobile-toggle kh-drawer-toggle"
 				type="button"
 				aria-expanded="false"
 				aria-controls="kh-mobile-drawer"
-				aria-label="<?php esc_attr_e( 'Open menu', 'kanohost-news-pro' ); ?>"
+				aria-label="<?php esc_attr_e( 'Open navigation menu', 'kanohost-news-pro' ); ?>"
 			>
 				<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
 			</button>
