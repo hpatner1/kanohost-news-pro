@@ -4090,18 +4090,12 @@ html[data-theme="dark"] .kh-newsletter-form input[type="email"]::placeholder { c
   body.kh-header-search-mobile-off .kh-header-search-toggle { display: none !important; }
 }
 
-/* The slide-over menu can be enabled separately for desktop and mobile. */
-.kh-drawer-toggle { display: none; }
+/* Separate desktop and mobile drawer triggers; each exists only when enabled. */
+.kh-desktop-drawer-toggle,
+#kh-mobile-toggle { display: none !important; }
 @media (min-width: 769px) {
-  body.kh-desktop-drawer-off .kh-drawer-toggle,
-  body.kh-desktop-drawer-off #kh-mobile-toggle { display: none !important; }
-  body.kh-desktop-drawer-on .kh-drawer-toggle--desktop,
-  body.kh-desktop-drawer-on #kh-mobile-toggle { display: inline-flex !important; }
-  .kh-drawer-toggle--desktop { display: inline-flex; }
+  body.kh-desktop-drawer-on .kh-desktop-drawer-toggle { display: inline-flex !important; }
 }
 @media (max-width: 768px) {
-  body.kh-mobile-drawer-off .kh-drawer-toggle,
-  body.kh-mobile-drawer-off #kh-mobile-toggle { display: none !important; }
-  body.kh-mobile-drawer-on .kh-drawer-toggle--mobile { display: inline-flex !important; }
-  .kh-drawer-toggle--mobile { display: inline-flex; }
+  body.kh-mobile-drawer-on #kh-mobile-toggle { display: inline-flex !important; }
 }

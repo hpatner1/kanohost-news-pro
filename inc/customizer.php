@@ -65,7 +65,7 @@ function kh_news_customize_register( $wp_customize ) {
 	}
 	foreach ( array(
 		'show_desktop_menu'  => __( 'Show Desktop Header Menu', 'kanohost-news-pro' ),
-		'show_desktop_drawer' => __( 'Show Mobile Drawer Menu on Desktop', 'kanohost-news-pro' ),
+		'show_desktop_drawer' => __( 'Show Desktop Menu Drawer', 'kanohost-news-pro' ),
 		'show_breaking_news' => __( 'Show Breaking News Bar', 'kanohost-news-pro' ),
 		'sticky_header'      => __( 'Sticky Header', 'kanohost-news-pro' ),
 		'show_category_rail' => __( 'Show Category Rail', 'kanohost-news-pro' ),

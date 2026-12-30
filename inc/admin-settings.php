@@ -262,7 +262,7 @@ function kh_news_render_settings_page() {
 								__( 'Assign each menu under Appearance → Menus → Manage Locations.', 'kanohost-news-pro' )
 							);
 							kh_news_field_checkbox( 'show_desktop_menu', __( 'Desktop Header Menu', 'kanohost-news-pro' ), __( 'Show or hide the desktop navigation menu.', 'kanohost-news-pro' ) );
-			kh_news_field_checkbox( 'show_desktop_drawer', __( 'Mobile Drawer Menu on Desktop', 'kanohost-news-pro' ), __( 'Turn the slide-over hamburger drawer menu ON or OFF on desktop screens.', 'kanohost-news-pro' ) );
+			kh_news_field_checkbox( 'show_desktop_drawer', __( 'Desktop Menu Drawer', 'kanohost-news-pro' ), __( 'Turn the slide-over hamburger drawer menu ON or OFF on desktop screens.', 'kanohost-news-pro' ) );
 							kh_news_field_media( 'logo_light_id', __( 'Light Mode Logo', 'kanohost-news-pro' ), __( 'Used in light mode and as a fallback when no custom logo is set.', 'kanohost-news-pro' ) );
 							kh_news_field_media( 'logo_dark_id', __( 'Dark Mode Logo', 'kanohost-news-pro' ), __( 'Optional alternate artwork for dark mode. Leave empty to reuse the light logo.', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'sticky_header', __( 'Sticky Header', 'kanohost-news-pro' ), __( 'Pin header to the top while scrolling', 'kanohost-news-pro' ) );
@@ -323,7 +323,6 @@ function kh_news_render_settings_page() {
 								array( 'mobile' => __( 'Mobile Menu', 'kanohost-news-pro' ), 'primary' => __( 'Primary Header Menu', 'kanohost-news-pro' ), 'primary_secondary' => __( 'Secondary Header Menu', 'kanohost-news-pro' ) )
 							);
 							kh_news_field_checkbox( 'show_mobile_menu', __( 'Mobile Menu and Drawer', 'kanohost-news-pro' ), __( 'Show or hide the mobile menu button, drawer, and bottom-bar menu button.', 'kanohost-news-pro' ) );
-							kh_news_field_checkbox( 'show_desktop_drawer', __( 'Mobile Drawer Menu on Desktop', 'kanohost-news-pro' ), __( 'Turn the slide-over hamburger drawer menu ON or OFF on desktop screens.', 'kanohost-news-pro' ) );
 			kh_news_field_checkbox( 'show_header_search_mobile', __( 'Mobile Header Search Button', 'kanohost-news-pro' ), __( 'Show or hide the mobile header and quick-bar search button.', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'enable_mobile_bottom_bar', __( 'Mobile Bottom Quick Bar', 'kanohost-news-pro' ), __( 'Show thumb-friendly Home, Search, Saved, Menu & Top bar on phones', 'kanohost-news-pro' ) );
 							kh_news_field_select(
