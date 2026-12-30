@@ -57,11 +57,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 $kh_hide_header      = is_page() && '1' === get_post_meta( get_the_ID(), 'kh_page_hide_header', true );
 $kh_show_breaking    = (bool) kh_news_get_option( 'show_breaking_news', 1 );
 $kh_show_date        = (bool) kh_news_get_option( 'show_header_date', 1 );
-$kh_show_search      = (bool) kh_news_get_option( 'show_header_search', 1 );
+$kh_show_search_desktop = (bool) kh_news_get_option( 'show_header_search_desktop', 1 );
+$kh_show_search_mobile  = (bool) kh_news_get_option( 'show_header_search_mobile', 1 );
+$kh_show_search         = $kh_show_search_desktop || $kh_show_search_mobile;
 $kh_show_desktop_menu = (bool) kh_news_get_option( 'show_desktop_menu', 1 );
 $kh_show_mobile_menu = (bool) kh_news_get_option( 'show_mobile_menu', 1 );
 $kh_show_cat_rail    = (bool) kh_news_get_option( 'show_category_rail', 1 );
-$kh_enable_bookmarks = (bool) kh_news_get_option( 'enable_bookmarks', 1 );
+$kh_enable_bookmarks_desktop = (bool) kh_news_get_option( 'enable_bookmarks_desktop', 1 );
+$kh_enable_bookmarks_mobile  = (bool) kh_news_get_option( 'enable_bookmarks_mobile', 1 );
 $kh_has_social       = ! empty( kh_news_get_social_links() );
 $kh_rail_cats        = array();
 if ( ! $kh_hide_header ) :
@@ -117,7 +120,7 @@ if ( ! $kh_hide_header ) :
 					<?php endif; ?>
 				<?php else : ?>
 					<span class="kh-breaking-text">
-						<?php echo esc_html( (string) kh_news_get_option( 'breaking_text' ) ); ?>
+						<?php echo esc_html( str_replace( 'Kanohost News Pro', get_bloginfo( 'name' ), (string) kh_news_get_option( 'breaking_text' ) ) ); ?>
 					</span>
 				<?php endif; ?>
 			<?php endif; ?>
@@ -169,10 +172,10 @@ if ( ! $kh_hide_header ) :
 			</nav>
 			<?php endif; ?>
 
-			<?php if ( $kh_enable_bookmarks ) : ?>
+			<?php if ( $kh_enable_bookmarks_desktop || $kh_enable_bookmarks_mobile ) : ?>
 				<button
 					id="kh-bookmarks-toggle"
-					class="kh-icon-btn kh-bookmarks-btn"
+					class="kh-icon-btn kh-bookmarks-btn kh-bookmarks-header-toggle"
 					type="button"
 					aria-expanded="false"
 					aria-controls="kh-bookmarks-drawer"
@@ -187,7 +190,7 @@ if ( ! $kh_hide_header ) :
 			<?php if ( $kh_show_search ) : ?>
 				<button
 					id="kh-search-toggle"
-					class="kh-icon-btn"
+					class="kh-icon-btn kh-header-search-toggle"
 					type="button"
 					aria-expanded="false"
 					aria-controls="kh-search-modal"
@@ -249,7 +252,7 @@ if ( ! $kh_hide_header ) :
 		<div class="kh-modal-backdrop" data-close-modal="kh-search-modal"></div>
 		<div class="kh-modal-panel">
 			<div class="kh-modal-head">
-				<span class="kh-modal-title"><?php esc_html_e( 'Search Kanohost News', 'kanohost-news-pro' ); ?> <kbd class="kh-kbd">ESC</kbd></span>
+				<span class="kh-modal-title"><?php printf( esc_html__( 'Search %s', 'kanohost-news-pro' ), esc_html( get_bloginfo( 'name' ) ) ); ?> <kbd class="kh-kbd">ESC</kbd></span>
 				<button type="button" class="kh-icon-btn kh-modal-close" data-close-modal="kh-search-modal" aria-label="<?php esc_attr_e( 'Close search', 'kanohost-news-pro' ); ?>">&times;</button>
 			</div>
 			<?php get_search_form(); ?>
@@ -273,7 +276,7 @@ if ( ! $kh_hide_header ) :
 <!-- Slide-Over Mobile Navigation Drawer (renders even when the header is hidden) -->
 <?php if ( $kh_show_mobile_menu ) : ?>
 <div id="kh-drawer-backdrop" class="kh-drawer-backdrop" hidden></div>
-<div id="kh-mobile-drawer" class="kh-mobile-drawer">
+<div id="kh-mobile-drawer" class="kh-mobile-drawer" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Mobile navigation menu', 'kanohost-news-pro' ); ?>" aria-hidden="true" inert tabindex="-1">
 	<div class="kh-drawer-head">
 		<strong class="kh-brand-link"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></strong>
 		<button id="kh-mobile-close" type="button" class="kh-icon-btn" aria-label="<?php esc_attr_e( 'Close menu', 'kanohost-news-pro' ); ?>">&times;</button>

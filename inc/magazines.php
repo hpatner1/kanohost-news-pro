@@ -13,6 +13,25 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Register the Magazine custom post type.
  */
 function kh_magazine_register_post_type() {
+	$magazine_caps = array();
+	if ( 'admins_only' === kh_news_get_option( 'magazine_access_mode', 'inherit_posts' ) ) {
+		$magazine_caps = array(
+			'edit_post'              => 'manage_options',
+			'read_post'              => 'read',
+			'delete_post'            => 'manage_options',
+			'edit_posts'             => 'manage_options',
+			'edit_others_posts'      => 'manage_options',
+			'publish_posts'          => 'manage_options',
+			'read_private_posts'     => 'manage_options',
+			'delete_posts'           => 'manage_options',
+			'delete_private_posts'   => 'manage_options',
+			'delete_published_posts' => 'manage_options',
+			'delete_others_posts'    => 'manage_options',
+			'edit_private_posts'     => 'manage_options',
+			'edit_published_posts'   => 'manage_options',
+			'create_posts'           => 'manage_options',
+		);
+	}
 	$labels = array(
 		'name'               => esc_html__( 'Magazines', 'kanohost-news-pro' ),
 		'singular_name'      => esc_html__( 'Magazine', 'kanohost-news-pro' ),
@@ -34,9 +53,9 @@ function kh_magazine_register_post_type() {
 		'supports'           => array( 'title', 'editor', 'thumbnail', 'excerpt', 'author' ),
 		'menu_icon'          => 'dashicons-book-alt',
 		'show_in_rest'       => true,
-		// Inherits 'post' capabilities by default for shared editorial teams.
-		// Override via `add_filter( 'kh_magazine_capability_type', fn() => 'magazine' );` to restrict roles.
+		// By default, inherit post capabilities for shared editorial teams. Theme Settings can restrict publishing to administrators.
 		'capability_type'    => apply_filters( 'kh_magazine_capability_type', 'post' ),
+		'capabilities'       => $magazine_caps,
 		'map_meta_cap'       => true,
 	) );
 }

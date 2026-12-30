@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KH_THEME_VERSION', '2.8.1' );
+define( 'KH_THEME_VERSION', '2.8.2' );
 
 // Load modular theme architecture.
 require_once get_template_directory() . '/inc/options.php';
@@ -164,7 +164,7 @@ function kh_news_widgets_init() {
 			'name'          => $sidebar_name,
 			'id'            => $sidebar_id,
 			'description'   => ( 'sidebar-mobile' === $sidebar_id )
-				? esc_html__( 'Widgets and blocks shown inside the mobile navigation drawer. Configure visibility and placement in Kanohost Settings → Mobile.', 'kanohost-news-pro' )
+				? sprintf( esc_html__( 'Widgets and blocks shown inside the mobile navigation drawer. Configure visibility and placement in %s Settings → Mobile.', 'kanohost-news-pro' ), esc_html( get_bloginfo( 'name' ) ) )
 				: esc_html__( 'Widgets in this area replace the theme fallback for the matching page type.', 'kanohost-news-pro' ),
 			'before_widget' => '<section id="%1$s" class="kh-widget %2$s">',
 			'after_widget'  => '</section>',

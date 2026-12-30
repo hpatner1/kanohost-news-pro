@@ -16,9 +16,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Register theme options page under Appearance.
  */
 function kh_news_add_admin_menu() {
+	$site_name = get_bloginfo( 'name' );
 	add_theme_page(
-		esc_html__( 'Kanohost News Settings', 'kanohost-news-pro' ),
-		esc_html__( 'Kanohost Settings', 'kanohost-news-pro' ),
+		sprintf( esc_html__( '%s Theme Settings', 'kanohost-news-pro' ), esc_html( $site_name ) ),
+		sprintf( esc_html__( '%s Settings', 'kanohost-news-pro' ), esc_html( $site_name ) ),
 		'manage_options',
 		'kanohost-news-settings',
 		'kh_news_render_settings_page'
@@ -130,7 +131,7 @@ function kh_news_field_media( $key, $label, $description = '' ) {
 	$image_url = $preview_id ? wp_get_attachment_image_url( $preview_id, 'medium' ) : '';
 	$metadata = $preview_id ? wp_get_attachment_metadata( $preview_id ) : array();
 	$actual_size = ( ! empty( $metadata['width'] ) && ! empty( $metadata['height'] ) ) ? sprintf( '%1$d × %2$d px', absint( $metadata['width'] ), absint( $metadata['height'] ) ) : __( 'No image selected', 'kanohost-news-pro' );
-	$recommended_size = in_array( $key, array( 'logo_mobile_id', 'logo_mobile_dark_id' ), true ) ? __( 'Recommended upload: 300 × 64 px. Displays up to 150 × 32 px on phones.', 'kanohost-news-pro' ) : __( 'Recommended upload: 440 × 96 px. Displays up to 220 × 48 px on desktop and 190 × 40 px on phones.', 'kanohost-news-pro' );
+	$recommended_size = in_array( $key, array( 'logo_mobile_id', 'logo_mobile_dark_id' ), true ) ? __( 'Recommended upload: 300 × 64 px. Displays up to 150 × 32 px on phones.', 'kanohost-news-pro' ) : ( 0 === strpos( $key, 'logo_footer_' ) ? __( 'Recommended upload: 400 × 96 px. Displays up to 200 × 48 px in the footer.', 'kanohost-news-pro' ) : __( 'Recommended upload: 440 × 96 px. Displays up to 220 × 48 px on desktop and 190 × 40 px on phones.', 'kanohost-news-pro' ) );
 	$name = KH_NEWS_OPTION_KEY . '[' . $key . ']';
 	?>
 	<tr>
@@ -180,7 +181,7 @@ function kh_news_render_settings_page() {
 	$opts = kh_news_get_options();
 	?>
 	<div class="wrap">
-		<h1><?php esc_html_e( 'Kanohost News Pro — Theme Settings', 'kanohost-news-pro' ); ?></h1>
+		<h1><?php printf( esc_html__( '%s Theme Settings', 'kanohost-news-pro' ), esc_html( get_bloginfo( 'name' ) ) ); ?></h1>
 		<p>
 			<?php esc_html_e( 'Manage header, homepage, posts, archives, colors, typography, footer, ads, and starter layouts. You can also preview live changes in the', 'kanohost-news-pro' ); ?>
 			<a href="<?php echo esc_url( admin_url( 'customize.php' ) ); ?>"><?php esc_html_e( 'WordPress Customizer', 'kanohost-news-pro' ); ?></a>.
@@ -236,6 +237,7 @@ function kh_news_render_settings_page() {
 									'none'  => __( 'No Sidebar (Full Width)', 'kanohost-news-pro' ),
 								)
 							);
+			kh_news_field_checkbox( 'show_desktop_sidebar', __( 'Show Sidebar on Desktop', 'kanohost-news-pro' ), __( 'Hide the sidebar and expand content on desktop screens. Mobile behavior follows the selected layout.', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'sticky_sidebar', __( 'Sticky Sidebar', 'kanohost-news-pro' ), __( 'Keep sidebar pinned while scrolling', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'show_breadcrumbs', __( 'Breadcrumbs', 'kanohost-news-pro' ), __( 'Display breadcrumb trail on single posts', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'show_back_to_top', __( 'Back to Top Button', 'kanohost-news-pro' ), __( 'Display Back to Top button in the footer', 'kanohost-news-pro' ) );
@@ -282,7 +284,7 @@ function kh_news_render_settings_page() {
 							</tr>
 							<?php
 							kh_news_field_checkbox( 'show_header_date', __( 'Show Current Date', 'kanohost-news-pro' ) );
-							kh_news_field_checkbox( 'show_header_search', __( 'Show Search Toggle', 'kanohost-news-pro' ) );
+			kh_news_field_checkbox( 'show_header_search_desktop', __( 'Desktop Header Search Button', 'kanohost-news-pro' ), __( 'Show or hide the search button in the desktop header.', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'show_category_rail', __( 'Category Rail (Sub-Nav)', 'kanohost-news-pro' ), __( 'Show scrollable category pill bar below the header', 'kanohost-news-pro' ) );
 							foreach ( array(
 								'social_facebook'  => 'Facebook URL',
@@ -320,6 +322,7 @@ function kh_news_render_settings_page() {
 								array( 'mobile' => __( 'Mobile Menu', 'kanohost-news-pro' ), 'primary' => __( 'Primary Header Menu', 'kanohost-news-pro' ), 'primary_secondary' => __( 'Secondary Header Menu', 'kanohost-news-pro' ) )
 							);
 							kh_news_field_checkbox( 'show_mobile_menu', __( 'Mobile Menu and Drawer', 'kanohost-news-pro' ), __( 'Show or hide the mobile menu button, drawer, and bottom-bar menu button.', 'kanohost-news-pro' ) );
+			kh_news_field_checkbox( 'show_header_search_mobile', __( 'Mobile Header Search Button', 'kanohost-news-pro' ), __( 'Show or hide the mobile header and quick-bar search button.', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'enable_mobile_bottom_bar', __( 'Mobile Bottom Quick Bar', 'kanohost-news-pro' ), __( 'Show thumb-friendly Home, Search, Saved, Menu & Top bar on phones', 'kanohost-news-pro' ) );
 							kh_news_field_select(
 								'mobile_drawer_style',
@@ -422,9 +425,19 @@ function kh_news_render_settings_page() {
 							kh_news_field_checkbox( 'show_related_posts', __( 'Related Posts', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'enable_toc', __( 'Auto Table of Contents', 'kanohost-news-pro' ), __( 'Generate collapsible TOC when an article has 3+ H2 headings', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'enable_font_sizer', __( 'Font Size Controls (A-/A/A+)', 'kanohost-news-pro' ), __( 'Allow readers to adjust article text size', 'kanohost-news-pro' ) );
-							kh_news_field_checkbox( 'enable_bookmarks', __( 'Save / Bookmark Articles', 'kanohost-news-pro' ), __( 'Show or hide bookmark buttons, the saved-articles drawer, and the mobile Saved shortcut.', 'kanohost-news-pro' ) );
+			kh_news_field_checkbox( 'enable_bookmarks_desktop', __( 'Save / Bookmark Articles on Desktop', 'kanohost-news-pro' ), __( 'Show the article bookmark control and saved-articles button on desktop.', 'kanohost-news-pro' ) );
+			kh_news_field_checkbox( 'enable_bookmarks_mobile', __( 'Save / Bookmark Articles on Mobile', 'kanohost-news-pro' ), __( 'Show article bookmark controls and the mobile Saved shortcut on phones and tablets.', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'enable_drop_cap', __( 'Editorial Drop Cap', 'kanohost-news-pro' ), __( 'Style the first letter of the lead paragraph', 'kanohost-news-pro' ) );
 							kh_news_field_checkbox( 'enable_image_lightbox', __( 'Image Lightbox', 'kanohost-news-pro' ), __( 'Click article images to enlarge in a clean modal', 'kanohost-news-pro' ) );
+			kh_news_field_select(
+				'magazine_access_mode',
+				__( 'Magazine Publishing Access', 'kanohost-news-pro' ),
+				array(
+					'inherit_posts' => __( 'Use the same roles that can publish posts', 'kanohost-news-pro' ),
+					'admins_only'   => __( 'Administrators only', 'kanohost-news-pro' ),
+				),
+				__( 'Controls who can create and publish Magazine entries. Existing roles are not changed.', 'kanohost-news-pro' )
+			);
 							?>
 
 						<?php elseif ( 'archives' === $active_tab ) : ?>
@@ -500,6 +513,8 @@ function kh_news_render_settings_page() {
 								__( 'Footer Menu', 'kanohost-news-pro' ),
 								array( 'footer' => __( 'Footer Menu', 'kanohost-news-pro' ), 'footer_secondary' => __( 'Secondary Footer Menu', 'kanohost-news-pro' ) )
 							);
+				kh_news_field_media( 'logo_footer_light_id', __( 'Footer Light Mode Logo', 'kanohost-news-pro' ), __( 'Optional logo used in the footer in light mode. If empty, the regular light mode logo is used.', 'kanohost-news-pro' ) );
+				kh_news_field_media( 'logo_footer_dark_id', __( 'Footer Dark Mode Logo', 'kanohost-news-pro' ), __( 'Optional logo used in the footer in dark mode. If empty, the regular dark mode logo is used.', 'kanohost-news-pro' ) );
 							kh_news_field_select(
 								'mobile_footer_layout',
 								__( 'Mobile Footer Template', 'kanohost-news-pro' ),

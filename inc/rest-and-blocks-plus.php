@@ -230,6 +230,10 @@ function kh_news_render_category_tabs( $atts = array() ) {
 						get_template_part( 'template-parts/content', 'card' );
 					}
 					wp_reset_postdata();
+				} else {
+					?>
+					<div class="kh-empty-box kh-empty-box--center" role="status"><p><?php esc_html_e( 'No articles are available yet. Published stories will appear here.', 'kanohost-news-pro' ); ?></p></div>
+					<?php
 				}
 				?>
 			</div>
@@ -261,7 +265,7 @@ function kh_news_render_author_strip( $atts = array() ) {
 		'number'              => $count,
 	) );
 	if ( empty( $authors ) ) {
-		return '';
+		return '<section class="kh-block-section kh-author-strip-section"><div class="kh-container"><div class="kh-empty-box kh-empty-box--center" role="status"><p>' . esc_html__( 'Writer profiles will appear here once authors have published articles.', 'kanohost-news-pro' ) . '</p></div></div></section>';
 	}
 
 	ob_start();

@@ -204,7 +204,7 @@ $footer_cats = ( ! $kh_hide_footer && $show_cats ) ? get_categories( array(
 </footer>
 <?php endif; ?>
 
-<?php if ( kh_news_get_option( 'enable_bookmarks', 1 ) ) : ?>
+<?php if ( kh_news_get_option( 'enable_bookmarks_desktop', 1 ) || kh_news_get_option( 'enable_bookmarks_mobile', 1 ) ) : ?>
 	<!-- Client-Side Saved Articles Drawer -->
 	<div id="kh-bookmarks-backdrop" class="kh-drawer-backdrop" hidden></div>
 	<aside id="kh-bookmarks-drawer" class="kh-side-drawer" aria-label="<?php esc_attr_e( 'Saved Articles', 'kanohost-news-pro' ); ?>" hidden>
@@ -227,7 +227,7 @@ $footer_cats = ( ! $kh_hide_footer && $show_cats ) ? get_categories( array(
 			<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
 			<span><?php echo esc_html( (string) kh_news_get_option( 'mobile_bar_label_home', __( 'Home', 'kanohost-news-pro' ) ) ); ?></span>
 		</a>
-		<?php if ( kh_news_get_option( 'show_header_search', 1 ) ) : ?>
+		<?php if ( kh_news_get_option( 'show_header_search_mobile', 1 ) ) : ?>
 			<button type="button" class="kh-mb-item" data-trigger="kh-search-toggle">
 				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
 				<span><?php echo esc_html( (string) kh_news_get_option( 'mobile_bar_label_search', __( 'Search', 'kanohost-news-pro' ) ) ); ?></span>
@@ -239,7 +239,7 @@ $footer_cats = ( ! $kh_hide_footer && $show_cats ) ? get_categories( array(
 				<span><?php echo esc_html( (string) kh_news_get_option( 'mobile_bar_label_topics', __( 'Topics', 'kanohost-news-pro' ) ) ); ?></span>
 			</a>
 		<?php endif; ?>
-		<?php if ( kh_news_get_option( 'enable_bookmarks', 1 ) && kh_news_get_option( 'mobile_bar_saved', 1 ) ) : ?>
+		<?php if ( kh_news_get_option( 'enable_bookmarks_mobile', 1 ) && kh_news_get_option( 'mobile_bar_saved', 1 ) ) : ?>
 			<button type="button" class="kh-mb-item" data-trigger="kh-bookmarks-toggle">
 				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
 				<span><?php echo esc_html( (string) kh_news_get_option( 'mobile_bar_label_saved', __( 'Saved', 'kanohost-news-pro' ) ) ); ?></span>

@@ -65,14 +65,52 @@
   var mobileClose = document.getElementById('kh-mobile-close');
   var mobileDrawer = document.getElementById('kh-mobile-drawer');
   var drawerBackdrop = document.getElementById('kh-drawer-backdrop');
+  var drawerReturnFocus = null;
+  var searchReturnFocus = null;
+
+  function getFocusable(container) {
+    if (!container) return [];
+    return Array.prototype.slice.call(container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter(function (el) {
+      return !el.hidden && el.getAttribute('aria-hidden') !== 'true' && el.getClientRects().length > 0;
+    });
+  }
+
+  function trapTabKey(e, container) {
+    if (e.key !== 'Tab') return;
+    var focusable = getFocusable(container);
+    if (!focusable.length) {
+      e.preventDefault();
+      container.focus();
+      return;
+    }
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (e.shiftKey && (document.activeElement === first || !container.contains(document.activeElement))) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && (document.activeElement === last || !container.contains(document.activeElement))) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
 
   function setDrawerOpen(open, restoreFocus) {
     if (!mobileDrawer || !mobileBtn) return;
+    if (open) drawerReturnFocus = document.activeElement;
     mobileDrawer.classList.toggle('is-open', open);
+    mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    mobileDrawer.inert = !open;
     mobileBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (drawerBackdrop) drawerBackdrop.hidden = !open;
     document.body.style.overflow = open ? 'hidden' : '';
-    if (!open && restoreFocus) mobileBtn.focus();
+    if (open) {
+      var drawerFocus = mobileDrawer.querySelector('#kh-mobile-close') || getFocusable(mobileDrawer)[0];
+      if (drawerFocus) drawerFocus.focus();
+    } else if (!open && restoreFocus) {
+      var drawerTarget = drawerReturnFocus && document.contains(drawerReturnFocus) ? drawerReturnFocus : mobileBtn;
+      if (drawerTarget && typeof drawerTarget.focus === 'function') drawerTarget.focus();
+      drawerReturnFocus = null;
+    }
   }
   if (mobileBtn) mobileBtn.addEventListener('click', function () { setDrawerOpen(!mobileDrawer.classList.contains('is-open'), false); });
   if (mobileClose) mobileClose.addEventListener('click', function () { setDrawerOpen(false, true); });
@@ -89,14 +127,17 @@
 
   function setSearchOpen(open, restoreFocus) {
     if (!searchModal) return;
+    if (open) searchReturnFocus = document.activeElement;
     searchModal.hidden = !open;
     if (searchBtn) searchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     document.body.style.overflow = open ? 'hidden' : '';
     if (open) {
       var input = searchModal.querySelector('input[type="search"]');
-      if (input) setTimeout(function () { input.focus(); }, 30);
-    } else if (restoreFocus && searchBtn) {
-      searchBtn.focus();
+      if (input) setTimeout(function () { if (!searchModal.hidden) input.focus(); }, 30);
+    } else if (restoreFocus) {
+      var searchTarget = searchReturnFocus && document.contains(searchReturnFocus) ? searchReturnFocus : searchBtn;
+      if (searchTarget && typeof searchTarget.focus === 'function') searchTarget.focus();
+      searchReturnFocus = null;
     }
   }
   if (searchBtn) searchBtn.addEventListener('click', function () { setSearchOpen(true, false); });
@@ -106,6 +147,11 @@
 
   // Escape closes the active overlay and returns focus to its trigger.
   document.addEventListener('keydown', function (e) {
+    if (mobileDrawer && mobileDrawer.classList.contains('is-open')) {
+      trapTabKey(e, mobileDrawer);
+    } else if (searchModal && !searchModal.hidden) {
+      trapTabKey(e, searchModal);
+    }
     if (e.key !== 'Escape') return;
     if (mobileDrawer && mobileDrawer.classList.contains('is-open')) {
       setDrawerOpen(false, true);

@@ -60,7 +60,8 @@ function kh_news_render_thumb( $post_id, $size = 'kh-card', $class = 'kh-hero-im
  *
  * Supported layouts:
  * bento | magazine-3col | featured | grid | grid-3col | grid-4col | overlay |
- * list | masonry | carousel | compact | timeline | opinion
+ * list | masonry | carousel | compact | timeline | opinion | split-wide |
+ * cards-2 | hero-list | photo-grid | magazine-mini
  *
  * @param array<string, mixed> $atts Section attributes.
  * @return string Rendered HTML.
@@ -104,6 +105,11 @@ function kh_news_render_section( $atts = array() ) {
 		'compact',
 		'timeline',
 		'opinion',
+		'split-wide',
+		'cards-2',
+		'hero-list',
+		'photo-grid',
+		'magazine-mini',
 	);
 	$layout          = in_array( $args['layout'], $allowed_layouts, true ) ? $args['layout'] : 'grid';
 	$tone            = in_array( $args['tone'], array( 'default', 'subtle', 'dark' ), true ) ? $args['tone'] : 'default';
@@ -399,6 +405,78 @@ function kh_news_render_section( $atts = array() ) {
 							<?php endforeach; ?>
 						</div>
 
+					<?php elseif ( 'split-wide' === $layout ) : ?>
+						<div class="kh-split-wide">
+							<?php foreach ( $posts as $item ) : ?>
+								<?php $cats = get_the_category( $item->ID ); ?>
+								<article class="kh-split-wide-card">
+									<a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>" class="kh-split-wide-img"><?php kh_news_render_thumb( $item->ID, 'kh-card', 'kh-card-img', 'lazy' ); ?></a>
+									<div class="kh-split-wide-body">
+										<?php if ( ! empty( $cats ) ) : ?><span class="kh-cat-text"><?php echo esc_html( $cats[0]->name ); ?></span><?php endif; ?>
+										<h3 class="kh-card-title"><a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( kh_news_get_safe_title( $item->ID ) ); ?></a></h3>
+										<time class="kh-meta" datetime="<?php echo esc_attr( get_the_date( 'c', $item->ID ) ); ?>"><?php echo esc_html( get_the_date( '', $item->ID ) ); ?></time>
+									</div>
+								</article>
+							<?php endforeach; ?>
+						</div>
+
+					<?php elseif ( 'cards-2' === $layout ) : ?>
+						<div class="kh-cards-2">
+							<?php foreach ( $posts as $item ) : ?>
+								<?php $cats = get_the_category( $item->ID ); ?>
+								<article class="kh-card">
+									<a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>" class="kh-card-img-link"><?php kh_news_render_thumb( $item->ID, 'kh-card', 'kh-card-img', 'lazy' ); ?></a>
+									<div class="kh-card-body">
+										<?php if ( ! empty( $cats ) ) : ?><span class="kh-cat-text"><?php echo esc_html( $cats[0]->name ); ?></span><?php endif; ?>
+										<h3 class="kh-card-title"><a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( kh_news_get_safe_title( $item->ID ) ); ?></a></h3>
+									</div>
+								</article>
+							<?php endforeach; ?>
+						</div>
+
+					<?php elseif ( 'hero-list' === $layout ) : ?>
+						<?php $lead = $posts[0]; $rest = array_slice( $posts, 1 ); ?>
+						<div class="kh-hero-list">
+							<article class="kh-hero-list-lead">
+								<a href="<?php echo esc_url( get_permalink( $lead->ID ) ); ?>" class="kh-hero-img-wrap"><?php kh_news_render_thumb( $lead->ID, 'kh-hero', 'kh-hero-img', 'lazy' ); ?>
+									<div class="kh-hero-overlay"><h3 class="kh-hero-tile-title"><?php echo esc_html( kh_news_get_safe_title( $lead->ID ) ); ?></h3></div>
+								</a>
+							</article>
+							<div class="kh-hero-list-items">
+								<?php foreach ( $rest as $item ) : ?>
+									<a class="kh-hero-list-item" href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( kh_news_get_safe_title( $item->ID ) ); ?></a>
+								<?php endforeach; ?>
+							</div>
+						</div>
+
+					<?php elseif ( 'photo-grid' === $layout ) : ?>
+						<div class="kh-photo-grid">
+							<?php foreach ( $posts as $item ) : ?>
+								<?php $cats = get_the_category( $item->ID ); ?>
+								<a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>" class="kh-photo-grid-item" aria-label="<?php echo esc_attr( kh_news_get_safe_title( $item->ID ) ); ?>">
+									<?php kh_news_render_thumb( $item->ID, 'kh-card', 'kh-photo-grid-img', 'lazy' ); ?>
+									<span class="kh-photo-grid-overlay">
+										<?php if ( ! empty( $cats ) ) : ?><span class="kh-badge"><?php echo esc_html( $cats[0]->name ); ?></span><?php endif; ?>
+										<strong><?php echo esc_html( kh_news_get_safe_title( $item->ID ) ); ?></strong>
+									</span>
+								</a>
+							<?php endforeach; ?>
+						</div>
+
+					<?php elseif ( 'magazine-mini' === $layout ) : ?>
+						<div class="kh-magazine-mini">
+							<?php foreach ( $posts as $item ) : ?>
+								<?php $cats = get_the_category( $item->ID ); ?>
+								<article class="kh-magazine-mini-card">
+									<a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>">
+										<?php if ( ! empty( $cats ) ) : ?><span class="kh-cat-text"><?php echo esc_html( $cats[0]->name ); ?></span><?php endif; ?>
+										<strong><?php echo esc_html( kh_news_get_safe_title( $item->ID ) ); ?></strong>
+										<time class="kh-meta" datetime="<?php echo esc_attr( get_the_date( 'c', $item->ID ) ); ?>"><?php echo esc_html( get_the_date( '', $item->ID ) ); ?></time>
+									</a>
+								</article>
+							<?php endforeach; ?>
+						</div>
+
 					<?php elseif ( 'compact' === $layout ) : ?>
 						<ol class="kh-ranked-list kh-compact-block-list">
 							<?php foreach ( $posts as $item ) : ?>
@@ -595,7 +673,11 @@ function kh_news_register_block_patterns() {
 
 	register_block_pattern_category(
 		'kanohost-news',
-		array( 'label' => __( 'Kanohost News Sections', 'kanohost-news-pro' ) )
+		array( 'label' => sprintf( __( '%s News Sections', 'kanohost-news-pro' ), get_bloginfo( 'name' ) ) )
+	);
+	register_block_pattern_category(
+		'kanohost-landing-pages',
+		array( 'label' => sprintf( __( '%s Landing Pages', 'kanohost-news-pro' ), get_bloginfo( 'name' ) ) )
 	);
 
 	$patterns = array(
@@ -644,6 +726,138 @@ function kh_news_register_block_patterns() {
 			'description' => __( 'Complete front page with Bento Hero, 4-Col Briefings, Dark Spotlight, List+Sidebar, and Newsletter.', 'kanohost-news-pro' ),
 			'content'     => '<!-- wp:kanohost/news-section {"title":"Top Stories","layout":"bento","count":4,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Quick Briefings","layout":"grid-4col","count":4,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Special Reports","layout":"overlay","tone":"dark","count":3,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Latest News","layout":"list","sidebar":"right","count":6,"dedupe":true,"pagination":true} /--><!-- wp:kanohost/newsletter-cta {"style":"gradient"} /-->',
 		),
+		'landing-local-pulse' => array(
+			'title' => __( 'Landing Page: Local Pulse', 'kanohost-news-pro' ),
+			'description' => __( 'A community front page with a lead story, topic discovery, two-column local updates, and writer profiles.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Around Our Community","layout":"hero-list","count":5,"dedupe":true} /--><!-- wp:kanohost/category-tabs {"title":"Explore Local Topics","count":3,"columns":3} /--><!-- wp:kanohost/news-section {"title":"More from the Neighbourhood","layout":"cards-2","count":4,"dedupe":true} /--><!-- wp:kanohost/author-strip {"title":"Local Voices","count":4} /-->',
+		),
+		'landing-election-desk' => array(
+			'title' => __( 'Landing Page: Election Desk', 'kanohost-news-pro' ),
+			'description' => __( 'A campaign coverage landing page with broad story cards, a live timeline, and a reader briefing signup.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Election Headlines","layout":"split-wide","count":4,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Campaign Updates","layout":"timeline","count":6,"dedupe":true} /--><!-- wp:kanohost/newsletter-cta {"style":"card","headline":"Get the Election Briefing"} /-->',
+		),
+		'landing-matchday-center' => array(
+			'title' => __( 'Landing Page: Matchday Center', 'kanohost-news-pro' ),
+			'description' => __( 'A high-energy sports desk combining a bento lead, visual highlights, and a live match timeline.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Matchday Headlines","layout":"bento","count":4,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"The Best Moments","layout":"photo-grid","count":6,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Live Match Updates","layout":"timeline","count":6,"dedupe":true} /-->',
+		),
+		'landing-business-markets' => array(
+			'title' => __( 'Landing Page: Business & Markets', 'kanohost-news-pro' ),
+			'description' => __( 'A concise markets landing page with a headline digest, two-column analysis, quick briefs, and newsletter signup.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Market Brief","layout":"magazine-mini","count":6,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Business Analysis","layout":"cards-2","count":4,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Latest Signals","layout":"grid-4col","count":4,"dedupe":true} /--><!-- wp:kanohost/newsletter-cta {"style":"gradient","headline":"Start Your Day Informed"} /-->',
+		),
+		'landing-culture-weekend' => array(
+			'title' => __( 'Landing Page: Culture Weekend', 'kanohost-news-pro' ),
+			'description' => __( 'A visual culture and lifestyle page with a photo wall, feature cards, and a columnist strip.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"The Weekend in Pictures","layout":"photo-grid","count":8,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Culture Features","layout":"split-wide","count":4,"dedupe":true} /--><!-- wp:kanohost/author-strip {"title":"Culture Writers","count":4} /-->',
+		),
+		'landing-health-living' => array(
+			'title' => __( 'Landing Page: Health & Living', 'kanohost-news-pro' ),
+			'description' => __( 'A calm, scannable health desk with a feature lead, topic tabs, and a compact advice digest.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Featured Health Story","layout":"featured","count":5,"dedupe":true} /--><!-- wp:kanohost/category-tabs {"title":"Browse Health Topics","count":3,"columns":3} /--><!-- wp:kanohost/news-section {"title":"Practical Reads","layout":"magazine-mini","count":6,"dedupe":true} /-->',
+		),
+		'landing-tech-radar' => array(
+			'title' => __( 'Landing Page: Tech Radar', 'kanohost-news-pro' ),
+			'description' => __( 'A fast tech publication layout with lead and side stories, four-column briefs, and a swipeable must-read rail.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"The Tech Radar","layout":"hero-list","count":5,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Quick Takes","layout":"grid-4col","count":4,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Worth Your Time","layout":"carousel","count":6,"dedupe":true} /--><!-- wp:kanohost/newsletter-cta {"style":"dark","headline":"The Tech Briefing"} /-->',
+		),
+		'landing-investigations' => array(
+			'title' => __( 'Landing Page: Investigations', 'kanohost-news-pro' ),
+			'description' => __( 'A high-contrast investigative reports page with immersive covers, deep-dive cards, and reporter profiles.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Special Investigations","layout":"overlay","tone":"dark","count":3,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"In-Depth Reporting","layout":"split-wide","count":4,"dedupe":true} /--><!-- wp:kanohost/author-strip {"title":"Our Investigative Team","count":4} /-->',
+		),
+		'landing-voices-opinion' => array(
+			'title' => __( 'Landing Page: Voices & Opinion', 'kanohost-news-pro' ),
+			'description' => __( 'An author-forward opinion page with columnist cards, topic discovery, and a weekly reader briefing.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Voices & Analysis","layout":"opinion","count":6,"dedupe":true} /--><!-- wp:kanohost/category-tabs {"title":"Explore the Debate","count":3,"columns":3} /--><!-- wp:kanohost/author-strip {"title":"Columnists","count":5} /--><!-- wp:kanohost/newsletter-cta {"style":"card","headline":"The Opinion Briefing"} /-->',
+		),
+		'landing-global-dispatch' => array(
+			'title' => __( 'Landing Page: Global Dispatch', 'kanohost-news-pro' ),
+			'description' => __( 'An international desk with an asymmetric lead feature, developing-story timeline, and full-width report list.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Across the World","layout":"magazine-3col","count":7,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Developing Stories","layout":"timeline","count":5,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Latest Dispatches","layout":"list","count":6,"dedupe":true} /-->',
+		),
+		'landing-magazine-newsstand' => array(
+			'title' => __( 'Landing Page: Magazine Newsstand', 'kanohost-news-pro' ),
+			'description' => __( 'A magazine-like front page with a concise digest, a centerpiece feature, and a subscriber callout.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"From the Editors","layout":"magazine-mini","count":6,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"This Issue’s Features","layout":"magazine-3col","count":7,"dedupe":true} /--><!-- wp:kanohost/newsletter-cta {"style":"gradient","headline":"The Weekly Edition"} /-->',
+		),
+		'landing-minimal-daily' => array(
+			'title' => __( 'Landing Page: Minimal Daily Brief', 'kanohost-news-pro' ),
+			'description' => __( 'A clean reading-first landing page with a simple lead list, numbered updates, and a compact signup.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Today’s Essential Reads","layout":"list","count":6,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"In Brief","layout":"compact","count":5,"dedupe":true} /--><!-- wp:kanohost/newsletter-cta {"style":"card","headline":"A Better Daily Briefing"} /-->',
+		),
+		'landing-visual-stories' => array(
+			'title' => __( 'Landing Page: Visual Stories', 'kanohost-news-pro' ),
+			'description' => __( 'A photography-forward landing page balanced by a large lead story and a curated visual digest.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Stories in Focus","layout":"photo-grid","count":8,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"The Lead & The Latest","layout":"hero-list","count":5,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"More to Explore","layout":"cards-2","count":4,"dedupe":true} /-->',
+		),
+		'landing-sports-wire' => array(
+			'title' => __( 'Landing Page: Sports Wire', 'kanohost-news-pro' ),
+			'description' => __( 'A fast sports front page with a bold hero, topic switcher, and compact score-side headlines.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"The Sports Lead","layout":"bento","count":4,"dedupe":true} /--><!-- wp:kanohost/category-tabs {"title":"Follow Your Sport","count":3,"columns":3} /--><!-- wp:kanohost/news-section {"title":"Latest from the Field","layout":"hero-list","count":5,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"The Matchday Brief","layout":"timeline","count":5,"dedupe":true} /-->',
+		),
+		'landing-flagship-editorial' => array(
+			'title' => __( 'Landing Page: Flagship Editorial', 'kanohost-news-pro' ),
+			'description' => __( 'A complete premium newsroom landing page with hero, topic navigation, quick briefs, spotlight, authors, and newsletter.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Top Stories","layout":"bento","count":4,"dedupe":true} /--><!-- wp:kanohost/category-tabs {"title":"Explore the Newsroom","count":3,"columns":3} /--><!-- wp:kanohost/news-section {"title":"The Latest Briefing","layout":"grid-4col","count":4,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Editors’ Picks","layout":"overlay","tone":"dark","count":3,"dedupe":true} /--><!-- wp:kanohost/author-strip {"title":"Meet the Newsroom","count":4} /--><!-- wp:kanohost/newsletter-cta {"style":"gradient","headline":"Stay Informed Every Day"} /-->',
+		),
+		'landing-pulse-culture' => array(
+			'title' => __( 'Landing Page: Pulse Culture', 'kanohost-news-pro' ),
+			'description' => __( 'A vibrant culture and entertainment front page with a photo wall, swipeable carousel, opinion voices, and newsletter CTA.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Trending Culture","layout":"bento","count":4,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Hot Right Now","layout":"carousel","count":6,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Visual Feed","layout":"photo-grid","count":8,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Fresh Takes","layout":"opinion","count":4,"dedupe":true} /--><!-- wp:kanohost/newsletter-cta {"style":"gradient","headline":"Never Miss the Pulse"} /-->',
+		),
+		'landing-nordic-digest' => array(
+			'title' => __( 'Landing Page: Nordic Digest', 'kanohost-news-pro' ),
+			'description' => __( 'A crisp, Swiss-minimal reading page with split-wide features, a clean story list, ranked digest, and calm signup card.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Selected Stories","layout":"split-wide","count":4,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Latest Reading","layout":"list","count":5,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Essential Index","layout":"compact","count":5,"dedupe":true} /--><!-- wp:kanohost/newsletter-cta {"style":"card","headline":"The Nordic Brief"} /-->',
+		),
+		'landing-after-hours' => array(
+			'title' => __( 'Landing Page: After Hours', 'kanohost-news-pro' ),
+			'description' => __( 'A moody dark-mode magazine showcase with a dark spotlight band, photo grid, swipeable rail, and subscriber banner.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Tonight’s Spotlight","layout":"overlay","tone":"dark","count":3,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"In the Frame","layout":"photo-grid","count":6,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Late Reads","layout":"carousel","count":6,"dedupe":true} /--><!-- wp:kanohost/newsletter-cta {"style":"dark","headline":"The Nightly Edition"} /-->',
+		),
+		'landing-royal-broadsheet' => array(
+			'title' => __( 'Landing Page: Royal Broadsheet', 'kanohost-news-pro' ),
+			'description' => __( 'A flagship broadsheet landing page combining bento hero, 3-column magazine, topic tabs, opinion row, and newsletter.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Front Page","layout":"bento","count":4,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"World & Policy","layout":"magazine-3col","count":7,"dedupe":true} /--><!-- wp:kanohost/category-tabs {"title":"Browse Sections","count":3,"columns":3} /--><!-- wp:kanohost/news-section {"title":"Editorial Opinion","layout":"opinion","count":4,"dedupe":true} /--><!-- wp:kanohost/newsletter-cta {"style":"gradient","headline":"The Morning Broadsheet"} /-->',
+		),
+		'landing-innovation-desk' => array(
+			'title' => __( 'Landing Page: Innovation Desk', 'kanohost-news-pro' ),
+			'description' => __( 'An AI, startup, and tech landing page with hero-list lead, 4-column signals, topic tabs, carousel, and dark briefing CTA.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Lead Signals","layout":"hero-list","count":5,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Tech & AI Briefs","layout":"grid-4col","count":4,"dedupe":true} /--><!-- wp:kanohost/category-tabs {"title":"Explore Tech Beats","count":3,"columns":3} /--><!-- wp:kanohost/news-section {"title":"Deep Dives","layout":"carousel","count":6,"dedupe":true} /--><!-- wp:kanohost/newsletter-cta {"style":"dark","headline":"Innovation Daily"} /-->',
+		),
+		'landing-design-atelier' => array(
+			'title' => __( 'Landing Page: Design Atelier', 'kanohost-news-pro' ),
+			'description' => __( 'A gallery-grade architecture, design, and travel showcase with photography grid, wide features, carousel, and writer strip.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Curated Spaces","layout":"photo-grid","count":6,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Feature Essays","layout":"split-wide","count":4,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Travel & Craft","layout":"carousel","count":6,"dedupe":true} /--><!-- wp:kanohost/author-strip {"title":"Editors & Curators","count":4} /-->',
+		),
+		'landing-executive-edition' => array(
+			'title' => __( 'Landing Page: Executive Edition', 'kanohost-news-pro' ),
+			'description' => __( 'A premier dark executive page with spotlight covers, 3-column magazine, live timeline, numbered digest, and dark newsletter.', 'kanohost-news-pro' ),
+			'categories' => array( 'kanohost-landing-pages' ),
+			'content' => '<!-- wp:kanohost/news-section {"title":"Executive Spotlight","layout":"overlay","tone":"dark","count":3,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Markets & Strategy","layout":"magazine-3col","count":7,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Live Briefing","layout":"timeline","count":5,"dedupe":true} /--><!-- wp:kanohost/news-section {"title":"Top Priorities","layout":"compact","count":5,"dedupe":true} /--><!-- wp:kanohost/newsletter-cta {"style":"dark","headline":"The Executive Brief"} /-->',
+		),
 	);
 
 	foreach ( $patterns as $slug => $data ) {
@@ -652,7 +866,7 @@ function kh_news_register_block_patterns() {
 			array(
 				'title'       => $data['title'],
 				'description' => $data['description'],
-				'categories'  => array( 'kanohost-news' ),
+				'categories'  => ! empty( $data['categories'] ) ? $data['categories'] : array( 'kanohost-news' ),
 				'content'     => $data['content'],
 			)
 		);

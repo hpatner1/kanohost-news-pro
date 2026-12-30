@@ -260,3 +260,26 @@ Hanyoyin fayilolin da ke cikin rahoton suna amfani da relative links domin su yi
 - An gano cewa `assets/css/ux-refresh.css` yana da fixed `line-height` da article-title `font-size` waɗanda ke override dinamik tokens na dashboard.
 - An canza su su karanta `--kh-line-height` da `--kh-h1-size`, don `Body Line Height` da `Article Title Size (H1)` su shafi frontend.
 - Ba a gudanar da live browser check ba; cache purge na site/CDN na iya zama dole don ganin sabon CSS.
+
+### UX and publishing follow-up — 2026-12-30
+
+- **Drawer/search focus:** Mobile drawer yana da dialog label, ana cire shi daga keyboard navigation idan a rufe yake, focus yana shiga drawer idan an buɗe shi, Tab yana zagayawa cikin overlay, sannan focus yana komawa ga abin da ya buɗe drawer/search.
+- **Empty sections:** Category-tabs da author-strip suna nuna bayani maimakon barin sarari babu komai idan babu labarai ko marubuta. Category REST endpoint ma yana mayar da sakon babu labarai.
+- **Magazine publishing permission:** Sabon setting yana barin default ɗin da ake da shi, wato bin ikon posts. Admin zai iya zaɓar administrators-only; ba a canza capabilities na WordPress roles ba.
+- **Footer logos:** An ƙara media controls daban na footer light logo da dark logo a Kanohost Settings da Customizer. Idan babu dedicated logo, footer yana amfani da regular light/dark logos.
+- **Newsletter:** An jinkirta gyaransa zuwa wani lokaci na gaba bisa umarnin mai amfani.
+- **Version/review:** Ba a canza theme version ba. `git diff --check` ya wuce (Git ya nuna sanarwar LF/CRLF kawai). Ba a yi live WordPress ko browser review ba.
+
+### Responsive feature controls — 2026-12-30
+
+- **Desktop sidebar toggle:** An ƙara `Show Sidebar on Desktop` a Theme Settings da Customizer. Idan an kashe, babban grid yana faɗaɗa zuwa full width a desktop; mobile yana bin layout ɗinsa.
+- **Bookmarks:** An raba controls zuwa desktop da mobile. Article bookmark button, desktop header control, da mobile Saved shortcut suna ɓoyewa bisa breakpoint da toggle ɗinsu.
+- **Search:** Header/quick-bar search button yana da desktop da mobile toggles daban. Search box a mobile drawer yana ci gaba da samun toggle daban nasa.
+- **Compatibility:** Idan sababbin options babu a saitunan da aka riga aka ajiye, ana kwafa tsohon shared on/off state na bookmarks da search zuwa toggles biyu.
+- **Version/review:** Ba a canza version ba. `git diff --check` ya wuce; ba a yi live browser/WordPress review ba.
+
+### Site-name branding — 2026-12-30
+
+- Search modal title, settings screens, category meta labels, widget labels, block pattern categories, and author fallback now use the WordPress site title or neutral wording instead of hard-coded theme branding.
+- The default breaking ticker welcomes the site by its configured title. Existing ticker text also replaces the old theme name when rendered.
+- `style.css` retains a stable WordPress Theme Name field because WordPress uses it to identify and install the theme.

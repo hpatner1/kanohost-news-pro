@@ -184,7 +184,7 @@ function kh_news_cat_edit_fields( $term ) {
 	wp_nonce_field( 'kh_news_save_cat_meta', 'kh_news_cat_nonce' );
 	?>
 	<tr class="form-field">
-		<th scope="row"><label for="kh_cat_layout"><?php esc_html_e( 'Kanohost Layout', 'kanohost-news-pro' ); ?></label></th>
+		<th scope="row"><label for="kh_cat_layout"><?php printf( esc_html__( '%s Layout', 'kanohost-news-pro' ), esc_html( get_bloginfo( 'name' ) ) ); ?></label></th>
 		<td>
 			<select name="kh_cat_layout" id="kh_cat_layout">
 				<option value="inherit" <?php selected( $layout, 'inherit' ); ?>><?php esc_html_e( 'Inherit Global Setting', 'kanohost-news-pro' ); ?></option>
@@ -194,7 +194,7 @@ function kh_news_cat_edit_fields( $term ) {
 		</td>
 	</tr>
 	<tr class="form-field">
-		<th scope="row"><label for="kh_cat_sidebar"><?php esc_html_e( 'Kanohost Sidebar', 'kanohost-news-pro' ); ?></label></th>
+		<th scope="row"><label for="kh_cat_sidebar"><?php printf( esc_html__( '%s Sidebar', 'kanohost-news-pro' ), esc_html( get_bloginfo( 'name' ) ) ); ?></label></th>
 		<td>
 			<select name="kh_cat_sidebar" id="kh_cat_sidebar">
 				<option value="inherit" <?php selected( $sidebar, 'inherit' ); ?>><?php esc_html_e( 'Inherit Global Setting', 'kanohost-news-pro' ); ?></option>
@@ -254,7 +254,7 @@ add_action( 'edited_category', 'kh_news_save_cat_meta' );
 function kh_news_register_meta_boxes() {
 	add_meta_box(
 		'kh_post_settings',
-		__( 'Kanohost News — Post Settings', 'kanohost-news-pro' ),
+		sprintf( __( '%s — Post Settings', 'kanohost-news-pro' ), get_bloginfo( 'name' ) ),
 		'kh_news_render_post_meta_box',
 		'post',
 		'side',
@@ -263,7 +263,7 @@ function kh_news_register_meta_boxes() {
 
 	add_meta_box(
 		'kh_page_settings',
-		__( 'Kanohost News — Page Settings', 'kanohost-news-pro' ),
+		sprintf( __( '%s — Page Settings', 'kanohost-news-pro' ), get_bloginfo( 'name' ) ),
 		'kh_news_render_page_meta_box',
 		'page',
 		'side',

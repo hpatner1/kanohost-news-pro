@@ -36,7 +36,7 @@ class KH_News_Widget_Posts extends WP_Widget {
 	public function __construct() {
 		parent::__construct(
 			'kh_news_posts',
-			__( 'Kanohost: News Posts', 'kanohost-news-pro' ),
+			__( 'News Posts', 'kanohost-news-pro' ),
 			array( 'description' => __( 'Display latest, most commented, or category-filtered posts as a ranked or thumbnail list.', 'kanohost-news-pro' ) )
 		);
 	}
@@ -166,7 +166,7 @@ class KH_News_Widget_Categories extends WP_Widget {
 	public function __construct() {
 		parent::__construct(
 			'kh_news_categories',
-			__( 'Kanohost: Topic Pills', 'kanohost-news-pro' ),
+			__( 'Topic Pills', 'kanohost-news-pro' ),
 			array( 'description' => __( 'Display top categories as modern rounded pill chips.', 'kanohost-news-pro' ) )
 		);
 	}
@@ -232,8 +232,8 @@ class KH_News_Widget_Social extends WP_Widget {
 	public function __construct() {
 		parent::__construct(
 			'kh_news_social',
-			__( 'Kanohost: Social Links', 'kanohost-news-pro' ),
-			array( 'description' => __( 'Display SVG social icon buttons configured in Appearance → Kanohost Settings.', 'kanohost-news-pro' ) )
+			__( 'Social Links', 'kanohost-news-pro' ),
+			array( 'description' => sprintf( __( 'Display SVG social icon buttons configured in Appearance → %s Settings.', 'kanohost-news-pro' ), get_bloginfo( 'name' ) ) )
 		);
 	}
 
@@ -264,7 +264,7 @@ class KH_News_Widget_Social extends WP_Widget {
 			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>"></p>
 		<p><label for="<?php echo esc_attr( $this->get_field_id( 'description' ) ); ?>"><?php esc_html_e( 'Short Description:', 'kanohost-news-pro' ); ?></label>
 			<textarea class="widefat" rows="2" id="<?php echo esc_attr( $this->get_field_id( 'description' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'description' ) ); ?>"><?php echo esc_textarea( $desc ); ?></textarea></p>
-		<p class="description"><?php esc_html_e( 'Set URLs under Appearance → Kanohost Settings → Header.', 'kanohost-news-pro' ); ?></p>
+		<p class="description"><?php printf( esc_html__( 'Set URLs under Appearance → %s Settings → Header.', 'kanohost-news-pro' ), esc_html( get_bloginfo( 'name' ) ) ); ?></p>
 		<?php
 	}
 
@@ -283,7 +283,7 @@ class KH_News_Widget_Newsletter extends WP_Widget {
 	public function __construct() {
 		parent::__construct(
 			'kh_news_newsletter',
-			__( 'Kanohost: Newsletter Box', 'kanohost-news-pro' ),
+			__( 'Newsletter Box', 'kanohost-news-pro' ),
 			array( 'description' => __( 'Compact daily briefing signup card for sidebars and footer columns.', 'kanohost-news-pro' ) )
 		);
 	}
@@ -344,7 +344,7 @@ class KH_News_Widget_Tags extends WP_Widget {
 	public function __construct() {
 		parent::__construct(
 			'kh_news_tags',
-			__( 'Kanohost: Topic Chips', 'kanohost-news-pro' ),
+			__( 'Topic Chips', 'kanohost-news-pro' ),
 			array( 'description' => __( 'Display popular tags as modern clickable chip buttons.', 'kanohost-news-pro' ) )
 		);
 	}
@@ -410,7 +410,7 @@ class KH_News_Widget_Ad extends WP_Widget {
 	public function __construct() {
 		parent::__construct(
 			'kh_news_ad',
-			__( 'Kanohost: Advertisement', 'kanohost-news-pro' ),
+			__( 'Advertisement', 'kanohost-news-pro' ),
 			array( 'description' => __( 'Embed a custom HTML banner or ad code in any widget area.', 'kanohost-news-pro' ) )
 		);
 	}
@@ -455,7 +455,7 @@ class KH_News_Widget_Author extends WP_Widget {
 	public function __construct() {
 		parent::__construct(
 			'kh_news_author',
-			__( 'Kanohost: Author Card', 'kanohost-news-pro' ),
+			__( 'Author Card', 'kanohost-news-pro' ),
 			array( 'description' => __( 'Display a clean author bio card with avatar and social-free profile link.', 'kanohost-news-pro' ) )
 		);
 	}
@@ -532,7 +532,7 @@ class KH_News_Widget_Breaking extends WP_Widget {
 	public function __construct() {
 		parent::__construct(
 			'kh_news_breaking',
-			__( 'Kanohost: Breaking Headlines', 'kanohost-news-pro' ),
+			__( 'Breaking Headlines', 'kanohost-news-pro' ),
 			array( 'description' => __( 'A compact pulsing list of the latest headlines, optionally filtered by category.', 'kanohost-news-pro' ) )
 		);
 	}
@@ -623,7 +623,7 @@ class KH_News_Widget_Categories_List extends WP_Widget {
 	public function __construct() {
 		parent::__construct(
 			'kh_news_categories_list',
-			__( 'Kanohost: Categories List', 'kanohost-news-pro' ),
+			__( 'Categories List', 'kanohost-news-pro' ),
 			array( 'description' => __( 'Display categories as a clean vertical list with post counts.', 'kanohost-news-pro' ) )
 		);
 	}

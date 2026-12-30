@@ -228,6 +228,26 @@ Wannan takarda tana bin diddigin aiwatar da [UPGRADE-PLAN.md](./UPGRADE-PLAN.md)
 - An cire hard-coded UX line-height da font-size overrides da suke rinjayar `body_line_height` da `heading_font_size`; CSS yanzu yana amfani da dynamic tokens daga Theme Settings.
 - Admin value yana ajiyewa bisa bayanin mai amfani; frontend effects har yanzu suna buƙatar duba a browser, musamman idan cache plugin/CDN yana aiki.
 
+### UX and publishing follow-up — 2026-12-30
+- **Drawer/search accessibility:** Drawer yanzu yana da dialog semantics, ya zama inert idan a rufe yake, yana mayar da focus ga inda aka buɗe shi, kuma Tab yana kullewa cikin drawer/search yayin buɗe su.
+- **Empty content states:** Category tabs da author strip suna nuna saƙon bayani idan babu posts ko writers; REST category filter yana da nasa empty result.
+- **Magazine permissions:** An ƙara `Magazine Publishing Access`: ta tsohuwa tana bin post roles kamar da; ana iya iyakance ƙirƙira, gyara da wallafawa ga administrators ba tare da canza WordPress roles ba.
+- **Footer branding:** An ƙara logo na footer na light da dark mode a Kanohost Settings da Customizer. Idan ba a sa su ba, theme na amfani da logo na yau da kullum da ya dace da mode ɗin.
+- **Newsletter:** An bar gyaransa zuwa wani lokaci kamar yadda aka nema.
+- Ba a canza theme version ba. Ba a yi live browser/WordPress verification ba.
+
+### Responsive feature controls — 2026-12-30
+- **Sidebar:** An ƙara toggle na desktop wanda ke ɓoye sidebar, ya faɗaɗa babban content grid, kuma ya bar tsarin mobile bisa layout ɗin da aka zaɓa.
+- **Bookmarks:** An raba Save / Bookmark Articles zuwa desktop da mobile; article control da header/mobile shortcut suna bin toggle ɗin da ya dace.
+- **Search:** An raba header/quick-bar search button na desktop da mobile. Search box na cikin mobile drawer yana da toggle nasa kamar da.
+- Tsoffin settings na bookmark/search suna ciyar da sababbin toggles idan shafin ya fara amfani da su, domin tsohon off/on state ya ci gaba.
+- Ba a canza theme version ba. Ba a yi live browser/WordPress verification ba.
+
+### Site-name branding — 2026-12-30
+- Search modal, theme settings page/panel, category meta labels, widget labels, block pattern categories, and author fallback now use the WordPress site title or generic wording instead of a hard-coded theme brand.
+- The default breaking-news text uses the site title; previously saved default/custom ticker text replaces the old theme name at display time.
+- Theme metadata still keeps a stable `Theme Name` so WordPress can identify and install the package.
+
 ### [1.2.0] — 2026-12-21 (Jannah-Style UI/UX)
 - An kara Hero Mosaic Grid, Trending Strip, Editorial Cards, Ranked Sidebar Fallback, Reading Progress Bar, Social Share Bar, Author Bio Box, Related Posts, da 3-column Footer.
 

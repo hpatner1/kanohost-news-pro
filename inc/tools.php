@@ -19,6 +19,7 @@ function kh_news_starter_presets() {
 		'news'     => array(
 			'label'       => __( 'News (Default)', 'kanohost-news-pro' ),
 			'description' => __( 'Bold breaking-news layout with Hero Mosaic, Trending strip, 2-column grid, right sidebar, and 3-column footer.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-flagship-editorial',
 			'settings'    => array(
 				'site_layout'        => 'full-width',
 				'header_layout'      => 'default',
@@ -41,6 +42,7 @@ function kh_news_starter_presets() {
 		'magazine' => array(
 			'label'       => __( 'Magazine', 'kanohost-news-pro' ),
 			'description' => __( 'Editorial magazine feel with boxed layout, serif headlines, rich deep accent tones, and full Hero Mosaic.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-magazine-newsstand',
 			'settings'    => array(
 				'site_layout'        => 'boxed',
 				'header_layout'      => 'centered',
@@ -63,6 +65,7 @@ function kh_news_starter_presets() {
 		'minimal'  => array(
 			'label'       => __( 'Minimal', 'kanohost-news-pro' ),
 			'description' => __( 'Clean distraction-free reading with compact header, no breaking ticker, list feed, full-width posts, and 2-column footer.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-minimal-daily',
 			'settings'    => array(
 				'site_layout'        => 'full-width',
 				'header_layout'      => 'compact',
@@ -85,6 +88,7 @@ function kh_news_starter_presets() {
 		'sports'   => array(
 			'label'       => __( 'Sports', 'kanohost-news-pro' ),
 			'description' => __( 'High-energy sports layout: boxed, centered header, breaking ticker + hero mosaic, grid feed, right sidebar, bold red accent, 3-column footer.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-sports-wire',
 			'settings'    => array(
 				'site_layout'        => 'boxed',
 				'header_layout'      => 'centered',
@@ -107,6 +111,7 @@ function kh_news_starter_presets() {
 		'tech'     => array(
 			'label'       => __( 'Tech', 'kanohost-news-pro' ),
 			'description' => __( 'Modern tech publication: dark navy header, full-width, compact header, hero mosaic, grid feed, left sidebar, cyan accent, 4-column footer.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-tech-radar',
 			'settings'    => array(
 				'site_layout'        => 'full-width',
 				'header_layout'      => 'compact',
@@ -129,6 +134,7 @@ function kh_news_starter_presets() {
 		'elegant'  => array(
 			'label'       => __( 'Elegant', 'kanohost-news-pro' ),
 			'description' => __( 'Premium editorial: boxed, serif headlines, Georgia body, soft rose accent, hero mosaic, list feed, right sidebar, 3-column footer.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-culture-weekend',
 			'settings'    => array(
 				'site_layout'        => 'boxed',
 				'header_layout'      => 'default',
@@ -151,6 +157,7 @@ function kh_news_starter_presets() {
 		'civic-journal' => array(
 			'label'       => __( 'Civic Journal', 'kanohost-news-pro' ),
 			'description' => __( 'A warm, community-first broadsheet with an ink-and-forest palette, centered masthead, serif headlines, spacious story list, and quiet footer.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-local-pulse',
 			'settings'    => array(
 				'site_layout' => 'boxed',
 				'header_layout' => 'centered',
@@ -175,6 +182,7 @@ function kh_news_starter_presets() {
 		'midnight-wire' => array(
 			'label'       => __( 'Midnight Wire', 'kanohost-news-pro' ),
 			'description' => __( 'A high-contrast after-hours newsroom with an OLED canvas, electric cyan signals, compact navigation, left rail, and dense four-column footer.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-investigations',
 			'settings'    => array(
 				'site_layout' => 'full-width',
 				'header_layout' => 'compact',
@@ -200,6 +208,7 @@ function kh_news_starter_presets() {
 		'visual-desk' => array(
 			'label'       => __( 'Visual Desk', 'kanohost-news-pro' ),
 			'description' => __( 'A gallery-led feature desk with split navigation, large image-first stories, open full-width reading, and a restrained slate-and-coral identity.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-visual-stories',
 			'settings'    => array(
 				'site_layout' => 'full-width',
 				'header_layout' => 'split',
@@ -224,6 +233,7 @@ function kh_news_starter_presets() {
 		'ledger' => array(
 			'label'       => __( 'The Ledger', 'kanohost-news-pro' ),
 			'description' => __( 'A polished business and markets briefing with a crisp blue masthead, focused list feed, practical right sidebar, and structured footer.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-business-markets',
 			'settings'    => array(
 				'site_layout' => 'boxed',
 				'header_layout' => 'default',
@@ -248,6 +258,7 @@ function kh_news_starter_presets() {
 		'sahara-dispatch' => array(
 			'label'       => __( 'Sahara Dispatch', 'kanohost-news-pro' ),
 			'description' => __( 'Warm terracotta and espresso investigative journal with split masthead, sandstone canvas, left rail, serif headlines, and editorial drop caps.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-global-dispatch',
 			'settings'    => array(
 				'site_layout'          => 'boxed',
 				'header_layout'        => 'split',
@@ -276,6 +287,7 @@ function kh_news_starter_presets() {
 		'pulse-daily' => array(
 			'label'       => __( 'Pulse Daily', 'kanohost-news-pro' ),
 			'description' => __( 'Vibrant culture, music, and lifestyle edition featuring electric violet and magenta accents, centered masthead, sidebar-free grid, and square mobile cards.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-pulse-culture',
 			'settings'    => array(
 				'site_layout'           => 'full-width',
 				'header_layout'         => 'centered',
@@ -304,6 +316,7 @@ function kh_news_starter_presets() {
 		'harvest-earth' => array(
 			'label'       => __( 'Harvest & Earth', 'kanohost-news-pro' ),
 			'description' => __( 'Calm botanical design for climate, agriculture, health, and science reporting with olive-and-lime accents, soft sage background, and balanced right sidebar.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-health-living',
 			'settings'    => array(
 				'site_layout'          => 'boxed',
 				'header_layout'        => 'default',
@@ -330,6 +343,7 @@ function kh_news_starter_presets() {
 		'nordic-brief' => array(
 			'label'       => __( 'Nordic Brief', 'kanohost-news-pro' ),
 			'description' => __( 'Crisp Swiss-inspired minimal broadsheet with ink-and-crimson palette, compact header, alabaster surface, left sidebar, full-width reading, and editorial drop caps.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-nordic-digest',
 			'settings'    => array(
 				'site_layout'          => 'full-width',
 				'header_layout'        => 'compact',
@@ -358,6 +372,7 @@ function kh_news_starter_presets() {
 		'aurora-night' => array(
 			'label'       => __( 'Aurora Night', 'kanohost-news-pro' ),
 			'description' => __( 'Luxury dark-mode magazine pairing deep obsidian-teal surfaces with emerald and champagne-gold accents, split header, serif headlines, and 4-column footer.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-after-hours',
 			'settings'    => array(
 				'site_layout'          => 'boxed',
 				'header_layout'        => 'split',
@@ -386,6 +401,7 @@ function kh_news_starter_presets() {
 		'royal-cobalt' => array(
 			'label'       => __( 'Royal Cobalt', 'kanohost-news-pro' ),
 			'description' => __( 'Flagship global broadsheet pairing midnight sapphire and royal cobalt with crisp editorial gold accents, split masthead, drop caps, TOC, and 4-column footer.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-royal-broadsheet',
 			'settings'    => array(
 				'site_layout'          => 'boxed',
 				'header_layout'        => 'split',
@@ -415,6 +431,7 @@ function kh_news_starter_presets() {
 		'vermilion-press' => array(
 			'label'       => __( 'Vermilion Press', 'kanohost-news-pro' ),
 			'description' => __( 'Iconic literary & opinion journal on warm cotton-paper stock with bold vermilion headlines, centered masthead, spacious list feed, and classic serif reading.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-voices-opinion',
 			'settings'    => array(
 				'site_layout'          => 'boxed',
 				'header_layout'        => 'centered',
@@ -444,6 +461,7 @@ function kh_news_starter_presets() {
 		'pacific-horizon' => array(
 			'label'       => __( 'Pacific Horizon', 'kanohost-news-pro' ),
 			'description' => __( 'Ultra-fresh AI, startup, and innovation daily with oceanic blue and teal accents, left rail navigation, mint-mist canvas, full-width reading, and 4-column footer.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-innovation-desk',
 			'settings'    => array(
 				'site_layout'           => 'full-width',
 				'header_layout'         => 'default',
@@ -473,6 +491,7 @@ function kh_news_starter_presets() {
 		'amber-atelier' => array(
 			'label'       => __( 'Amber Atelier', 'kanohost-news-pro' ),
 			'description' => __( 'Gallery-grade architecture, design, and travel showcase with limestone canvas, burnished bronze accents, sidebar-free grid, minimal footer, and clean mobile cards.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-design-atelier',
 			'settings'    => array(
 				'site_layout'          => 'full-width',
 				'header_layout'        => 'split',
@@ -502,6 +521,7 @@ function kh_news_starter_presets() {
 		'obsidian-gold' => array(
 			'label'       => __( 'Obsidian Gold', 'kanohost-news-pro' ),
 			'description' => __( 'Premier dark executive edition with true obsidian velvet canvas, brushed gold accents, centered masthead, list feed, editorial drop caps, TOC, and 4-column footer.', 'kanohost-news-pro' ),
+			'pattern'     => 'kanohost-news/landing-executive-edition',
 			'settings'    => array(
 				'site_layout'          => 'boxed',
 				'header_layout'        => 'centered',
@@ -620,6 +640,51 @@ function kh_news_handle_tools_actions() {
 		}
 	}
 
+	// Create a Draft WordPress Page pre-filled with the layout's paired Landing Page pattern.
+	if ( isset( $_POST['kh_news_action'] ) && 'create_landing_page' === sanitize_key( wp_unslash( $_POST['kh_news_action'] ) ) ) {
+		check_admin_referer( 'kh_news_create_page_nonce' );
+		if ( ! current_user_can( 'publish_pages' ) ) {
+			return;
+		}
+		$preset_key = isset( $_POST['kh_preset'] ) ? sanitize_key( wp_unslash( $_POST['kh_preset'] ) ) : '';
+		$presets    = kh_news_starter_presets();
+		if ( isset( $presets[ $preset_key ]['pattern'] ) && class_exists( 'WP_Block_Patterns_Registry' ) ) {
+			$pattern_slug = $presets[ $preset_key ]['pattern'];
+			$registry     = WP_Block_Patterns_Registry::get_instance();
+			if ( $registry->is_registered( $pattern_slug ) ) {
+				$pattern = $registry->get_registered( $pattern_slug );
+				$page_id = wp_insert_post(
+					array(
+						'post_type'    => 'page',
+						'post_status'  => 'draft',
+						'post_title'   => sprintf(
+							/* translators: %s: starter layout label. */
+							__( '%s — Landing Page', 'kanohost-news-pro' ),
+							$presets[ $preset_key ]['label']
+						),
+						'post_content' => isset( $pattern['content'] ) ? (string) $pattern['content'] : '',
+					),
+					true
+				);
+
+				if ( ! is_wp_error( $page_id ) && $page_id > 0 ) {
+					update_post_meta( $page_id, 'kh_page_full_width', '1' );
+					update_post_meta( $page_id, 'kh_page_hide_title', '1' );
+					$edit_url = get_edit_post_link( $page_id, 'raw' );
+					$message  = sprintf(
+						/* translators: 1: preset name, 2: edit URL. */
+						__( 'Draft landing page created for "%1$s". <a href="%2$s">Edit in Block Editor &rarr;</a>', 'kanohost-news-pro' ),
+						esc_html( $presets[ $preset_key ]['label'] ),
+						esc_url( $edit_url ? $edit_url : admin_url( 'edit.php?post_type=page' ) )
+					);
+					add_settings_error( 'kh_news_settings_group', 'kh_landing_page_created', $message, 'updated' );
+				} else {
+					add_settings_error( 'kh_news_settings_group', 'kh_landing_page_error', __( 'Could not create landing page draft. Please try again.', 'kanohost-news-pro' ), 'error' );
+				}
+			}
+		}
+	}
+
 	// Clear theme transients cache.
 	if ( isset( $_POST['kh_news_action'] ) && 'clear_transients' === sanitize_key( wp_unslash( $_POST['kh_news_action'] ) ) ) {
 		check_admin_referer( 'kh_news_clear_transients_nonce' );
@@ -644,29 +709,52 @@ function kh_news_render_tools_tab() {
 	<div class="kh-tools-wrap">
 		<h2><?php esc_html_e( 'Starter Layouts', 'kanohost-news-pro' ); ?></h2>
 		<p class="description"><?php esc_html_e( 'Apply a pre-configured layout preset in one click. You can customize any option afterward.', 'kanohost-news-pro' ); ?></p>
-		<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0 28px;">
-			<?php foreach ( $presets as $slug => $preset ) : ?>
-				<div style="border:1px solid #dcdcde;border-radius:10px;padding:16px;background:<?php echo esc_attr( $preset['settings']['bg_color'] ); ?>;">
+		<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0 28px;">
+			<?php
+			$registry = class_exists( 'WP_Block_Patterns_Registry' ) ? WP_Block_Patterns_Registry::get_instance() : null;
+			foreach ( $presets as $slug => $preset ) :
+				$is_dark      = isset( $preset['settings']['dark_mode_default'] ) && 'dark' === $preset['settings']['dark_mode_default'];
+				$card_text    = $is_dark ? '#f1f5f9' : '#0f172a';
+				$card_muted   = $is_dark ? '#cbd5e1' : '#475569';
+				$pattern_slug = isset( $preset['pattern'] ) ? $preset['pattern'] : '';
+				$pattern_info = ( $registry && $pattern_slug && $registry->is_registered( $pattern_slug ) ) ? $registry->get_registered( $pattern_slug ) : null;
+				?>
+				<div style="border:1px solid <?php echo esc_attr( $is_dark ? '#334155' : '#dcdcde' ); ?>;border-radius:10px;padding:16px;background:<?php echo esc_attr( $preset['settings']['bg_color'] ); ?>;color:<?php echo esc_attr( $card_text ); ?>;display:flex;flex-direction:column;">
 					<div aria-hidden="true" style="display:flex;gap:6px;margin-bottom:12px;">
 						<span style="display:block;width:42px;height:12px;border-radius:99px;background:<?php echo esc_attr( $preset['settings']['primary_color'] ); ?>;"></span>
 						<span style="display:block;width:24px;height:12px;border-radius:99px;background:<?php echo esc_attr( $preset['settings']['accent_color'] ); ?>;"></span>
 						<span style="display:block;width:16px;height:12px;border-radius:99px;background:<?php echo esc_attr( $preset['settings']['navy_color'] ); ?>;"></span>
 					</div>
-					<h3 style="margin:0 0 6px;"><?php echo esc_html( $preset['label'] ); ?></h3>
-					<p style="margin:0 0 12px;color:#475569;"><?php echo esc_html( $preset['description'] ); ?></p>
-					<form method="post">
-						<?php wp_nonce_field( 'kh_news_preset_nonce' ); ?>
-						<input type="hidden" name="kh_news_action" value="apply_preset">
-						<input type="hidden" name="kh_preset" value="<?php echo esc_attr( $slug ); ?>">
-						<button type="submit" class="button button-primary"><?php esc_html_e( 'Apply Layout', 'kanohost-news-pro' ); ?></button>
-					</form>
+					<h3 style="margin:0 0 6px;color:<?php echo esc_attr( $card_text ); ?>;"><?php echo esc_html( $preset['label'] ); ?></h3>
+					<p style="margin:0 0 10px;color:<?php echo esc_attr( $card_muted ); ?>;flex:1;"><?php echo esc_html( $preset['description'] ); ?></p>
+					<?php if ( $pattern_info && ! empty( $pattern_info['title'] ) ) : ?>
+						<p style="margin:0 0 12px;font-size:11px;font-weight:600;color:<?php echo esc_attr( $card_muted ); ?>;">
+							<?php echo esc_html( str_replace( 'Landing Page: ', 'Pattern: ', (string) $pattern_info['title'] ) ); ?>
+						</p>
+					<?php endif; ?>
+					<div style="display:flex;flex-wrap:wrap;gap:8px;">
+						<form method="post">
+							<?php wp_nonce_field( 'kh_news_preset_nonce' ); ?>
+							<input type="hidden" name="kh_news_action" value="apply_preset">
+							<input type="hidden" name="kh_preset" value="<?php echo esc_attr( $slug ); ?>">
+							<button type="submit" class="button button-primary"><?php esc_html_e( 'Apply Layout', 'kanohost-news-pro' ); ?></button>
+						</form>
+						<?php if ( $pattern_info ) : ?>
+							<form method="post">
+								<?php wp_nonce_field( 'kh_news_create_page_nonce' ); ?>
+								<input type="hidden" name="kh_news_action" value="create_landing_page">
+								<input type="hidden" name="kh_preset" value="<?php echo esc_attr( $slug ); ?>">
+								<button type="submit" class="button button-secondary"><?php esc_html_e( 'Create Page', 'kanohost-news-pro' ); ?></button>
+							</form>
+						<?php endif; ?>
+					</div>
 				</div>
 			<?php endforeach; ?>
 		</div>
 
 		<hr>
 		<h2><?php esc_html_e( 'Export Settings', 'kanohost-news-pro' ); ?></h2>
-		<p class="description"><?php esc_html_e( 'Download a JSON backup of your current Kanohost News Pro settings.', 'kanohost-news-pro' ); ?></p>
+		<p class="description"><?php printf( esc_html__( 'Download a JSON backup of the current settings for %s.', 'kanohost-news-pro' ), esc_html( get_bloginfo( 'name' ) ) ); ?></p>
 		<form method="post" style="margin:12px 0 24px;">
 			<?php wp_nonce_field( 'kh_news_export_nonce' ); ?>
 			<input type="hidden" name="kh_news_action" value="export">
@@ -685,7 +773,7 @@ function kh_news_render_tools_tab() {
 
 		<hr>
 		<h2><?php esc_html_e( 'Reset to Defaults', 'kanohost-news-pro' ); ?></h2>
-		<p class="description"><?php esc_html_e( 'Restore all Kanohost News Pro settings back to factory defaults.', 'kanohost-news-pro' ); ?></p>
+		<p class="description"><?php printf( esc_html__( 'Restore all settings for %s back to their defaults.', 'kanohost-news-pro' ), esc_html( get_bloginfo( 'name' ) ) ); ?></p>
 		<form method="post" style="margin:12px 0;">
 			<?php wp_nonce_field( 'kh_news_reset_nonce' ); ?>
 			<input type="hidden" name="kh_news_action" value="reset">

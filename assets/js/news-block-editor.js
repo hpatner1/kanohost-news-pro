@@ -20,7 +20,7 @@
   var ServerSideRender = wp.serverSideRender;
 
   registerBlockType('kanohost/news-section', {
-    title: 'Kanohost News Section',
+    title: 'News Section',
     description: 'Insert a modern editorial news grid, bento hero, carousel, timeline, or dark spotlight band.',
     icon: 'grid-view',
     category: 'widgets',
@@ -58,7 +58,12 @@
                 { label: 'Horizontal Carousel Rail', value: 'carousel' },
                 { label: 'Live Updates Timeline', value: 'timeline' },
                 { label: 'Opinion & Columnists Row', value: 'opinion' },
-                { label: 'Compact Numbered List', value: 'compact' }
+                { label: 'Compact Numbered List', value: 'compact' },
+                { label: 'Split Wide Story Cards', value: 'split-wide' },
+                { label: 'Two-Column Editorial Cards', value: 'cards-2' },
+                { label: 'Hero Story + Briefing List', value: 'hero-list' },
+                { label: 'Photo Mosaic with Headlines', value: 'photo-grid' },
+                { label: 'Magazine Mini Digest', value: 'magazine-mini' }
               ],
               onChange: function (val) { set({ layout: val }); }
             }),
@@ -154,7 +159,7 @@
   });
 
   registerBlockType('kanohost/newsletter-cta', {
-    title: 'Kanohost Newsletter CTA',
+    title: 'Newsletter CTA',
     description: 'Modern email briefing signup banner.',
     icon: 'email-alt',
     category: 'widgets',
@@ -209,7 +214,7 @@
     save: function () { return null; }
   });
   registerBlockType('kanohost/category-tabs', {
-    title: 'Kanohost Category Tabs',
+    title: 'Category Tabs',
     description: 'Interactive topic tabs that load articles without reloading the page.',
     icon: 'index-card',
     category: 'widgets',
@@ -248,7 +253,7 @@
   });
 
   registerBlockType('kanohost/author-strip', {
-    title: 'Kanohost Author Strip',
+    title: 'Author Strip',
     description: 'Showcase journalists and columnists with avatars and article counts.',
     icon: 'groups',
     category: 'widgets',

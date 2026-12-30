@@ -19,7 +19,7 @@ function kh_news_customizer_add_option( $wp_customize, $key, $sanitize, $transpo
 		array(
 			'type'              => 'option',
 			'capability'        => 'manage_options',
-			'default'           => isset( $defaults[ $key ] ) ? $defaults[ $key ] : '',
+			'default'           => kh_news_get_option( $key, isset( $defaults[ $key ] ) ? $defaults[ $key ] : '' ),
 			'sanitize_callback' => $sanitize,
 			'transport'         => $transport,
 		)
@@ -30,7 +30,7 @@ function kh_news_customize_register( $wp_customize ) {
 	$wp_customize->add_panel(
 		'kh_news_panel',
 		array(
-			'title'    => esc_html__( 'Kanohost News Settings', 'kanohost-news-pro' ),
+			'title'    => sprintf( esc_html__( '%s Settings', 'kanohost-news-pro' ), esc_html( get_bloginfo( 'name' ) ) ),
 			'priority' => 30,
 		)
 	);
@@ -68,7 +68,7 @@ function kh_news_customize_register( $wp_customize ) {
 		'show_breaking_news' => __( 'Show Breaking News Bar', 'kanohost-news-pro' ),
 		'sticky_header'      => __( 'Sticky Header', 'kanohost-news-pro' ),
 		'show_category_rail' => __( 'Show Category Rail', 'kanohost-news-pro' ),
-		'show_header_search' => __( 'Show Search Button', 'kanohost-news-pro' ),
+		'show_header_search_desktop' => __( 'Show Desktop Header Search Button', 'kanohost-news-pro' ),
 		'show_header_date'   => __( 'Show Current Date', 'kanohost-news-pro' ),
 	) as $bkey => $blabel ) {
 		kh_news_customizer_add_option( $wp_customize, $bkey, 'absint' );
@@ -138,6 +138,7 @@ function kh_news_customize_register( $wp_customize ) {
 		'choices' => array( 'before_newsletter' => __( 'Before Daily Briefing', 'kanohost-news-pro' ), 'after_newsletter' => __( 'After Daily Briefing', 'kanohost-news-pro' ) ),
 	) );
 	foreach ( array(
+		'show_header_search_mobile' => __( 'Show Mobile Header Search Button', 'kanohost-news-pro' ),
 		'mobile_drawer_show_search' => __( 'Show Search in Mobile Drawer', 'kanohost-news-pro' ),
 		'mobile_drawer_show_categories' => __( 'Show Categories in Mobile Drawer', 'kanohost-news-pro' ),
 		'mobile_drawer_show_newsletter' => __( 'Show Newsletter in Mobile Drawer', 'kanohost-news-pro' ),
@@ -232,6 +233,13 @@ function kh_news_customize_register( $wp_customize ) {
 			'none'  => __( 'No Sidebar', 'kanohost-news-pro' ),
 		),
 	) );
+	kh_news_customizer_add_option( $wp_customize, 'show_desktop_sidebar', 'absint' );
+	$wp_customize->add_control( KH_NEWS_OPTION_KEY . '[show_desktop_sidebar]', array(
+		'label'       => __( 'Show Sidebar on Desktop', 'kanohost-news-pro' ),
+		'description' => __( 'Hide the sidebar and expand content on desktop screens.', 'kanohost-news-pro' ),
+		'section'     => 'kh_sec_layout',
+		'type'        => 'checkbox',
+	) );
 	kh_news_customizer_add_option( $wp_customize, 'home_layout', 'sanitize_key' );
 	$wp_customize->add_control( KH_NEWS_OPTION_KEY . '[home_layout]', array(
 		'label'   => esc_html__( 'Homepage Feed Layout', 'kanohost-news-pro' ),
@@ -269,7 +277,8 @@ function kh_news_customize_register( $wp_customize ) {
 	foreach ( array(
 		'enable_toc'            => __( 'Auto Table of Contents', 'kanohost-news-pro' ),
 		'enable_font_sizer'     => __( 'Font Size Controls (A-/A/A+)', 'kanohost-news-pro' ),
-		'enable_bookmarks'      => __( 'Enable Save / Bookmark Articles', 'kanohost-news-pro' ),
+		'enable_bookmarks_desktop' => __( 'Save / Bookmark Articles on Desktop', 'kanohost-news-pro' ),
+		'enable_bookmarks_mobile'  => __( 'Save / Bookmark Articles on Mobile', 'kanohost-news-pro' ),
 		'enable_drop_cap'       => __( 'Editorial Drop Cap', 'kanohost-news-pro' ),
 		'enable_image_lightbox' => __( 'Image Lightbox', 'kanohost-news-pro' ),
 		'show_author_box'       => __( 'Show Author Box', 'kanohost-news-pro' ),
@@ -284,6 +293,17 @@ function kh_news_customize_register( $wp_customize ) {
 			'type'    => 'checkbox',
 		) );
 	}
+	kh_news_customizer_add_option( $wp_customize, 'magazine_access_mode', 'sanitize_key' );
+	$wp_customize->add_control( KH_NEWS_OPTION_KEY . '[magazine_access_mode]', array(
+		'label'       => __( 'Magazine Publishing Access', 'kanohost-news-pro' ),
+		'description' => __( 'Choose whether magazine publishing follows post roles or is limited to administrators. Existing roles are not changed.', 'kanohost-news-pro' ),
+		'section'     => 'kh_sec_reading',
+		'type'        => 'select',
+		'choices'     => array(
+			'inherit_posts' => __( 'Use the same roles that can publish posts', 'kanohost-news-pro' ),
+			'admins_only'   => __( 'Administrators only', 'kanohost-news-pro' ),
+		),
+	) );
 
 	// 5. Styling & Typography.
 	$wp_customize->add_section( 'kh_sec_styling', array(
@@ -376,6 +396,18 @@ function kh_news_customize_register( $wp_customize ) {
 		'title' => esc_html__( 'Footer', 'kanohost-news-pro' ),
 		'panel' => 'kh_news_panel',
 	) );
+	foreach ( array(
+		'logo_footer_light_id' => __( 'Footer Light Mode Logo', 'kanohost-news-pro' ),
+		'logo_footer_dark_id'  => __( 'Footer Dark Mode Logo', 'kanohost-news-pro' ),
+	) as $footer_logo_key => $footer_logo_label ) {
+		kh_news_customizer_add_option( $wp_customize, $footer_logo_key, 'absint' );
+		$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, KH_NEWS_OPTION_KEY . '[' . $footer_logo_key . ']', array(
+			'label'       => $footer_logo_label,
+			'description' => __( 'Optional footer artwork. Recommended: 400 × 96 px; display size up to 200 × 48 px. Empty uses the matching regular logo.', 'kanohost-news-pro' ),
+			'section'     => 'kh_sec_footer',
+			'mime_type'   => 'image',
+		) ) );
+	}
 	kh_news_customizer_add_option( $wp_customize, 'footer_columns', 'absint' );
 	$wp_customize->add_control( KH_NEWS_OPTION_KEY . '[footer_columns]', array(
 		'label'   => esc_html__( 'Footer Columns', 'kanohost-news-pro' ),

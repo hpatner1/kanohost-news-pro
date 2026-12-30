@@ -80,7 +80,7 @@ get_header();
 					</div>
 				<?php endif; ?>
 
-				<?php if ( kh_news_get_option( 'enable_font_sizer', 1 ) || kh_news_get_option( 'enable_bookmarks', 1 ) ) : ?>
+				<?php if ( kh_news_get_option( 'enable_font_sizer', 1 ) || kh_news_get_option( 'enable_bookmarks_desktop', 1 ) || kh_news_get_option( 'enable_bookmarks_mobile', 1 ) ) : ?>
 					<div class="kh-reading-toolbar" role="toolbar" aria-label="<?php esc_attr_e( 'Reading controls', 'kanohost-news-pro' ); ?>">
 						<?php if ( kh_news_get_option( 'enable_font_sizer', 1 ) ) : ?>
 							<div class="kh-font-sizer">
@@ -90,7 +90,7 @@ get_header();
 							</div>
 						<?php endif; ?>
 
-						<?php if ( kh_news_get_option( 'enable_bookmarks', 1 ) ) : ?>
+						<?php if ( kh_news_get_option( 'enable_bookmarks_desktop', 1 ) || kh_news_get_option( 'enable_bookmarks_mobile', 1 ) ) : ?>
 							<button
 								type="button"
 								class="kh-tool-btn kh-bookmark-toggle"
@@ -174,7 +174,7 @@ get_header();
 						<p class="kh-author-bio">
 							<?php
 							$bio = get_the_author_meta( 'description' );
-							echo esc_html( $bio ? $bio : __( 'Writer at Kanohost News Pro.', 'kanohost-news-pro' ) );
+							echo esc_html( $bio ? $bio : sprintf( __( 'Writer at %s.', 'kanohost-news-pro' ), get_bloginfo( 'name' ) ) );
 							?>
 						</p>
 					</div>
