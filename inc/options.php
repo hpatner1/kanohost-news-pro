@@ -35,6 +35,7 @@ function kh_news_defaults() {
 		'mobile_header_layout' => 'standard', // standard | centered | stacked | compact
 		'header_menu_location' => 'primary', // primary | primary_secondary
 		'show_desktop_menu' => 1,
+		'show_desktop_drawer' => 0,
 		'show_mobile_menu' => 1,
 		'mobile_menu_location' => 'mobile', // mobile | primary | primary_secondary
 		'logo_light_id'      => 0,
@@ -323,6 +324,7 @@ function kh_news_sanitize_options( $input ) {
 		'show_header_search_desktop',
 		'show_header_search_mobile',
 		'show_desktop_menu',
+		'show_desktop_drawer',
 		'show_mobile_menu',
 		'show_category_rail',
 		'show_hero_mosaic',
@@ -618,6 +620,8 @@ function kh_news_body_classes( $classes ) {
 	if ( empty( $opts['show_header_search_mobile'] ) ) {
 		$classes[] = 'kh-header-search-mobile-off';
 	}
+	$classes[] = ! empty( $opts['show_desktop_drawer'] ) ? 'kh-desktop-drawer-on' : 'kh-desktop-drawer-off';
+	$classes[] = ! empty( $opts['show_mobile_menu'] ) ? 'kh-mobile-drawer-on' : 'kh-mobile-drawer-off';
 	$classes[] = 'kh-home-' . sanitize_html_class( (string) $opts['home_layout'] );
 	$classes[] = 'kh-footer-cols-' . absint( $opts['footer_columns'] );
 	$classes[] = 'kh-footer-layout-' . sanitize_html_class( (string) $opts['footer_layout'] );

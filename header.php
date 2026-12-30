@@ -61,6 +61,7 @@ $kh_show_search_desktop = (bool) kh_news_get_option( 'show_header_search_desktop
 $kh_show_search_mobile  = (bool) kh_news_get_option( 'show_header_search_mobile', 1 );
 $kh_show_search         = $kh_show_search_desktop || $kh_show_search_mobile;
 $kh_show_desktop_menu = (bool) kh_news_get_option( 'show_desktop_menu', 1 );
+$kh_show_desktop_drawer = (bool) kh_news_get_option( 'show_desktop_drawer', 0 );
 $kh_show_mobile_menu = (bool) kh_news_get_option( 'show_mobile_menu', 1 );
 $kh_show_cat_rail    = (bool) kh_news_get_option( 'show_category_rail', 1 );
 $kh_enable_bookmarks_desktop = (bool) kh_news_get_option( 'enable_bookmarks_desktop', 1 );
@@ -201,10 +202,10 @@ if ( ! $kh_hide_header ) :
 				</button>
 			<?php endif; ?>
 
-			<?php if ( $kh_show_mobile_menu ) : ?>
+			<?php if ( $kh_show_mobile_menu || $kh_show_desktop_drawer ) : ?>
 			<button
 				id="kh-mobile-toggle"
-				class="kh-icon-btn kh-mobile-toggle"
+				class="kh-icon-btn kh-mobile-toggle kh-drawer-toggle <?php echo esc_attr( ( $kh_show_desktop_drawer ? 'kh-drawer-toggle--desktop ' : '' ) . ( $kh_show_mobile_menu ? 'kh-drawer-toggle--mobile' : '' ) ); ?>"
 				type="button"
 				aria-expanded="false"
 				aria-controls="kh-mobile-drawer"
@@ -273,10 +274,10 @@ if ( ! $kh_hide_header ) :
 <?php endif; ?>
 <?php endif; ?>
 
-<!-- Slide-Over Mobile Navigation Drawer (renders even when the header is hidden) -->
-<?php if ( $kh_show_mobile_menu ) : ?>
+<!-- Slide-Over Navigation Drawer (renders even when the header is hidden) -->
+<?php if ( $kh_show_mobile_menu || $kh_show_desktop_drawer ) : ?>
 <div id="kh-drawer-backdrop" class="kh-drawer-backdrop" hidden></div>
-<div id="kh-mobile-drawer" class="kh-mobile-drawer" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Mobile navigation menu', 'kanohost-news-pro' ); ?>" aria-hidden="true" inert tabindex="-1">
+<div id="kh-mobile-drawer" class="kh-mobile-drawer" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Navigation menu', 'kanohost-news-pro' ); ?>" aria-hidden="true" inert tabindex="-1">
 	<div class="kh-drawer-head">
 		<strong class="kh-brand-link"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></strong>
 		<button id="kh-mobile-close" type="button" class="kh-icon-btn" aria-label="<?php esc_attr_e( 'Close menu', 'kanohost-news-pro' ); ?>">&times;</button>

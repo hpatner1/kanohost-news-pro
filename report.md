@@ -283,3 +283,8 @@ Hanyoyin fayilolin da ke cikin rahoton suna amfani da relative links domin su yi
 - Search modal title, settings screens, category meta labels, widget labels, block pattern categories, and author fallback now use the WordPress site title or neutral wording instead of hard-coded theme branding.
 - The default breaking ticker welcomes the site by its configured title. Existing ticker text also replaces the old theme name when rendered.
 - `style.css` retains a stable WordPress Theme Name field because WordPress uses it to identify and install the theme.
+
+### Desktop Menu Drawer control — 2026-12-30
+
+- Added a separate `Desktop Menu Drawer` checkbox to the Header settings and Customizer. It controls the desktop hamburger/slide-over drawer independently of the normal desktop navigation and the mobile drawer toggle.
+- The desktop and mobile breakpoints each show the same accessible drawer only when their respective option is enabled.

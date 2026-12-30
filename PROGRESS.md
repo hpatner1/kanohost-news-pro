@@ -248,6 +248,10 @@ Wannan takarda tana bin diddigin aiwatar da [UPGRADE-PLAN.md](./UPGRADE-PLAN.md)
 - The default breaking-news text uses the site title; previously saved default/custom ticker text replaces the old theme name at display time.
 - Theme metadata still keeps a stable `Theme Name` so WordPress can identify and install the package.
 
+### Desktop Menu Drawer control — 2026-12-30
+- An ƙara `Desktop Menu Drawer` a Header settings da Customizer. Ana iya nuna ko ɓoye hamburger drawer a desktop ba tare da canza inline desktop menu ko mobile drawer ba.
+- Drawer ɗaya da keyboard/focus handling ɗinsa ake amfani da shi; mobile da desktop suna da visibility toggles dabam.
+
 ### [1.2.0] — 2026-12-21 (Jannah-Style UI/UX)
 - An kara Hero Mosaic Grid, Trending Strip, Editorial Cards, Ranked Sidebar Fallback, Reading Progress Bar, Social Share Bar, Author Bio Box, Related Posts, da 3-column Footer.
 
