@@ -207,7 +207,7 @@ $footer_cats = ( ! $kh_hide_footer && $show_cats ) ? get_categories( array(
 <?php if ( kh_news_get_option( 'enable_bookmarks_desktop', 1 ) || kh_news_get_option( 'enable_bookmarks_mobile', 1 ) ) : ?>
 	<!-- Client-Side Saved Articles Drawer -->
 	<div id="kh-bookmarks-backdrop" class="kh-drawer-backdrop" hidden></div>
-	<aside id="kh-bookmarks-drawer" class="kh-side-drawer" aria-label="<?php esc_attr_e( 'Saved Articles', 'kanohost-news-pro' ); ?>" hidden>
+	<aside id="kh-bookmarks-drawer" class="kh-side-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="<?php esc_attr_e( 'Saved Articles', 'kanohost-news-pro' ); ?>" tabindex="-1" inert hidden>
 		<div class="kh-drawer-head">
 			<strong><?php esc_html_e( 'Saved Articles', 'kanohost-news-pro' ); ?></strong>
 			<button type="button" class="kh-icon-btn" id="kh-bookmarks-close" aria-label="<?php esc_attr_e( 'Close saved articles', 'kanohost-news-pro' ); ?>">&times;</button>

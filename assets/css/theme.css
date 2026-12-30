@@ -1078,6 +1078,9 @@
 .admin-bar .kh-reading-progress {
   top: 32px;
 }
+@media (max-width: 782px) {
+  .admin-bar .kh-reading-progress { top: 46px; }
+}
 
 /* Mosaic Hero Grid (1 Big Left + 2 Stacked Right + Trending Strip) */
 .kh-hero-mosaic {
@@ -1853,6 +1856,9 @@ body.kh-drawer-compact .kh-mobile-drawer {
 }
 
 .admin-bar .kh-header { top: 32px; }
+@media (max-width: 782px) {
+  .admin-bar .kh-header { top: 46px; }
+}
 body.kh-no-sticky-header .kh-header { position: static; }
 
 .kh-header-inner {
